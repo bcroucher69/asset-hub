@@ -319,18 +319,6 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
 .notice.err{background:var(--danger-soft);color:var(--danger)}
 .notice.ok{background:var(--success-soft);color:var(--success)}
 
-/* ---------- Rich text editor ---------- */
-.rte{border:1px solid var(--border);border-radius:var(--r-sm);background:var(--surface);overflow:hidden}
-.rte:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-ring)}
-.rte-bar{display:flex;gap:2px;padding:4px;border-bottom:1px solid var(--border);background:#FAFBFC;flex-wrap:wrap}
-.rte-bar button{width:28px;height:28px;border:0;background:transparent;border-radius:5px;cursor:pointer;display:grid;place-items:center;color:var(--text-2)}
-.rte-bar button:hover{background:var(--surface-3);color:var(--text)}
-.rte-bar .sep{width:1px;background:var(--border);margin:4px 3px}
-.rte-link{display:none;gap:6px;padding:6px;border-bottom:1px solid var(--border);background:#FAFBFC}
-.rte-link.on{display:flex}
-.rte-body{min-height:96px;max-height:340px;overflow-y:auto;padding:10px 12px;outline:none}
-.rte-body:empty::before{content:attr(data-placeholder);color:var(--muted)}
-.rte-body ul.checklist li{cursor:default}
 .ai-row{display:grid;grid-template-columns:minmax(180px,2fr) minmax(120px,1fr) 136px 104px 118px 32px;gap:8px;margin-bottom:8px;align-items:center}
 .ai-head{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px}
 
@@ -1727,65 +1715,22 @@ async function deleteAssetForever(a) {
   } catch (e) { toast(errMsg(e), 'error'); }
 }
 
-/* ============================ Rich text editor ============================ */
-function rte(id, value, placeholder) {
-  return `<div class="rte" id="${id}">
-    <div class="rte-bar" role="toolbar" aria-label="Formatting">
-      <button type="button" data-cmd="h2" title="Heading" aria-label="Heading">${ico('heading-2')}</button>
-      <button type="button" data-cmd="h3" title="Subheading" aria-label="Subheading">${ico('heading-3')}</button>
-      <button type="button" data-cmd="p" title="Paragraph" aria-label="Paragraph">${ico('pilcrow')}</button><span class="sep"></span>
-      <button type="button" data-cmd="bold" title="Bold (Ctrl+B)" aria-label="Bold">${ico('bold')}</button>
-      <button type="button" data-cmd="italic" title="Italic (Ctrl+I)" aria-label="Italic">${ico('italic')}</button><span class="sep"></span>
-      <button type="button" data-cmd="ul" title="Bullet list" aria-label="Bullet list">${ico('list')}</button>
-      <button type="button" data-cmd="ol" title="Numbered list" aria-label="Numbered list">${ico('list-ordered')}</button>
-      <button type="button" data-cmd="check" title="Checklist" aria-label="Checklist">${ico('list-checks')}</button><span class="sep"></span>
-      <button type="button" data-cmd="link" title="Hyperlink" aria-label="Insert link">${ico('link-2')}</button>
-      <button type="button" data-cmd="unlink" title="Remove link" aria-label="Remove link">${ico('unlink')}</button>
-    </div>
-    <div class="rte-link"><input class="input sm" placeholder="https://" aria-label="Link URL"><button type="button" class="btn btn-sm btn-primary" data-link-apply>Apply</button><button type="button" class="btn btn-sm" data-link-cancel>Cancel</button></div>
-    <div class="rte-body prose" contenteditable="true" role="textbox" aria-multiline="true" aria-label="${esc(placeholder)}" data-placeholder="${esc(placeholder)}">${sanitize(value)}</div></div>`;
+/* ============================ Plain-text note fields ======================= */
+// Description and pasted notes are typed or pasted as plain text and stored as
+// simple HTML paragraphs, so line breaks survive in the app and in Google Docs.
+function textToHtml(text) {
+  const t = String(text || '').replace(/\r\n?/g, '\n').trim();
+  if (!t) return null;
+  return t.split(/\n{2,}/).map((para) => `<p>${esc(para).replace(/\n/g, '<br>')}</p>`).join('');
 }
-function bindRte(el) {
-  const body = $('.rte-body', el); const linkBar = $('.rte-link', el); const linkInput = $('input', linkBar);
-  let saved = null;
-  const saveSel = () => { const s = getSelection(); if (s.rangeCount && body.contains(s.anchorNode)) saved = s.getRangeAt(0).cloneRange(); };
-  const restoreSel = () => { if (saved) { const s = getSelection(); s.removeAllRanges(); s.addRange(saved); } };
-  const ancestor = (tag) => { let n = getSelection().anchorNode; while (n && n !== body) { if (n.nodeName === tag) return n; n = n.parentNode; } return null; };
-  $$('[data-cmd]', el).forEach((b) => {
-    b.addEventListener('mousedown', (e) => e.preventDefault());
-    b.addEventListener('click', () => {
-      body.focus();
-      const c = b.dataset.cmd;
-      if (c === 'h2' || c === 'h3' || c === 'p') document.execCommand('formatBlock', false, c.toUpperCase());
-      else if (c === 'bold' || c === 'italic') document.execCommand(c);
-      else if (c === 'ul') { document.execCommand('insertUnorderedList'); const ul = ancestor('UL'); if (ul) { ul.classList.remove('checklist'); if (!ul.className) ul.removeAttribute('class'); $$('li', ul).forEach((li) => li.removeAttribute('data-checked')); } }
-      else if (c === 'ol') document.execCommand('insertOrderedList');
-      else if (c === 'check') {
-        let ul = ancestor('UL');
-        if (!ul) { document.execCommand('insertUnorderedList'); ul = ancestor('UL'); }
-        if (ul) { ul.classList.add('checklist'); $$(':scope > li', ul).forEach((li) => { if (!li.hasAttribute('data-checked')) li.setAttribute('data-checked', 'false'); }); }
-      } else if (c === 'link') { saveSel(); linkBar.classList.add('on'); linkInput.value = ancestor('A')?.getAttribute('href') || 'https://'; linkInput.focus(); linkInput.select(); }
-      else if (c === 'unlink') document.execCommand('unlink');
-    });
-  });
-  const applyLink = () => {
-    const url = linkInput.value.trim();
-    linkBar.classList.remove('on'); body.focus(); restoreSel();
-    if (!safeUrl(url)) { toast('Enter a link starting with http:// or https://', 'error'); return; }
-    if (getSelection().isCollapsed) document.execCommand('insertHTML', false, `<a href="${esc(url)}">${esc(url)}</a>`);
-    else document.execCommand('createLink', false, url);
-  };
-  $('[data-link-apply]', linkBar).addEventListener('click', applyLink);
-  $('[data-link-cancel]', linkBar).addEventListener('click', () => { linkBar.classList.remove('on'); body.focus(); restoreSel(); });
-  linkInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); applyLink(); } if (e.key === 'Escape') { e.stopPropagation(); linkBar.classList.remove('on'); } });
-  // Tick checklist items by clicking the box area.
-  body.addEventListener('click', (e) => {
-    const li = e.target.closest('ul.checklist > li');
-    if (li && e.clientX - li.getBoundingClientRect().left < 24) li.setAttribute('data-checked', li.getAttribute('data-checked') === 'true' ? 'false' : 'true');
-  });
-  // Paste as plain text to avoid foreign markup.
-  body.addEventListener('paste', (e) => { e.preventDefault(); const t = (e.clipboardData || window.clipboardData).getData('text/plain'); document.execCommand('insertText', false, t); });
-  return { get: () => { const h = sanitize(body.innerHTML); return isBlankHtml(h) ? null : h; } };
+function htmlToText(html) {
+  if (isBlankHtml(html)) return '';
+  const div = document.createElement('div');
+  div.innerHTML = sanitize(String(html)
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<li[^>]*>/gi, '\n- ')
+    .replace(/<\/(p|h[1-6]|div|blockquote|pre|ul|ol)>/gi, '\n\n'));
+  return div.textContent.replace(/\n{3,}/g, '\n\n').trim();
 }
 
 /* ============================ Meeting list ================================ */
@@ -1866,6 +1811,8 @@ function meetingRow(n) {
 }
 
 /* ============================ Meeting editor ============================== */
+// Fields: Title, Description, Meeting notes (pasted), Meeting type, Attachments, Action items.
+// Storage: description -> meeting_notes.agenda, pasted notes -> meeting_notes.discussion_points.
 async function openNoteModal(noteId = null, { personal = false } = {}) {
   let n = null, items = [];
   if (noteId) {
@@ -1879,7 +1826,7 @@ async function openNoteModal(noteId = null, { personal = false } = {}) {
   }
   if (!n && !canWriteTeam()) personal = true;
   const isPersonal = n ? n.is_personal : personal;
-  const v = n || { title: '', meeting_date: isoDate(new Date()), meeting_time: '', meeting_type: 'Internal', website_id: '', participants: [], agenda: '', discussion_points: '', decisions: '', additional_notes: '', visibility: isPersonal ? 'private' : 'team' };
+  const v = n || { title: '', meeting_type: 'Internal', agenda: '', discussion_points: '' };
   const people = [...S.people.values()].filter((p) => p.status === 'active').sort((a, b) => (a.full_name || a.email).localeCompare(b.full_name || b.email));
   const aiRow = (i = {}) => `<div class="ai-row" data-id="${i.id || ''}">
     <input class="input sm d" data-k="description" placeholder="Task description" value="${esc(i.description || '')}" maxlength="1000" aria-label="Task description">
@@ -1890,72 +1837,43 @@ async function openNoteModal(noteId = null, { personal = false } = {}) {
     <button type="button" class="btn btn-ghost btn-sm btn-icon" data-rmai aria-label="Remove task">${ico('trash-2')}</button></div>`;
   const repoType = isPersonal ? 'personal' : 'team';
   const m = openModal({
-    title: n ? 'Edit meeting note' : 'New meeting note', size: 'xwide',
-    body: `<datalist id="people-list">${people.map((p) => `<option value="${esc(p.full_name || p.email)}">`).join('')}</datalist>
-      <datalist id="mtypes">${MEETING_TYPES.map((t) => `<option value="${t}">`).join('')}</datalist>
+    title: n ? 'Edit meeting note' : (isPersonal ? 'New personal note' : 'New meeting note'), size: 'wide',
+    body: `<datalist id="mtypes">${MEETING_TYPES.map((t) => `<option value="${t}">`).join('')}</datalist>
       <div class="form-section stack">
-        <div class="field"><label class="req" for="nf-title">Meeting title</label><input class="input" id="nf-title" maxlength="200" value="${esc(v.title)}" placeholder="e.g. Plum POS weekly sync"></div>
-        <div class="grid-3">
-          <div class="field"><label class="req" for="nf-date">Meeting date</label><input type="date" class="input" id="nf-date" value="${esc(v.meeting_date)}"></div>
-          <div class="field"><label for="nf-time">Meeting time</label><input type="time" class="input" id="nf-time" value="${esc((v.meeting_time || '').slice(0, 5))}"></div>
-          <div class="field"><label for="nf-type">Meeting type</label><input class="input" id="nf-type" list="mtypes" maxlength="60" value="${esc(v.meeting_type)}"></div>
-        </div>
-        <div class="grid-2">
-          <div class="field"><label for="nf-proj">Related project</label><select class="select" id="nf-proj"><option value="">None</option>${S.websites.filter((w) => !w.is_archived || w.id === v.website_id).map((w) => `<option value="${w.id}" ${v.website_id === w.id ? 'selected' : ''}>${esc(w.name)}</option>`).join('')}</select></div>
-          <div class="field"><label>Visibility</label>${isPersonal ? `<div class="seg" id="nf-vis"><button type="button" data-vis="private" class="${v.visibility === 'private' ? 'on' : ''}">${ico('lock')} Only me</button><button type="button" data-vis="team" class="${v.visibility === 'team' ? 'on' : ''}">${ico('users')} Share with team</button></div>`
-            : `<div class="row small muted" style="height:36px">${ico('users')} Team note, visible to everyone${!n ? ` · <button type="button" class="link-btn" id="nf-make-private">Make it a private note instead</button>` : ''}</div>`}</div>
-        </div>
-        <div class="field"><label>Participants</label>${chipInput('nf-people', v.participants, 'Add a name and press Enter', 'people-list')}<span class="hint">Pick team members or type names of external participants.</span></div>
+        <div class="field"><label class="req" for="nf-title">Title</label><input class="input" id="nf-title" maxlength="200" value="${esc(v.title)}" placeholder="e.g. Plum POS weekly sync"></div>
+        <div class="field"><label for="nf-desc">Description</label><textarea class="textarea" id="nf-desc" rows="2" maxlength="5000" placeholder="One or two lines: what this meeting was about">${esc(htmlToText(v.agenda))}</textarea></div>
+        <div class="field"><label for="nf-body">Meeting notes</label><textarea class="textarea" id="nf-body" rows="14" maxlength="100000" style="min-height:260px" placeholder="Paste or type the meeting notes here. Line breaks are kept.">${esc(htmlToText(v.discussion_points))}</textarea></div>
+        <div class="field" style="max-width:320px"><label for="nf-type">Meeting type</label><input class="input" id="nf-type" list="mtypes" maxlength="60" value="${esc(v.meeting_type)}"></div>
       </div>
-      <div class="form-section stack">
-        <div class="field"><label>Agenda</label>${rte('nf-agenda', v.agenda, 'Topics to cover')}</div>
-        <div class="field"><label>Discussion points</label>${rte('nf-disc', v.discussion_points, 'What was discussed')}</div>
-        <div class="field"><label>Decisions taken</label>${rte('nf-dec', v.decisions, 'What was decided')}</div>
-      </div>
+      <div class="form-section"><h3>${ico('paperclip')} Attachments</h3>${fileQueueWidget('nf-files', repoType)}</div>
       <div class="form-section"><h3>${ico('list-todo')} Action items</h3>
         <div class="ai-row ai-head"><span>Task</span><span>Assigned to</span><span>Due date</span><span>Priority</span><span>Status</span><span></span></div>
         <div id="nf-items">${items.map(aiRow).join('')}</div>
         <button type="button" class="btn btn-sm" id="nf-additem">${ico('plus')} Add action item</button></div>
-      <div class="form-section stack"><div class="field"><label>Additional notes</label>${rte('nf-add', v.additional_notes, 'Anything else worth recording')}</div></div>
-      <div class="form-section"><h3>${ico('paperclip')} Attachments</h3><div id="nf-files-wrap">${fileQueueWidget('nf-files', repoType)}</div></div>
       <div id="nf-err" class="err-text" role="alert" style="margin-top:12px"></div>`,
     foot: `<span class="small muted" style="margin-right:auto">${driveOk(repoType) ? `${ico('cloud', 'style="width:14px;height:14px;vertical-align:-2px"')} Saved to Google Drive as a Google Doc on save` : `${ico('cloud-off', 'style="width:14px;height:14px;vertical-align:-2px"')} Google Drive not connected: the note is saved here and synced later`}</span>
       <button class="btn" data-close>Cancel</button><button class="btn btn-primary" id="nf-save" data-busy="Saving">${n ? 'Save changes' : 'Create note'}</button>`,
   });
   const el = m.el;
-  const editors = { agenda: bindRte($('#nf-agenda', el)), discussion_points: bindRte($('#nf-disc', el)), decisions: bindRte($('#nf-dec', el)), additional_notes: bindRte($('#nf-add', el)) };
-  const ppl = bindChipInput($('#nf-people', el), { max: 100 });
-  let fq = bindFileQueue($('#nf-files', el));
-  let vis = v.visibility; let makePersonal = isPersonal;
-  const bindVis = () => $$('[data-vis]', el).forEach((b) => b.addEventListener('click', () => { vis = b.dataset.vis; $$('[data-vis]', el).forEach((x) => x.classList.toggle('on', x === b)); }));
-  bindVis();
-  $('#nf-make-private', el)?.addEventListener('click', (e) => {
-    makePersonal = true; vis = 'private';
-    e.target.closest('.field').querySelector('.row').outerHTML = `<div class="seg" id="nf-vis"><button type="button" data-vis="private" class="on">${ico('lock')} Only me</button><button type="button" data-vis="team">${ico('users')} Share with team</button></div>`;
-    $('#nf-files-wrap', el).innerHTML = fileQueueWidget('nf-files', 'personal'); fq = bindFileQueue($('#nf-files', el));
-    bindVis(); refreshIcons();
-  });
+  const fq = bindFileQueue($('#nf-files', el));
   const bindRm = () => $$('[data-rmai]', el).forEach((b) => { b.onclick = () => b.closest('.ai-row').remove(); });
   bindRm();
   $('#nf-additem', el).addEventListener('click', () => { $('#nf-items', el).insertAdjacentHTML('beforeend', aiRow()); bindRm(); refreshIcons(); $('#nf-items .ai-row:last-child input', el).focus(); });
-  if (!items.length && !n) $('#nf-additem', el).click(), $('#nf-title', el).focus();
 
   $('#nf-save', el).addEventListener('click', (e) => busy(e.currentTarget, async () => {
     const err = $('#nf-err', el); err.textContent = '';
-    const title = $('#nf-title', el).value.trim(); const date = $('#nf-date', el).value;
-    if (!title) { err.textContent = 'Enter a meeting title.'; $('#nf-title', el).focus(); return; }
-    if (!date) { err.textContent = 'Choose the meeting date.'; return; }
+    const title = $('#nf-title', el).value.trim();
+    if (!title) { err.textContent = 'Enter a title.'; $('#nf-title', el).focus(); return; }
     const rows = $$('#nf-items .ai-row', el).map((r, i) => ({ id: r.dataset.id || null, description: $('[data-k=description]', r).value.trim(), assigned_to: $('[data-k=assigned_to]', r).value || null,
       due_date: $('[data-k=due_date]', r).value || null, priority: $('[data-k=priority]', r).value, status: $('[data-k=status]', r).value, sort_order: i + 1 })).filter((r) => r.description || r.id);
     if (rows.some((r) => !r.description)) { err.textContent = 'Every action item needs a description, or remove the empty row.'; return; }
-    const payload = { title, meeting_date: date, meeting_time: $('#nf-time', el).value || null, meeting_type: $('#nf-type', el).value.trim() || 'Internal',
-      website_id: $('#nf-proj', el).value || null, participants: ppl.get(), agenda: editors.agenda.get(), discussion_points: editors.discussion_points.get(),
-      decisions: editors.decisions.get(), additional_notes: editors.additional_notes.get() };
-    if (makePersonal) payload.visibility = vis;
+    const payload = { title, meeting_type: $('#nf-type', el).value.trim() || 'Internal',
+      agenda: textToHtml($('#nf-desc', el).value), discussion_points: textToHtml($('#nf-body', el).value) };
     try {
       let id = n?.id;
       if (!n) {
-        const created = await must(S.sb.from('meeting_notes').insert({ ...payload, owner_id: me(), created_by: me(), is_personal: makePersonal, visibility: makePersonal ? vis : 'team' }).select('id').single());
+        const created = await must(S.sb.from('meeting_notes').insert({ ...payload, meeting_date: isoDate(new Date()), owner_id: me(), created_by: me(),
+          is_personal: isPersonal, visibility: isPersonal ? 'private' : 'team' }).select('id').single());
         id = created.id;
         if (rows.length) await must(S.sb.from('meeting_action_items').insert(rows.map(({ id: _x, ...r }) => ({ ...r, meeting_note_id: id }))));
       } else {
@@ -2027,7 +1945,7 @@ async function openNoteDrawer(id) {
     </div>
     <div class="drawer-body">
       ${n.participants?.length ? `<div class="dsec"><div class="dsec-head"><h3>${ico('users')} Participants <span class="n">${n.participants.length}</span></h3></div><div class="tags">${n.participants.map((p) => `<span class="tag">${esc(p)}</span>`).join('')}</div></div>` : ''}
-      ${section('Agenda', 'list', n.agenda)}${section('Discussion points', 'message-square', n.discussion_points)}${section('Decisions taken', 'circle-check', n.decisions)}
+      ${section('Description', 'align-left', n.agenda)}${section('Meeting notes', 'notebook-text', n.discussion_points)}${section('Decisions taken', 'circle-check', n.decisions)}
       <div class="dsec"><div class="dsec-head"><h3>${ico('list-todo')} Action items <span class="n">${items.filter((i) => i.status === 'completed').length}/${items.length} done</span></h3></div>
         ${items.length ? items.map((i) => `<div class="ai-view"><div class="d"><div>${esc(i.description)}</div><div class="m"><span>${ico('user-round', 'style="width:12px;height:12px;vertical-align:-1px"')} ${esc(i.assigned_to ? personName(i.assigned_to) : 'Unassigned')}</span>
           <span class="${i.due_date && i.due_date < isoDate(new Date()) && i.status !== 'completed' ? 'err-text' : ''}">${i.due_date ? 'Due ' + fmtDate(i.due_date) : 'No due date'}</span><span class="prio ${i.priority}">${esc(PRIORITIES.find((p) => p[0] === i.priority)?.[1] || i.priority)}</span></div></div>
@@ -2071,7 +1989,7 @@ function noteHistoryItem(l) {
   let detail = '';
   if (l.action_type === 'meeting_note_updated' && l.new_value) {
     detail = `<div class="diff">${Object.keys(l.new_value).map((k) => {
-      const nice = { title: 'Title', meeting_date: 'Date', meeting_time: 'Time', meeting_type: 'Type', website_id: 'Project', participants: 'Participants', agenda: 'Agenda', discussion_points: 'Discussion points', decisions: 'Decisions', additional_notes: 'Additional notes', visibility: 'Visibility' }[k] || k;
+      const nice = { title: 'Title', meeting_date: 'Date', meeting_time: 'Time', meeting_type: 'Type', website_id: 'Project', participants: 'Participants', agenda: 'Description', discussion_points: 'Meeting notes', decisions: 'Decisions', additional_notes: 'Additional notes', visibility: 'Visibility' }[k] || k;
       const fmt = (x) => k === 'website_id' ? (site(x)?.name || '—') : Array.isArray(x) ? x.join(', ') : String(x ?? '—');
       const long = ['agenda', 'discussion_points', 'decisions', 'additional_notes'].includes(k);
       return `<details><summary style="cursor:pointer"><b>${esc(nice)}</b> changed</summary>${long ? `<div class="old" style="margin-top:4px">${esc(fmt(l.previous_value?.[k]).slice(0, 600))}</div><div class="new" style="margin-top:4px">${esc(fmt(l.new_value[k]).slice(0, 600))}</div>` : `<span class="old">${esc(fmt(l.previous_value?.[k]))}</span> → <span class="new">${esc(fmt(l.new_value[k]))}</span>`}</details>`;
@@ -2704,7 +2622,7 @@ document.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); return; }
   if (e.key === 'Escape') {
     if (closePopover()) return;
-    if (modalStack.length) { const top = modalStack[modalStack.length - 1]; if (!top.el.querySelector('.rte-link.on')) top.close(); return; }
+    if (modalStack.length) { const top = modalStack[modalStack.length - 1]; top.close(); return; }
     if (closeDrawer()) return;
     closeSidebar();
   }
