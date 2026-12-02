@@ -399,6 +399,13 @@ mark{background:#FFF1B8;color:inherit;border-radius:2px;padding:0 1px}
 .meter{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}
 .meter>span{display:block;height:100%;background:var(--accent);border-radius:4px}
 
+/* ---------- Guide ---------- */
+.guide-toc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.guide-toc .proj-pill svg.lucide{width:14px;height:14px}
+.guide-sec{scroll-margin-top:calc(var(--topbar-h) + 16px);max-width:920px}
+.guide-steps{margin:6px 0 12px;padding-left:22px}
+.guide-steps li{margin:6px 0;padding-left:4px}
+
 /* ---------- Auth ---------- */
 .auth-wrap{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--surface)}
 .auth-side{background:var(--bg);border-right:1px solid var(--border);padding:48px;display:flex;flex-direction:column;justify-content:space-between}
@@ -485,10 +492,10 @@ const CONFIG = {
 const S = {
   sb: null, user: null, profile: null, role: null,
   websites: [], categories: [], people: new Map(), favs: new Map(),
-  drive: { team: null, personal: null }, retentionDays: 30,
+  drive: { team: null, personal: null, all: [] }, retentionDays: 30, perms: null, meetingTypes: [],
   unread: 0, channel: null, route: 'overview', routeParam: '',
   repo: { page: 1, view: 'grid', sort: 'updated_at.desc', q: '', website: '', category: '', type: '', tag: '', creator: '' },
-  ws:   { page: 1, view: 'grid', sort: 'updated_at.desc', q: '', website: '', category: '', type: '', tag: '', creator: '', tab: 'assets' },
+  ws:   { page: 1, view: 'grid', sort: 'updated_at.desc', q: '', website: '', category: '', type: '', tag: '', creator: '', tab: 'assets', owner: 'me' },
   meet: { page: 1, range: 'all', from: '', to: '', website: '', type: '', creator: '', scope: 'all' },
   act:  { page: 1, action: '', rtype: '', user: '', from: '', to: '' },
   trash: { tab: 'assets' }, recent: { tab: 'recent' }, settingsTab: 'profile',
@@ -501,6 +508,26 @@ const RESOURCE_TYPES = [
 const ENVIRONMENTS = [['production','Production'],['qa','QA'],['staging','Staging'],['development','Development'],
   ['admin','Admin'],['design','Design'],['documentation','Docs'],['api','API'],['other','Other']];
 const MEETING_TYPES = ['Internal','Planning','Weekly sync','Stand-up','Client','Review','Retrospective','Training','Other'];
+/* Feature permissions an administrator can switch on or off for Team members and Read-only users.
+   The database enforces every one of these except "Export data" (see its description). */
+const PERMISSIONS = [
+  ['team_assets_add', 'Add team assets', 'Create assets in the Team Repository. People can always edit the assets they added themselves.'],
+  ['team_assets_edit', 'Edit any team asset', 'Change details, links and tags of assets other people added (locked assets stay admin-only).'],
+  ['files_upload', 'Upload and remove team files', 'Attach files to team assets and team meeting notes in the team Google Drive.'],
+  ['meeting_notes_view', 'View team meeting notes', 'See the Meeting Notes section and every team note.'],
+  ['meeting_notes_create', 'Create and edit team meeting notes', 'Write new team notes and change existing ones.'],
+  ['action_items_update', 'Update their own action items', 'Change the status of tasks assigned to them.'],
+  ['activity_view', 'View team activity history', 'See who changed what across the team. Without this they only see their own actions.'],
+  ['trash_access', 'Archive, restore and use Trash', 'Move items to Trash / Archive, see archived items and restore them.'],
+  ['export_data', 'Export data', 'Download CSV and JSON exports. This only hides the buttons: anything a person can see, they could still copy.'],
+  ['personal_workspace', 'Use My Workspace', 'Keep private assets and notes and connect their own Google Drive.'],
+];
+const DEFAULT_PERMS = {
+  member: { team_assets_add: true, team_assets_edit: true, files_upload: true, meeting_notes_view: true, meeting_notes_create: true, action_items_update: true, activity_view: true, export_data: true, personal_workspace: true, trash_access: false },
+  viewer: { team_assets_add: false, team_assets_edit: false, files_upload: false, meeting_notes_view: true, meeting_notes_create: false, action_items_update: false, activity_view: true, export_data: true, personal_workspace: true, trash_access: false },
+};
+const mergePerms = (v) => ({ member: { ...DEFAULT_PERMS.member, ...(v?.member || {}) }, viewer: { ...DEFAULT_PERMS.viewer, ...(v?.viewer || {}) } });
+const ROLE_LABEL = { admin: 'Administrator', member: 'Team member', viewer: 'Read-only' };
 const PRIORITIES = [['low','Low'],['medium','Medium'],['high','High'],['urgent','Urgent']];
 const STATUSES = [['pending','Pending'],['in_progress','In progress'],['completed','Completed']];
 const CATEGORY_ICONS = ['folder','globe','shield','flask-conical','rocket','file-text','image','video','pen-tool','megaphone','book-open','code','database','bookmark','star','briefcase'];
@@ -528,10 +555,11 @@ function refreshIcons() {
 }
 const me = () => S.user?.id;
 const isAdmin = () => S.role === 'admin';
-const canWriteTeam = () => S.role === 'admin' || S.role === 'member';
-const canEditAsset = (a) => !!a && ((a.is_personal && a.owner_id === me()) ||
-  (!a.is_personal && canWriteTeam() && (!a.is_locked || isAdmin() || a.created_by === me())));
-const canEditNote = (n) => !!n && ((n.is_personal && n.owner_id === me()) || (!n.is_personal && canWriteTeam()));
+// Administrators always have every permission. Others get what Settings -> Roles & permissions allows.
+const perm = (p) => isAdmin() || !!((S.perms || mergePerms(null))[S.role]?.[p]);
+const canEditAsset = (a) => !!a && (isAdmin() || (a.is_personal ? a.owner_id === me()
+  : ((perm('team_assets_edit') || (a.created_by === me() && perm('team_assets_add'))) && (!a.is_locked || a.created_by === me()))));
+const canEditNote = (n) => !!n && (isAdmin() || (n.is_personal ? n.owner_id === me() : perm('meeting_notes_create')));
 const site = (id) => S.websites.find((w) => w.id === id);
 const cat = (id) => S.categories.find((c) => c.id === id);
 const person = (id) => S.people.get(id);
@@ -768,8 +796,14 @@ async function downloadAttachment(att, btn) {
     } catch (e) { toast(errMsg(e), 'error'); }
   });
 }
-function driveFor(repository) { return repository === 'team' ? S.drive.team : S.drive.personal; }
-const driveOk = (repository) => driveFor(repository)?.status === 'connected';
+// Private items store files in their owner's Drive (an administrator may work on someone else's item).
+function driveFor(repository, ownerId) {
+  if (repository === 'team') return S.drive.team;
+  const o = ownerId || me();
+  return o === me() ? S.drive.personal : (S.drive.all.find((d) => d.connection_type === 'personal' && d.user_id === o) || null);
+}
+const driveOk = (repository, ownerId) => driveFor(repository, ownerId)?.status === 'connected';
+const canUpload = (repository, ownerId) => (repository !== 'team' || perm('files_upload')) && driveOk(repository, ownerId);
 
 /* ============================ Setup & auth screens ========================= */
 function renderSetup() {
@@ -880,7 +914,7 @@ function renderAccountGate(status) {
   $('#root').innerHTML = `<div class="auth-wrap" style="grid-template-columns:1fr"><div class="auth-main"><div class="auth-card" style="max-width:440px">
     <div class="row" style="margin-bottom:22px"><span class="brand-mark">${ico('layers')}</span><span class="brand-name">Centralized Asset Hub</span></div>
     <h2>${pending ? 'Waiting for approval' : 'Account disabled'}</h2>
-    <p class="sub">${pending ? `Your account (${esc(S.user.email)}) is registered. An administrator needs to approve it before you can see team resources.` : 'An administrator has disabled this account. Contact your administrator to restore access.'}</p>
+    <p class="sub">${pending ? `Your account (${esc(S.user.email)}) is registered. An administrator needs to approve it before you can see team resources. Let your administrator know you have signed up; they approve accounts in Settings → Users & roles.` : 'An administrator has disabled this account. Contact your administrator to restore access.'}</p>
     <div class="row"><button class="btn btn-primary" id="gate-refresh">${ico('refresh-cw')} Check again</button><button class="btn" id="gate-out">Sign out</button></div>
   </div></div></div>`;
   refreshIcons();
@@ -957,16 +991,27 @@ async function loadReference() {
     must(S.sb.from('app_settings').select('*')),
   ]);
   S.websites = webs; S.categories = cats;
-  S.people = new Map(people.map((p) => [p.id, p]));
+  S.people = new Map(people.map((p) => [p.id, p])); S.peopleAt = Date.now();
   S.favs = new Map(favs.map((f) => [f.asset_id, f]));
+  S.drive.all = drives;
   S.drive.team = drives.find((d) => d.connection_type === 'team') || null;
   S.drive.personal = drives.find((d) => d.connection_type === 'personal' && d.user_id === me()) || null;
   const r = settings.find((s) => s.key === 'retention_days'); S.retentionDays = r ? Number(r.value) : 30;
+  S.perms = mergePerms(settings.find((s) => s.key === 'role_permissions')?.value);
+  const mt = settings.find((s) => s.key === 'meeting_types')?.value;
+  S.meetingTypes = Array.isArray(mt) && mt.length ? mt : MEETING_TYPES.slice();
+}
+// Keep names of people who joined after this page loaded up to date (cheap: one small query a minute at most).
+async function refreshPeople(force = false) {
+  if (!force && S.peopleAt && Date.now() - S.peopleAt < 60000) return;
+  try { const people = await must(S.sb.from('profiles').select('id, full_name, email, status, avatar_url')); S.people = new Map(people.map((p) => [p.id, p])); S.peopleAt = Date.now(); }
+  catch { /* keep the old list */ }
 }
 async function reloadWebsites() { S.websites = await must(S.sb.from('websites').select('*').order('sort_order').order('name')); renderSidebarProjects(); }
 async function reloadCategories() { S.categories = await must(S.sb.from('categories').select('*').order('sort_order').order('name')); }
 async function reloadDrive() {
   const drives = await must(S.sb.from('google_drive_connections').select('*'));
+  S.drive.all = drives;
   S.drive.team = drives.find((d) => d.connection_type === 'team') || null;
   S.drive.personal = drives.find((d) => d.connection_type === 'personal' && d.user_id === me()) || null;
   renderDriveStatus();
@@ -977,22 +1022,25 @@ const NAV = [
   ['overview', 'Overview', 'layout-dashboard'], ['repository', 'Team Repository', 'library'],
   ['workspace', 'My Workspace', 'user-round'], ['meetings', 'Meeting Notes', 'notebook-pen'],
   ['activity', 'Activity History', 'history'], ['favorites', 'Favorites', 'heart'],
-  ['recent', 'Recently Viewed', 'clock'], ['trash', 'Trash / Archive', 'archive'], ['settings', 'Settings', 'settings'],
+  ['recent', 'Recently Viewed', 'clock'], ['trash', 'Trash / Archive', 'archive'], ['guide', 'Guide', 'book-open'], ['settings', 'Settings', 'settings'],
 ];
+// Sections that need a permission. Everything else is open to every active user.
+const NAV_PERM = { workspace: 'personal_workspace', meetings: 'meeting_notes_view', activity: 'activity_view', trash: 'trash_access' };
+const navAllowed = (r) => !NAV_PERM[r] || perm(NAV_PERM[r]);
 function renderShell() {
   const p = S.profile;
   $('#root').innerHTML = `<div class="app">
     <aside class="sidebar" id="sidebar" aria-label="Main navigation">
-      <div class="brand"><span class="brand-mark">${ico('layers')}</span><span class="brand-name">Centralized Asset Hub<small>${esc(S.role === 'admin' ? 'Administrator' : S.role === 'member' ? 'Team member' : 'Read-only')}</small></span></div>
+      <div class="brand"><span class="brand-mark">${ico('layers')}</span><span class="brand-name">Centralized Asset Hub<small>${esc(ROLE_LABEL[S.role] || S.role)}</small></span></div>
       <nav class="nav">
-        ${NAV.slice(0, 4).map(navItem).join('')}
+        ${NAV.slice(0, 4).filter((n) => navAllowed(n[0])).map(navItem).join('')}
         <div class="nav-sep"></div>
-        ${NAV.slice(4, 8).map(navItem).join('')}
+        ${NAV.slice(4, 8).filter((n) => navAllowed(n[0])).map(navItem).join('')}
         <div class="nav-sep"></div>
         <div class="nav-heading"><span>Projects</span>${isAdmin() ? `<button class="btn btn-ghost btn-sm btn-icon" id="nav-add-proj" title="Add project" aria-label="Add project">${ico('plus')}</button>` : ''}</div>
         <div id="nav-projects"></div>
         <div class="nav-sep"></div>
-        ${navItem(NAV[8])}
+        ${navItem(NAV[8])}${navItem(NAV[9])}
       </nav>
       <div class="side-foot">
         <button class="drive-status" id="drive-status" title="Google Drive connections"></button>
@@ -1070,6 +1118,7 @@ function route() {
   if (h && !h.startsWith('#/')) return;          // e.g. Supabase auth fragments
   const [r, param] = (h.replace(/^#\//, '') || 'overview').split('/');
   S.route = NAV.some((n) => n[0] === r) ? r : 'overview';
+  if (!navAllowed(S.route)) { toast('Your role does not have access to that section.', 'error'); S.route = 'overview'; }
   S.routeParam = param || '';
   $$('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.route === S.route));
   closePopover();
@@ -1077,8 +1126,9 @@ function route() {
   view.innerHTML = loadingBlock();
   refreshIcons();
   window.scrollTo(0, 0);
-  const fn = { overview: renderOverview, repository: () => renderAssetBrowser('team'), workspace: renderWorkspace, meetings: () => renderMeetings('all'),
-    activity: renderActivity, favorites: renderFavorites, recent: renderRecent, trash: renderTrash, settings: renderSettings }[S.route];
+  const fn0 = { overview: renderOverview, repository: () => renderAssetBrowser('team'), workspace: renderWorkspace, meetings: () => renderMeetings('all'),
+    activity: renderActivity, favorites: renderFavorites, recent: renderRecent, trash: renderTrash, guide: renderGuide, settings: renderSettings }[S.route];
+  const fn = () => refreshPeople().then(fn0);
   Promise.resolve(fn()).catch((e) => { view.innerHTML = emptyState('circle-alert', 'This page could not load', errMsg(e), `<button class="btn" onclick="route()">Try again</button>`); refreshIcons(); });
 }
 function refreshCurrent() { if (!modalStack.length) route(); }
@@ -1105,7 +1155,8 @@ async function renderOverview() {
   const quickAssets = quick.map((f) => f.assets && { ...f.assets, _pinned: f.is_pinned }).filter((a) => a && !a.is_archived);
   view.innerHTML = `
     <div class="page-head"><div><h1>${greet}${first ? ', ' + esc(first) : ''}</h1><p>${new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p></div>
-      <div class="row">${canWriteTeam() ? `<button class="btn" id="ov-note">${ico('notebook-pen')} New meeting note</button><button class="btn btn-primary" id="ov-asset">${ico('plus')} Add asset</button>` : `<button class="btn btn-primary" id="ov-asset">${ico('plus')} Add personal asset</button>`}</div></div>
+      <div class="row">${perm('meeting_notes_create') ? `<button class="btn" id="ov-note">${ico('notebook-pen')} New meeting note</button>` : ''}${perm('team_assets_add') ? `<button class="btn btn-primary" id="ov-asset">${ico('plus')} Add asset</button>` : perm('personal_workspace') ? `<button class="btn btn-primary" id="ov-asset">${ico('plus')} Add personal asset</button>` : ''}</div></div>
+    ${guideBanner()}
     <div class="stats">
       ${stat('Total assets', counts.assets, 'library', 'repository')}${stat('Total links', counts.links, 'link', 'repository')}
       ${stat('Documents & files', counts.documents, 'file-text', 'repository')}${stat('Websites & projects', counts.websites, 'globe', 'settings:projects')}
@@ -1136,7 +1187,9 @@ async function renderOverview() {
   $$('[data-go]', view).forEach((b) => b.addEventListener('click', () => { const [r, tab] = b.dataset.go.split(':'); if (tab) S.settingsTab = tab; go(r); }));
   $$('[data-note]', view).forEach((b) => b.addEventListener('click', () => openNoteDrawer(b.dataset.note)));
   $$('[data-act-res]', view).forEach((b) => b.addEventListener('click', () => openResource(b.dataset.actType, b.dataset.actRes)));
-  $('#ov-asset')?.addEventListener('click', () => openAssetModal(null, canWriteTeam() ? 'team' : 'personal'));
+  $('#ov-asset')?.addEventListener('click', () => openAssetModal(null, perm('team_assets_add') ? 'team' : 'personal'));
+  $('#gb-open')?.addEventListener('click', () => { markGuideSeen(); go('guide'); });
+  $('#gb-x')?.addEventListener('click', () => { markGuideSeen(); $('#guide-banner')?.remove(); });
   $('#ov-note')?.addEventListener('click', () => openNoteModal());
   refreshIcons();
 }
@@ -1172,6 +1225,7 @@ function openResource(type, id) {
 function assetBadges(a) {
   const b = [];
   if (a.is_personal) b.push(a.visibility === 'team' ? `<span class="badge blue" title="Personal asset shared with the team">${ico('share-2')} Shared</span>` : `<span class="badge" title="Only you can see this">${ico('lock')} Private</span>`);
+  if (a.is_personal && a.owner_id && a.owner_id !== me()) b.push(`<span class="badge" title="Owner">${ico('user-round')} ${esc(personName(a.owner_id))}</span>`);
   if (a.is_locked) b.push(`<span class="badge amber" title="Only administrators and the creator can edit">${ico('lock')} Locked</span>`);
   if (a.is_demo) b.push(`<span class="badge demo" title="Demonstration data">Demo</span>`);
   if (a.is_archived) b.push(`<span class="badge red">${ico('archive')} Archived</span>`);
@@ -1232,7 +1286,9 @@ function bindWorkspaceTabs(root) { $$('[data-wstab]', root).forEach((b) => b.add
 
 function assetQuery(scope, f, { select = ASSET_SELECT, count = true } = {}) {
   let q = S.sb.from('assets').select(select, count ? { count: 'exact' } : undefined).eq('is_archived', false);
-  q = scope === 'team' ? q.eq('visibility', 'team') : q.eq('is_personal', true).eq('owner_id', me());
+  if (scope === 'team') q = q.eq('visibility', 'team');
+  else if (isAdmin() && f.owner === 'all') q = q.eq('is_personal', true);   // administrators: every user's personal items
+  else q = q.eq('is_personal', true).eq('owner_id', me());
   const term = pgSafe(f.q);
   if (term) q = q.or(`name.ilike.%${term}%,description.ilike.%${term}%,notes.ilike.%${term}%`);
   if (f.website) q = f.website === 'none' ? q.is('website_id', null) : q.eq('website_id', f.website);
@@ -1254,16 +1310,18 @@ async function renderAssetBrowser(scope) {
   const projects = S.websites.filter((w) => !w.is_archived);
   const cats = S.categories.filter((c) => !c.is_archived && (scope === 'team' ? !c.owner_id : true));
   const creators = [...S.people.values()].filter((p) => p.status === 'active').sort((a, b) => (a.full_name || a.email).localeCompare(b.full_name || b.email));
-  const canAdd = scope === 'personal' || canWriteTeam();
+  const canAdd = scope === 'personal' ? perm('personal_workspace') : perm('team_assets_add');
+  const allPrivate = scope === 'personal' && isAdmin() && f.owner === 'all';
   const activeProj = site(f.website);
   view.innerHTML = `
     ${scope === 'personal' ? workspaceTabs('assets') : ''}
-    <div class="page-head"><div><h1>${scope === 'team' ? (activeProj ? esc(activeProj.name) : 'Team Repository') : 'My Workspace'}</h1>
-      <p>${scope === 'team' ? (activeProj?.description ? esc(activeProj.description) : 'Shared websites, links, documents and design files for the whole team.') : 'Private to you. Share any single asset with the team when it is ready.'}</p></div>
-      <div class="row"><button class="btn" id="ab-export">${ico('file-down')} Export CSV</button>${canAdd ? `<button class="btn btn-primary" id="ab-add">${ico('plus')} ${scope === 'team' ? 'Add asset' : 'Add personal asset'}</button>` : ''}</div></div>
+    <div class="page-head"><div><h1>${scope === 'team' ? (activeProj ? esc(activeProj.name) : 'Team Repository') : allPrivate ? 'All users’ personal items' : 'My Workspace'}</h1>
+      <p>${scope === 'team' ? (activeProj?.description ? esc(activeProj.description) : 'Shared websites, links, documents and design files for the whole team.') : allPrivate ? 'Administrator view: every user’s personal assets, private and shared.' : 'Private to you (administrators can also see it). Share any single asset with the team when it is ready.'}</p></div>
+      <div class="row">${perm('export_data') ? `<button class="btn" id="ab-export">${ico('file-down')} Export CSV</button>` : ''}${canAdd ? `<button class="btn btn-primary" id="ab-add">${ico('plus')} ${scope === 'team' ? 'Add asset' : 'Add personal asset'}</button>` : ''}</div></div>
     ${scope === 'team' ? `<div class="proj-strip"><button class="proj-pill ${!f.website ? 'on' : ''}" data-proj="" style="--pc:var(--text)">All projects</button>${projects.map((w) => `<button class="proj-pill ${f.website === w.id ? 'on' : ''}" data-proj="${w.id}" style="--pc:${esc(w.color)}"><span class="dot"></span>${esc(w.name)}</button>`).join('')}</div>` : ''}
     <div class="toolbar">
       <div class="search">${ico('search')}<input class="input" id="ab-q" placeholder="Filter by name, description or notes" value="${esc(f.q)}" aria-label="Filter assets"></div>
+      ${scope === 'personal' && isAdmin() ? `<select class="select" id="ab-owner" aria-label="Whose items"><option value="me">My items</option><option value="all" ${f.owner === 'all' ? 'selected' : ''}>All users’ items</option></select>` : ''}
       ${scope === 'personal' ? `<select class="select" id="ab-proj" aria-label="Project"><option value="">All projects</option><option value="none" ${f.website === 'none' ? 'selected' : ''}>No project</option>${projects.map((w) => `<option value="${w.id}" ${f.website === w.id ? 'selected' : ''}>${esc(w.name)}</option>`).join('')}</select>` : ''}
       <select class="select" id="ab-cat" aria-label="Category"><option value="">All categories</option>${cats.map((c) => `<option value="${c.id}" ${f.category === c.id ? 'selected' : ''}>${esc(c.name)}${c.owner_id ? ' (personal)' : ''}</option>`).join('')}</select>
       <select class="select" id="ab-type" aria-label="Resource type"><option value="">All types</option>${RESOURCE_TYPES.map((t) => `<option value="${t[0]}" ${f.type === t[0] ? 'selected' : ''}>${t[1]}</option>`).join('')}</select>
@@ -1287,12 +1345,13 @@ async function renderAssetBrowser(scope) {
   $('#ab-sort').addEventListener('change', (e) => set('sort', e.target.value));
   $('#ab-creator')?.addEventListener('change', (e) => set('creator', e.target.value));
   $('#ab-proj')?.addEventListener('change', (e) => set('website', e.target.value));
+  $('#ab-owner')?.addEventListener('change', (e) => set('owner', e.target.value));
   $$('[data-proj]', view).forEach((b) => b.addEventListener('click', () => set('website', b.dataset.proj)));
   $$('[data-v]', view).forEach((b) => b.addEventListener('click', () => { f.view = b.dataset.v; renderAssetBrowser(scope); }));
   $('#ab-add')?.addEventListener('click', () => openAssetModal(null, scope, { website_id: f.website && f.website !== 'none' ? f.website : '' }));
   $('#ab-add2')?.addEventListener('click', () => openAssetModal(null, scope));
   $('#ab-clear')?.addEventListener('click', () => { Object.assign(f, { q: '', website: '', category: '', type: '', tag: '', creator: '', page: 1 }); renderAssetBrowser(scope); });
-  $('#ab-export').addEventListener('click', (e) => busy(e.currentTarget, () => exportAssets(scope, f)));
+  $('#ab-export')?.addEventListener('click', (e) => busy(e.currentTarget, () => exportAssets(scope, f)));
   bindPager(view, (p) => { f.page = p; renderAssetBrowser(scope); });
   bindAssetCards(view);
   bindWorkspaceTabs(view);
@@ -1362,11 +1421,17 @@ function bindChipInput(el, { lower = false, max = 30 } = {}) {
   return { get: () => { if (input.value.trim()) add(input.value); return [...values]; } };
 }
 
-function fileQueueWidget(id, repository) {
-  const ok = driveOk(repository);
-  const who = repository === 'team' ? 'The team Google Drive is not connected yet. An administrator can connect it in Settings → Google Drive.' : 'Connect your own Google Drive in Settings → Google Drive to attach private files.';
+function fileQueueWidget(id, repository, ownerId) {
+  if (repository === 'team' && !perm('files_upload')) {
+    return `<div id="${id}"><div class="notice info">${ico('lock')}<div>Your role cannot upload files to team items. Ask an administrator if you need this.</div></div></div>`;
+  }
+  const other = repository === 'personal' && ownerId && ownerId !== me();
+  const ok = driveOk(repository, ownerId);
+  const who = repository === 'team' ? 'The team Google Drive is not connected yet. An administrator can connect it in Settings → Google Drive.'
+    : other ? `${esc(personName(ownerId))} has not connected a Google Drive, so files cannot be added to their private items.`
+    : 'Connect your own Google Drive in Settings → Google Drive to attach private files.';
   return `<div id="${id}">${ok ? `<label class="dropzone" tabindex="0">${ico('cloud-upload')}<span><b>Drop files here</b> or click to choose</span>
-      <span class="small muted">Saved to ${repository === 'team' ? 'the team' : 'your'} Google Drive (${esc(driveFor(repository)?.google_email || '')}). Up to ${CONFIG.MAX_UPLOAD_MB} MB each.</span>
+      <span class="small muted">Saved to ${repository === 'team' ? 'the team' : other ? esc(personName(ownerId)) + '’s' : 'your'} Google Drive (${esc(driveFor(repository, ownerId)?.google_email || '')}). Up to ${CONFIG.MAX_UPLOAD_MB} MB each.</span>
       <input type="file" multiple hidden></label><div class="fq-list"></div>`
     : `<div class="notice warn">${ico('cloud-off')}<div>${who}</div></div>`}</div>`;
 }
@@ -1422,7 +1487,8 @@ async function openAssetModal(assetId = null, scope = 'team', defaults = {}) {
     } catch (e) { toast(errMsg(e), 'error'); return; }
     scope = a.is_personal ? 'personal' : 'team';
     if (!canEditAsset(a)) { toast('You do not have permission to edit this asset', 'error'); return; }
-  } else if (scope === 'team' && !canWriteTeam()) { scope = 'personal'; }
+  } else if (scope === 'team' && !perm('team_assets_add')) { scope = 'personal'; }
+  if (!a && scope === 'personal' && !perm('personal_workspace')) { toast('Your role cannot add assets. Ask an administrator.', 'error'); return; }
   const repoType = scope === 'team' ? 'team' : 'personal';
   const projects = S.websites.filter((w) => !w.is_archived || w.id === a?.website_id);
   const cats = S.categories.filter((c) => (!c.is_archived || c.id === a?.category_id) && (scope === 'team' ? !c.owner_id : (!c.owner_id || c.owner_id === me())));
@@ -1451,7 +1517,7 @@ async function openAssetModal(assetId = null, scope = 'team', defaults = {}) {
         <button type="button" class="btn btn-sm" id="af-addurl">${ico('plus')} Add another link</button>
         <p class="hint small muted" style="margin-top:8px">Group every environment of one website here: production, QA, admin panel, design file and documentation.</p>
       </div>
-      <div class="form-section"><h3>${ico('paperclip')} Attachments</h3>${fileQueueWidget('af-files', repoType)}</div>
+      <div class="form-section"><h3>${ico('paperclip')} Attachments</h3>${fileQueueWidget('af-files', repoType, a?.owner_id)}</div>
       <div class="form-section stack">
         <div class="field"><label for="af-notes">Notes</label><textarea class="textarea" id="af-notes" maxlength="10000" rows="3" placeholder="Anything the team should know: access process, owners, caveats. Do not store passwords here.">${esc(v.notes || '')}</textarea></div>
         ${scope === 'personal' ? `<div class="field"><label>Visibility</label><div class="seg" id="af-vis"><button type="button" data-vis="private" class="${v.visibility === 'private' ? 'on' : ''}">${ico('lock')} Only me</button><button type="button" data-vis="team" class="${v.visibility === 'team' ? 'on' : ''}">${ico('users')} Share with team</button></div><span class="hint">Shared personal assets appear in the Team Repository but stay editable only by you.</span></div>`
@@ -1542,7 +1608,7 @@ async function openAssetDrawer(id) {
   const editable = canEditAsset(a);
   const repoType = a.is_personal ? 'personal' : 'team';
   const fav = S.favs.get(id);
-  const canDeleteForever = a.is_archived && ((a.is_personal && a.owner_id === me()) || (!a.is_personal && isAdmin()));
+  const canDeleteForever = a.is_archived && (isAdmin() || (a.is_personal && a.owner_id === me() && perm('trash_access')));
   d.innerHTML = `
     <div class="drawer-head" style="--pc:${esc(w?.color || '#CBD2DC')}">
       <div class="row"><span class="proj"><span class="dot"></span><span>${esc(w?.name || (a.is_personal ? 'Personal workspace' : 'No project'))}</span></span><div class="spacer"></div>
@@ -1555,7 +1621,7 @@ async function openAssetDrawer(id) {
         <button class="btn btn-sm" id="dr-pin">${ico(fav?.is_pinned ? 'pin-off' : 'pin')} ${fav?.is_pinned ? 'Unpin' : 'Pin'}</button>` : ''}
         ${urls.length ? `<button class="btn btn-sm" id="dr-copyall">${ico('copy')} Copy all links</button>` : ''}
         ${a.is_personal && a.owner_id === me() && !a.is_archived ? `<button class="btn btn-sm" id="dr-share">${ico(a.visibility === 'team' ? 'lock' : 'share-2')} ${a.visibility === 'team' ? 'Make private' : 'Share with team'}</button>` : ''}
-        ${editable ? (a.is_archived ? `<button class="btn btn-sm" id="dr-restore">${ico('rotate-ccw')} Restore</button>` : `<button class="btn btn-sm" id="dr-archive">${ico('archive')} Archive</button>`) : ''}
+        ${editable && perm('trash_access') ? (a.is_archived ? `<button class="btn btn-sm" id="dr-restore">${ico('rotate-ccw')} Restore</button>` : `<button class="btn btn-sm" id="dr-archive">${ico('archive')} Archive</button>`) : ''}
         ${canDeleteForever ? `<button class="btn btn-sm btn-danger" id="dr-delete">${ico('trash-2')} Delete permanently</button>` : ''}
       </div>
     </div>
@@ -1565,7 +1631,7 @@ async function openAssetDrawer(id) {
         <div id="dr-urls">${urls.length ? urls.map((u) => linkRow(u, editable && !a.is_archived)).join('') : `<p class="small muted">No links yet.</p>`}</div></div>
       <div class="dsec"><div class="dsec-head"><h3>${ico('paperclip')} Files <span class="n">${files.length}</span></h3></div>
         ${files.length ? files.map((f) => fileRow(f, editable)).join('') : `<p class="small muted" style="margin-bottom:10px">No files attached.</p>`}
-        ${editable && !a.is_archived ? `<div style="margin-top:10px">${fileQueueWidget('dr-files', repoType)}<button class="btn btn-sm btn-primary" id="dr-upload" style="margin-top:8px;display:none">${ico('upload')} Upload attachment</button></div>` : ''}</div>
+        ${editable && !a.is_archived ? `<div style="margin-top:10px">${fileQueueWidget('dr-files', repoType, a.owner_id)}<button class="btn btn-sm btn-primary" id="dr-upload" style="margin-top:8px;display:none">${ico('upload')} Upload attachment</button></div>` : ''}</div>
       ${a.tags?.length ? `<div class="dsec"><div class="dsec-head"><h3>${ico('tags')} Tags</h3></div><div class="tags">${a.tags.map((x) => `<span class="tag">#${esc(x)}</span>`).join('')}</div></div>` : ''}
       ${a.notes ? `<div class="dsec"><div class="dsec-head"><h3>${ico('sticky-note')} Notes</h3></div><p class="prose" style="white-space:pre-wrap">${esc(a.notes)}</p></div>` : ''}
       <div class="dsec"><div class="dsec-head"><h3>${ico('info')} Details</h3></div><dl class="kv">
@@ -1764,7 +1830,7 @@ async function renderMeetings(scope = 'all') {
   const { data, count } = await mustCount(q);
   const pages = Math.max(1, Math.ceil(count / size));
   const people = [...S.people.values()].filter((p) => p.status === 'active');
-  const canCreate = true; // anyone active can write personal notes; team notes need member/admin (checked in the editor)
+  const canCreate = scope === 'personal' ? perm('personal_workspace') : (perm('meeting_notes_create') || perm('personal_workspace'));
   view.innerHTML = `
     ${scope === 'personal' ? workspaceTabs('notes') : ''}
     <div class="page-head"><div><h1>${scope === 'personal' ? 'My personal notes' : 'Meeting Notes'}</h1><p>${scope === 'personal' ? 'Notes that belong to your personal workspace. Private unless you share one. Saved to your own Google Drive when connected.' : 'Agendas, discussions, decisions and action items, newest first. Each note is saved as a Google Doc.'}</p></div>
@@ -1775,11 +1841,11 @@ async function renderMeetings(scope = 'all') {
     </div>
     <div class="toolbar">
       <select class="select" id="mn-proj" aria-label="Project"><option value="">All projects</option>${S.websites.filter((w) => !w.is_archived).map((w) => `<option value="${w.id}" ${f.website === w.id ? 'selected' : ''}>${esc(w.name)}</option>`).join('')}</select>
-      <select class="select" id="mn-type" aria-label="Meeting type"><option value="">All meeting types</option>${MEETING_TYPES.map((t) => `<option ${f.type === t ? 'selected' : ''}>${t}</option>`).join('')}</select>
+      <select class="select" id="mn-type" aria-label="Meeting type"><option value="">All meeting types</option>${S.meetingTypes.map((t) => `<option ${f.type === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>
       <select class="select" id="mn-creator" aria-label="Created by"><option value="">Created by anyone</option>${people.map((p) => `<option value="${p.id}" ${f.creator === p.id ? 'selected' : ''}>${esc(p.full_name || p.email)}</option>`).join('')}</select>
-      ${scope !== 'personal' ? `<select class="select" id="mn-scope" aria-label="Visibility"><option value="all">Team and private</option><option value="team" ${f.scope === 'team' ? 'selected' : ''}>Team notes</option><option value="private" ${f.scope === 'private' ? 'selected' : ''}>My private notes</option></select>` : ''}
+      ${scope !== 'personal' ? `<select class="select" id="mn-scope" aria-label="Visibility"><option value="all">Team and private</option><option value="team" ${f.scope === 'team' ? 'selected' : ''}>Team notes</option><option value="private" ${f.scope === 'private' ? 'selected' : ''}>${isAdmin() ? 'Private notes (all users)' : 'My private notes'}</option></select>` : ''}
     </div>
-    ${data.length ? `<div class="panel">${data.map(meetingRow).join('')}</div>` : emptyState('notebook-pen', 'No meeting notes here', f.range !== 'all' || f.website || f.type || f.creator ? 'Try a wider date range or clear the filters.' : 'Record the agenda, decisions and action items of your next meeting.', `<button class="btn btn-primary" id="mn-add2">${ico('plus')} New meeting note</button>`)}
+    ${data.length ? `<div class="panel">${data.map(meetingRow).join('')}</div>` : emptyState('notebook-pen', 'No meeting notes here', f.range !== 'all' || f.website || f.type || f.creator ? 'Try a wider date range or clear the filters.' : 'Record the agenda, decisions and action items of your next meeting.', canCreate ? `<button class="btn btn-primary" id="mn-add2">${ico('plus')} New meeting note</button>` : '')}
     ${count > size ? pager(f.page, pages, count) : ''}`;
   const set = (k, v) => { f[k] = v; f.page = 1; renderMeetings(scope); };
   $$('[data-range]', view).forEach((b) => b.addEventListener('click', () => set('range', b.dataset.range)));
@@ -1824,9 +1890,13 @@ async function openNoteModal(noteId = null, { personal = false } = {}) {
     } catch (e) { toast(errMsg(e), 'error'); return; }
     if (!canEditNote(n)) { toast('You do not have permission to edit this note', 'error'); return; }
   }
-  if (!n && !canWriteTeam()) personal = true;
+  if (!n && !perm('meeting_notes_create')) {
+    if (!perm('personal_workspace')) { toast('Your role cannot create meeting notes. Ask an administrator.', 'error'); return; }
+    personal = true;
+  }
   const isPersonal = n ? n.is_personal : personal;
-  const v = n || { title: '', meeting_type: 'Internal', agenda: '', discussion_points: '' };
+  const v = n || { title: '', meeting_type: S.meetingTypes[0] || 'Internal', agenda: '', discussion_points: '' };
+  const types = [...S.meetingTypes]; if (v.meeting_type && !types.includes(v.meeting_type)) types.push(v.meeting_type);
   const people = [...S.people.values()].filter((p) => p.status === 'active').sort((a, b) => (a.full_name || a.email).localeCompare(b.full_name || b.email));
   const aiRow = (i = {}) => `<div class="ai-row" data-id="${i.id || ''}">
     <input class="input sm d" data-k="description" placeholder="Task description" value="${esc(i.description || '')}" maxlength="1000" aria-label="Task description">
@@ -1838,20 +1908,19 @@ async function openNoteModal(noteId = null, { personal = false } = {}) {
   const repoType = isPersonal ? 'personal' : 'team';
   const m = openModal({
     title: n ? 'Edit meeting note' : (isPersonal ? 'New personal note' : 'New meeting note'), size: 'wide',
-    body: `<datalist id="mtypes">${MEETING_TYPES.map((t) => `<option value="${t}">`).join('')}</datalist>
-      <div class="form-section stack">
+    body: `      <div class="form-section stack">
         <div class="field"><label class="req" for="nf-title">Title</label><input class="input" id="nf-title" maxlength="200" value="${esc(v.title)}" placeholder="e.g. Plum POS weekly sync"></div>
         <div class="field"><label for="nf-desc">Description</label><textarea class="textarea" id="nf-desc" rows="2" maxlength="5000" placeholder="One or two lines: what this meeting was about">${esc(htmlToText(v.agenda))}</textarea></div>
         <div class="field"><label for="nf-body">Meeting notes</label><textarea class="textarea" id="nf-body" rows="14" maxlength="100000" style="min-height:260px" placeholder="Paste or type the meeting notes here. Line breaks are kept.">${esc(htmlToText(v.discussion_points))}</textarea></div>
-        <div class="field" style="max-width:320px"><label for="nf-type">Meeting type</label><input class="input" id="nf-type" list="mtypes" maxlength="60" value="${esc(v.meeting_type)}"></div>
+        <div class="field" style="max-width:320px"><label for="nf-type">Meeting type</label><select class="select" id="nf-type">${types.map((t) => `<option ${t === v.meeting_type ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>${isAdmin() ? '<span class="hint">Change this list in Settings → Meeting types.</span>' : ''}</div>
       </div>
-      <div class="form-section"><h3>${ico('paperclip')} Attachments</h3>${fileQueueWidget('nf-files', repoType)}</div>
+      <div class="form-section"><h3>${ico('paperclip')} Attachments</h3>${fileQueueWidget('nf-files', repoType, n?.owner_id)}</div>
       <div class="form-section"><h3>${ico('list-todo')} Action items</h3>
         <div class="ai-row ai-head"><span>Task</span><span>Assigned to</span><span>Due date</span><span>Priority</span><span>Status</span><span></span></div>
         <div id="nf-items">${items.map(aiRow).join('')}</div>
         <button type="button" class="btn btn-sm" id="nf-additem">${ico('plus')} Add action item</button></div>
       <div id="nf-err" class="err-text" role="alert" style="margin-top:12px"></div>`,
-    foot: `<span class="small muted" style="margin-right:auto">${driveOk(repoType) ? `${ico('cloud', 'style="width:14px;height:14px;vertical-align:-2px"')} Saved to Google Drive as a Google Doc on save` : `${ico('cloud-off', 'style="width:14px;height:14px;vertical-align:-2px"')} Google Drive not connected: the note is saved here and synced later`}</span>
+    foot: `<span class="small muted" style="margin-right:auto">${driveOk(repoType, n?.owner_id) ? `${ico('cloud', 'style="width:14px;height:14px;vertical-align:-2px"')} Saved to Google Drive as a Google Doc on save` : `${ico('cloud-off', 'style="width:14px;height:14px;vertical-align:-2px"')} Google Drive not connected: the note is saved here and synced later`}</span>
       <button class="btn" data-close>Cancel</button><button class="btn btn-primary" id="nf-save" data-busy="Saving">${n ? 'Save changes' : 'Create note'}</button>`,
   });
   const el = m.el;
@@ -1924,9 +1993,9 @@ async function openNoteDrawer(id) {
   } catch (e) { d.innerHTML = `<div class="drawer-body">${emptyState('circle-alert', 'Could not open this note', errMsg(e))}</div>`; refreshIcons(); return; }
   if (!n) { d.innerHTML = `<div class="drawer-head"><button class="btn btn-ghost btn-icon" id="dr-x">${ico('x')}</button></div><div class="drawer-body">${emptyState('eye-off', 'Note not available', 'It was deleted or you no longer have access to it.')}</div>`; refreshIcons(); $('#dr-x', d).onclick = () => closeDrawer(); return; }
   const w = site(n.website_id); const editable = canEditNote(n);
-  const canDeleteForever = n.is_archived && ((n.is_personal && n.owner_id === me()) || (!n.is_personal && isAdmin()));
+  const canDeleteForever = n.is_archived && (isAdmin() || (n.is_personal && n.owner_id === me() && perm('trash_access')));
   const section = (title, icon, html) => !isBlankHtml(html) ? `<div class="dsec"><div class="dsec-head"><h3>${ico(icon)} ${title}</h3></div><div class="prose">${sanitize(html)}</div></div>` : '';
-  const canSetStatus = (i) => editable || (i.assigned_to === me() && canWriteTeam());
+  const canSetStatus = (i) => editable || (i.assigned_to === me() && perm('action_items_update'));
   d.innerHTML = `
     <div class="drawer-head">
       <div class="row">${w ? `<span class="proj" style="--pc:${esc(w.color)}"><span class="dot"></span><span>${esc(w.name)}</span></span>` : `<span class="small muted">Meeting note</span>`}<div class="spacer"></div>
@@ -1938,7 +2007,7 @@ async function openNoteDrawer(id) {
         ${editable && !n.is_archived ? `<button class="btn btn-sm btn-primary" id="nd-edit">${ico('pencil')} Edit note</button>` : ''}
         ${editable && !n.is_archived && n.sync_status !== 'synced' ? `<button class="btn btn-sm" id="nd-sync" data-busy="Syncing">${ico('refresh-cw')} ${n.sync_status === 'failed' ? 'Retry sync' : 'Sync to Drive'}</button>` : ''}
         ${n.drive_url && safeUrl(n.drive_url) ? `<a class="btn btn-sm" href="${esc(safeUrl(n.drive_url))}" target="_blank" rel="noopener noreferrer">${ico('external-link')} Open Google Doc</a>` : ''}
-        ${editable ? (n.is_archived ? `<button class="btn btn-sm" id="nd-restore">${ico('rotate-ccw')} Restore</button>` : `<button class="btn btn-sm" id="nd-archive">${ico('archive')} Archive</button>`) : ''}
+        ${editable && perm('trash_access') ? (n.is_archived ? `<button class="btn btn-sm" id="nd-restore">${ico('rotate-ccw')} Restore</button>` : `<button class="btn btn-sm" id="nd-archive">${ico('archive')} Archive</button>`) : ''}
         ${canDeleteForever ? `<button class="btn btn-sm btn-danger" id="nd-delete">${ico('trash-2')} Delete permanently</button>` : ''}
       </div>
       ${n.sync_status === 'failed' ? `<div class="notice err" style="margin-top:12px">${ico('cloud-off')}<div><b>Sync failed.</b> ${esc(n.sync_error || '')} The note is safe in the database.</div></div>` : ''}
@@ -1954,7 +2023,7 @@ async function openNoteDrawer(id) {
       ${section('Additional notes', 'sticky-note', n.additional_notes)}
       <div class="dsec"><div class="dsec-head"><h3>${ico('paperclip')} Attachments <span class="n">${files.length}</span></h3></div>
         ${files.length ? files.map((f) => fileRow(f, editable)).join('') : '<p class="small muted" style="margin-bottom:10px">No attachments.</p>'}
-        ${editable && !n.is_archived ? `<div style="margin-top:10px">${fileQueueWidget('nd-files', n.is_personal ? 'personal' : 'team')}<button class="btn btn-sm btn-primary" id="nd-upload" style="margin-top:8px;display:none">${ico('upload')} Upload attachment</button></div>` : ''}</div>
+        ${editable && !n.is_archived ? `<div style="margin-top:10px">${fileQueueWidget('nd-files', n.is_personal ? 'personal' : 'team', n.owner_id)}<button class="btn btn-sm btn-primary" id="nd-upload" style="margin-top:8px;display:none">${ico('upload')} Upload attachment</button></div>` : ''}</div>
       <div class="dsec"><div class="dsec-head"><h3>${ico('info')} Details</h3></div><dl class="kv">
         <dt>Created by</dt><dd>${esc(personName(n.created_by))}</dd><dt>Created</dt><dd>${fmtDateTime(n.created_at)}</dd>
         <dt>Updated by</dt><dd>${esc(personName(n.updated_by || n.created_by))}</dd><dt>Updated</dt><dd>${fmtDateTime(n.updated_at)}</dd>
@@ -2051,8 +2120,8 @@ async function renderActivity() {
   const pages = Math.max(1, Math.ceil(count / size));
   const people = [...S.people.values()].sort((a, b) => (a.full_name || a.email).localeCompare(b.full_name || b.email));
   view.innerHTML = `
-    <div class="page-head"><div><h1>Activity History</h1><p>${isAdmin() ? 'Every recorded change across the team, plus sign-ins and account changes.' : 'Changes to shared resources and your own workspace.'} Records cannot be edited or deleted.</p></div>
-      <button class="btn" id="ac-export">${ico('file-down')} Export CSV</button></div>
+    <div class="page-head"><div><h1>Activity History</h1><p>${isAdmin() ? 'Every recorded change across the team, including private workspaces, sign-ins and account changes.' : 'Changes to shared resources and your own workspace.'} Records cannot be edited or deleted.</p></div>
+      ${perm('export_data') ? `<button class="btn" id="ac-export">${ico('file-down')} Export CSV</button>` : ''}</div>
     <div class="toolbar">
       <select class="select" id="ac-action" aria-label="Action"><option value="">All actions</option>${Object.entries(ACTION_LABELS).map(([k, v]) => `<option value="${k}" ${f.action === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
       <select class="select" id="ac-rtype" aria-label="Resource type"><option value="">All resources</option>${[['asset', 'Assets'], ['meeting_note', 'Meeting notes'], ['action_item', 'Action items'], ['website', 'Projects'], ['category', 'Categories'], ['drive_connection', 'Google Drive'], ['session', 'Sign-ins'], ['profile', 'Users']].map(([k, v]) => `<option value="${k}" ${f.rtype === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
@@ -2074,7 +2143,7 @@ async function renderActivity() {
   [['ac-action', 'action'], ['ac-rtype', 'rtype'], ['ac-user', 'user'], ['ac-from', 'from'], ['ac-to', 'to']].forEach(([id, k]) => $('#' + id).addEventListener('change', (e) => set(k, e.target.value)));
   $('#ac-clear')?.addEventListener('click', () => { Object.assign(f, { action: '', rtype: '', user: '', from: '', to: '', page: 1 }); renderActivity(); });
   $$('[data-act-res]', view).forEach((r) => r.addEventListener('click', () => openResource(r.dataset.actType, r.dataset.actRes)));
-  $('#ac-export').addEventListener('click', (e) => busy(e.currentTarget, async () => {
+  $('#ac-export')?.addEventListener('click', (e) => busy(e.currentTarget, async () => {
     try {
       const rows = await must(activityQuery(f).limit(5000));
       downloadBlob(`activity-${isoDate(new Date())}.csv`, new Blob([toCSV(rows, [['created_at', 'Timestamp (UTC)'], ['user_name', 'User'], ['user_email', 'Email'], ['action_type', 'Action'], ['resource_type', 'Resource type'], ['resource_id', 'Resource ID'], ['resource_name', 'Resource'], ['previous_value', 'Previous value'], ['new_value', 'New value']])], { type: 'text/csv;charset=utf-8' }));
@@ -2121,8 +2190,8 @@ async function renderTrash() {
     ? await must(S.sb.from('assets').select('id,name,website_id,is_personal,owner_id,visibility,is_locked,created_by,archived_at,archived_by').eq('is_archived', true).order('archived_at', { ascending: false }).limit(200))
     : await must(S.sb.from('meeting_notes').select('id,title,website_id,is_personal,owner_id,visibility,meeting_date,archived_at,archived_by').eq('is_archived', true).order('archived_at', { ascending: false }).limit(200));
   const eligibleAt = (r) => new Date(new Date(r.archived_at).getTime() + S.retentionDays * 86400000);
-  const canRestore = (r) => tab === 'assets' ? canEditAsset({ ...r, is_locked: r.is_locked }) : canEditNote(r);
-  const canPurge = (r) => (r.is_personal && r.owner_id === me()) || (!r.is_personal && isAdmin());
+  const canRestore = (r) => perm('trash_access') && (tab === 'assets' ? canEditAsset({ ...r, is_locked: r.is_locked }) : canEditNote(r));
+  const canPurge = (r) => isAdmin() || (r.is_personal && r.owner_id === me() && perm('trash_access'));
   view.innerHTML = `<div class="page-head"><div><h1>Trash / Archive</h1><p>Archived items keep their links, files and history. Permanent deletion is possible ${S.retentionDays} days after archiving and needs confirmation.</p></div>
     <div class="seg"><button class="${tab === 'assets' ? 'on' : ''}" data-tt="assets">${ico('library')} Assets</button><button class="${tab === 'notes' ? 'on' : ''}" data-tt="notes">${ico('notebook-pen')} Meeting notes</button></div></div>
     ${rows.length ? `<div class="table-wrap"><table class="tbl"><thead><tr><th>Name</th><th class="hide-sm">Project</th><th>Archived</th><th class="hide-sm">By</th><th></th></tr></thead><tbody>
@@ -2146,17 +2215,19 @@ async function renderTrash() {
 
 /* ============================ Settings ==================================== */
 const SETTINGS_TABS = [['profile', 'Profile', 'user-cog'], ['drive', 'Google Drive', 'hard-drive'], ['projects', 'Projects & websites', 'globe'],
-  ['categories', 'Categories', 'tags'], ['users', 'Users & roles', 'users'], ['data', 'Data & usage', 'gauge']];
+  ['categories', 'Categories', 'tags'], ['types', 'Meeting types', 'list'], ['users', 'Users & roles', 'users'],
+  ['permissions', 'Roles & permissions', 'shield-check'], ['data', 'Data & usage', 'gauge']];
+const ADMIN_TABS = ['types', 'users', 'permissions'];
 async function renderSettings() {
   const view = $('#view');
-  const tabs = SETTINGS_TABS.filter((t) => t[0] !== 'users' || isAdmin());
+  const tabs = SETTINGS_TABS.filter((t) => !ADMIN_TABS.includes(t[0]) || isAdmin());
   if (!tabs.some((t) => t[0] === S.settingsTab)) S.settingsTab = 'profile';
   view.innerHTML = `<div class="page-head"><div><h1>Settings</h1><p>Your profile, Google Drive connections and team configuration.</p></div></div>
     <div class="settings"><nav class="settings-nav">${tabs.map(([k, l, i]) => `<button class="${S.settingsTab === k ? 'on' : ''}" data-st="${k}">${ico(i)} ${l}</button>`).join('')}</nav><div id="set-body">${loadingBlock()}</div></div>`;
   $$('[data-st]', view).forEach((b) => b.addEventListener('click', () => { S.settingsTab = b.dataset.st; renderSettings(); }));
   refreshIcons();
   const body = $('#set-body');
-  await ({ profile: setProfile, drive: setDrive, projects: setProjects, categories: setCategories, users: setUsers, data: setData }[S.settingsTab])(body);
+  await ({ profile: setProfile, drive: setDrive, projects: setProjects, categories: setCategories, users: setUsers, types: setMeetingTypes, permissions: setPermissions, data: setData }[S.settingsTab])(body);
   refreshIcons();
 }
 
@@ -2354,6 +2425,7 @@ function openCategoryModal(id = null, scope = 'team') {
 
 async function setUsers(body) {
   const users = await must(S.sb.from('profiles').select('*, user_roles!user_roles_user_id_fkey(role)').order('created_at', { ascending: true }));
+  users.forEach((u) => S.people.set(u.id, { id: u.id, full_name: u.full_name, email: u.email, status: u.status, avatar_url: u.avatar_url }));
   const roleOf = (u) => { const r = u.user_roles; return (Array.isArray(r) ? r[0]?.role : r?.role) || 'viewer'; };
   const pending = users.filter((u) => u.status === 'pending');
   body.innerHTML = `${pending.length ? `<div class="notice warn" style="margin-bottom:16px">${ico('user-plus')}<div><b>${pending.length} account${pending.length > 1 ? 's' : ''} waiting for approval.</b> Approve people you recognise; they get the role shown next to their name.</div></div>` : ''}
@@ -2367,9 +2439,11 @@ async function setUsers(body) {
           : u.status === 'active' ? `<button class="btn btn-sm" data-ustat="${u.id}" data-to="disabled">Disable</button>` : `<button class="btn btn-sm" data-ustat="${u.id}" data-to="active">Enable</button>`}</td></tr>`; }).join('')}
     </tbody></table></div></div>
     <div class="set-card"><h2>What each role can do</h2><dl class="kv" style="grid-template-columns:150px 1fr">
-      <dt>Administrator</dt><dd>Everything a team member can do, plus manage users, roles, projects, categories, the team Google Drive and locked assets, and permanently delete archived team items.</dd>
-      <dt>Team member</dt><dd>Add and edit shared assets (except locked ones they did not create), upload files, create meeting notes, update tasks, manage a personal workspace.</dd>
-      <dt>Read-only</dt><dd>View shared assets and meeting notes and open links. Can keep a personal workspace but cannot change shared resources.</dd></dl></div>`;
+      <dt>Administrator</dt><dd>Everything, always: all features, every user's private items, users and roles, permissions, projects, categories, meeting types, the team Google Drive, locked assets and permanent deletion.</dd>
+      <dt>Team member</dt><dd>${esc(permSummary('member'))}</dd>
+      <dt>Read-only</dt><dd>${esc(permSummary('viewer'))}</dd></dl>
+      <p class="small muted" style="margin-top:12px">Change what Team members and Read-only users can do in <button class="link-btn" id="to-perms">Roles & permissions</button>.</p></div>`;
+  $('#to-perms', body)?.addEventListener('click', () => { S.settingsTab = 'permissions'; renderSettings(); });
   $$('[data-role]', body).forEach((s) => s.addEventListener('change', async () => {
     try { await must(S.sb.from('user_roles').update({ role: s.value }).eq('user_id', s.dataset.role)); toast('Role updated'); }
     catch (e) { toast(errMsg(e), 'error'); setUsers(body).then(refreshIcons); }
@@ -2385,9 +2459,9 @@ async function setData(body) {
   let usage = null;
   if (isAdmin()) { try { usage = await must(S.sb.rpc('usage_stats')); } catch { usage = null; } }
   const dbMB = usage ? usage.database_bytes / 1048576 : 0;
-  body.innerHTML = `<div class="set-card"><h2>Export</h2><p class="lead">Download what you can see. Exports respect your permissions.</p>
+  body.innerHTML = `${perm('export_data') ? `<div class="set-card"><h2>Export</h2><p class="lead">Download what you can see. Exports respect your permissions.</p>
       <div class="row wrap"><button class="btn" data-exp="assets-csv">${ico('file-down')} Team assets (CSV)</button><button class="btn" data-exp="assets-json">${ico('file-down')} Team assets with links (JSON)</button>
-      <button class="btn" data-exp="mine">${ico('file-down')} My workspace (CSV)</button><button class="btn" data-exp="notes">${ico('file-down')} Meeting notes (JSON)</button><button class="btn" data-exp="activity">${ico('file-down')} Activity history (CSV)</button></div></div>
+      <button class="btn" data-exp="mine">${ico('file-down')} My workspace (CSV)</button><button class="btn" data-exp="notes">${ico('file-down')} Meeting notes (JSON)</button><button class="btn" data-exp="activity">${ico('file-down')} Activity history (CSV)</button></div></div>` : ''}
     ${isAdmin() ? `<div class="set-card"><h2>Retention</h2><p class="lead">Archived items can be permanently deleted only after this many days.</p>
       <div class="row"><input type="number" class="input" id="ret-days" min="0" max="3650" value="${S.retentionDays}" style="width:120px"><span class="muted">days</span><button class="btn" id="ret-save" data-busy="Saving">Save</button></div></div>
     <div class="set-card"><h2>Usage</h2><p class="lead">Supabase's free plan includes a 500 MB database. Files are stored in Google Drive, not here, so this mostly grows with history.</p>
@@ -2417,6 +2491,144 @@ async function setData(body) {
     if (!(await confirmDialog({ title: 'Change Supabase project?', message: 'You will be signed out and asked for a new project URL and key.', confirmText: 'Continue' }))) return;
     localStorage.removeItem('cah.config'); await S.sb.auth.signOut(); location.reload();
   });
+}
+
+/* ============================ Roles & permissions (admin) ================= */
+function permSummary(role) {
+  const on = PERMISSIONS.filter(([k]) => (S.perms || mergePerms(null))[role]?.[k]).map(([, label]) => label);
+  return on.length ? on.join(' · ') : 'View shared assets and open links only.';
+}
+function setPermissions(body) {
+  const draft = JSON.parse(JSON.stringify(S.perms || mergePerms(null)));
+  const box = (role, key) => `<input type="checkbox" data-perm="${role}:${key}" ${draft[role][key] ? 'checked' : ''} aria-label="${esc(ROLE_LABEL[role])}: ${esc(key)}" style="width:18px;height:18px;accent-color:var(--accent)">`;
+  body.innerHTML = `<div class="set-card"><h2>Roles & permissions</h2>
+      <p class="lead">Choose what Team members and Read-only users can do. Administrators always have every permission. The database enforces these rules, so hiding a feature here also blocks it for anyone using the API directly.</p>
+      <div class="table-wrap" style="box-shadow:none"><table class="tbl"><thead><tr><th>Feature</th><th style="text-align:center">Administrator</th><th style="text-align:center">Team member</th><th style="text-align:center">Read-only</th></tr></thead><tbody>
+        ${PERMISSIONS.map(([k, label, desc]) => `<tr><td><div style="font-weight:550">${esc(label)}</div><div class="small muted">${esc(desc)}</div></td>
+          <td style="text-align:center"><span class="badge green">${ico('check')} Always</span></td>
+          <td style="text-align:center">${box('member', k)}</td><td style="text-align:center">${box('viewer', k)}</td></tr>`).join('')}
+      </tbody></table></div>
+      <div class="row" style="margin-top:14px"><button class="btn btn-primary" id="pm-save" data-busy="Saving">Save permissions</button><button class="btn" id="pm-reset">Reset to defaults</button>
+        <span class="small muted">People see the change the next time they open or reload the dashboard.</span></div></div>
+    <div class="set-card"><h2>Always administrator-only</h2><p class="lead">These cannot be given to other roles:</p>
+      <ul class="small" style="margin:0;padding-left:18px;color:var(--text-2);line-height:1.9">
+        <li>Approving, disabling and changing the role of users</li><li>Changing these permissions and the meeting type list</li>
+        <li>Adding, editing and archiving projects and team categories</li><li>Connecting or disconnecting the team Google Drive and sharing its folder</li>
+        <li>Locking assets, setting the retention period and permanently deleting archived team items</li>
+        <li>Seeing and editing every user's private My Workspace items</li></ul></div>`;
+  $$('[data-perm]', body).forEach((c) => c.addEventListener('change', () => { const [r, k] = c.dataset.perm.split(':'); draft[r][k] = c.checked; }));
+  $('#pm-reset', body).addEventListener('click', () => { S.perms = mergePerms(null); setPermissions(body); refreshIcons(); toast('Defaults loaded. Click Save permissions to apply them.', 'info'); });
+  $('#pm-save', body).addEventListener('click', (e) => busy(e.currentTarget, async () => {
+    try { await must(S.sb.from('app_settings').upsert({ key: 'role_permissions', value: draft })); S.perms = mergePerms(draft); toast('Permissions saved'); }
+    catch (ex) { toast(errMsg(ex), 'error'); }
+  }));
+}
+
+/* ============================ Meeting types (admin) ======================= */
+function setMeetingTypes(body) {
+  let list = [...S.meetingTypes];
+  const render = () => {
+    body.innerHTML = `<div class="set-card"><h2>Meeting types</h2>
+      <p class="lead">The choices in the Meeting type dropdown and filter. Renaming or removing a type does not change notes that already use it.</p>
+      <div class="stack" style="gap:8px;max-width:520px" id="mt-list">${list.map((t, i) => `<div class="row">
+        <input class="input" data-mt="${i}" value="${esc(t)}" maxlength="60" aria-label="Meeting type ${i + 1}">
+        <button class="btn btn-ghost btn-icon" data-up="${i}" ${i === 0 ? 'disabled' : ''} aria-label="Move up">${ico('arrow-up')}</button>
+        <button class="btn btn-ghost btn-icon" data-down="${i}" ${i === list.length - 1 ? 'disabled' : ''} aria-label="Move down">${ico('arrow-down')}</button>
+        <button class="btn btn-ghost btn-icon" data-del="${i}" ${list.length === 1 ? 'disabled' : ''} aria-label="Remove">${ico('trash-2')}</button></div>`).join('')}</div>
+      <div class="row" style="margin-top:12px;max-width:520px"><input class="input" id="mt-new" maxlength="60" placeholder="New meeting type, e.g. Board meeting"><button class="btn" id="mt-add">${ico('plus')} Add</button></div>
+      <div class="row" style="margin-top:16px"><button class="btn btn-primary" id="mt-save" data-busy="Saving">Save meeting types</button><span class="small muted" id="mt-msg"></span></div></div>`;
+    refreshIcons();
+    const sync = () => { $$('[data-mt]', body).forEach((inp) => { list[Number(inp.dataset.mt)] = inp.value; }); };
+    $$('[data-up]', body).forEach((b) => b.addEventListener('click', () => { sync(); const i = Number(b.dataset.up); [list[i - 1], list[i]] = [list[i], list[i - 1]]; render(); }));
+    $$('[data-down]', body).forEach((b) => b.addEventListener('click', () => { sync(); const i = Number(b.dataset.down); [list[i + 1], list[i]] = [list[i], list[i + 1]]; render(); }));
+    $$('[data-del]', body).forEach((b) => b.addEventListener('click', () => { sync(); list.splice(Number(b.dataset.del), 1); render(); }));
+    const add = () => { sync(); const v = $('#mt-new', body).value.trim(); if (!v) return; if (list.some((t) => t.trim().toLowerCase() === v.toLowerCase())) { toast('That meeting type already exists', 'error'); return; } list.push(v); render(); $('#mt-new', body).focus(); };
+    $('#mt-add', body).addEventListener('click', add);
+    $('#mt-new', body).addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
+    $('#mt-save', body).addEventListener('click', (e) => busy(e.currentTarget, async () => {
+      sync();
+      const seen = new Set(); const clean = [];
+      for (const t of list.map((x) => x.trim().slice(0, 60))) { if (t && !seen.has(t.toLowerCase())) { seen.add(t.toLowerCase()); clean.push(t); } }
+      if (!clean.length) { toast('Keep at least one meeting type', 'error'); return; }
+      try { await must(S.sb.from('app_settings').upsert({ key: 'meeting_types', value: clean.slice(0, 50) })); S.meetingTypes = clean.slice(0, 50); list = [...S.meetingTypes]; render(); toast('Meeting types saved'); }
+      catch (ex) { toast(errMsg(ex), 'error'); }
+    }));
+  };
+  render();
+}
+
+/* ============================ Guide ======================================= */
+function markGuideSeen() { try { localStorage.setItem('cah.guideSeen.' + me(), '1'); } catch { /* ignore */ } }
+function guideBanner() {
+  try { if (localStorage.getItem('cah.guideSeen.' + me())) return ''; } catch { return ''; }
+  return `<div class="notice info" id="guide-banner" style="margin-bottom:16px;align-items:center">${ico('book-open')}<div style="flex:1"><b>New here?</b> The Guide explains how to find things, add assets, write meeting notes, and what your role can do.</div>
+    <button class="btn btn-sm btn-primary" id="gb-open">Open the Guide</button><button class="btn btn-sm btn-ghost btn-icon" id="gb-x" aria-label="Dismiss">${ico('x')}</button></div>`;
+}
+function renderGuide() {
+  markGuideSeen();
+  const view = $('#view');
+  const y = (ok) => ok ? `<span class="badge green">${ico('check')} Yes</span>` : `<span class="badge">${ico('minus')} No</span>`;
+  const step = (items) => `<ol class="guide-steps">${items.map((t) => `<li>${t}</li>`).join('')}</ol>`;
+  const b = (t) => `<b>${esc(t)}</b>`;
+  const sections = [
+    ['start', 'Getting started', 'rocket', `
+      <p>You are signed in as <b>${esc(S.profile.full_name || S.profile.email)}</b> with the role <span class="badge blue">${esc(ROLE_LABEL[S.role] || S.role)}</span>.</p>
+      <p><b>How new people join:</b></p>
+      ${step([`Open the hub's web address and click ${b('Create an account')} on the sign-in page.`, 'Enter your name, work email and a password of at least 8 characters, then confirm your email from the message you receive.',
+        `Sign in. You will see ${b('Waiting for approval')} until an administrator approves you in Settings → Users & roles.`, `Click ${b('Check again')}. You land on the Overview.`])}
+      <p>Forgot your password? Use ${b('Forgot password?')} on the sign-in page. Change your name or password any time in Settings → Profile.</p>`],
+    ['role', 'What you can do', 'shield-check', isAdmin()
+      ? `<p>As an <b>administrator</b> you can use every feature and see everything, including other people's private items. Your extra tools are explained under ${b('For administrators')} below.</p>`
+      : `<p>Your administrator decides what each role can do. With the role ${b(ROLE_LABEL[S.role] || S.role)} you currently have:</p>
+        <div class="table-wrap" style="box-shadow:none"><table class="tbl"><tbody>${PERMISSIONS.map(([k, label, desc]) => `<tr><td><div style="font-weight:550">${esc(label)}</div><div class="small muted">${esc(desc)}</div></td><td style="text-align:right">${y(perm(k))}</td></tr>`).join('')}</tbody></table></div>
+        <p class="small muted" style="margin-top:8px">Everyone can search, open links, download files they can see, use Favorites and Recently Viewed, and receive notifications. Need more access? Ask an administrator.</p>`],
+    ['find', 'Finding things', 'search', `
+      ${step([`Press ${b('Ctrl + K')} (Cmd + K on Mac) or click the search bar to search names, descriptions, links, tags, file names, meeting notes and action items. Use the chips and filters to narrow by type, project, person or date.`,
+        `Click a project under ${b('Projects')} in the sidebar to see only its assets.`,
+        `In ${b('Team Repository')}, filter by category, type, creator or tag, switch between grid and list view, and sort.`,
+        `Click the heart on any card to add it to ${b('Favorites')}; use ${b('Pin')} in an asset's panel to keep it at the top of the Overview.`,
+        `${b('Recently Viewed')} lists what you opened; the ${b('Frequent')} tab sorts by how often.`])}`],
+    ['assets', 'Assets, links and files', 'library', `
+      <p>An <b>asset</b> is one thing your team uses, usually a website or product, with all its links in one card: production, QA, admin panel, design file, documentation.</p>
+      ${perm('team_assets_add') ? step([`Click ${b('Add asset')} (or ${b('Quick add → Team asset')}).`, 'Give it a name, choose the project, category and type, and add one row per link. Use Add another link for each environment.', 'Add tags and notes, attach files if needed, and click Create asset.']) : '<p class="small muted">Your role cannot add team assets.</p>'}
+      <p><b>Changing a link:</b> open the asset, click the pencil next to the link, enter the new address and an optional note, then ${b('Update URL')}. Every change is kept in ${b('Version history')}${perm('team_assets_edit') || perm('team_assets_add') ? `, and ${b('Restore this URL')} brings an old address back` : ''}.</p>
+      <p><b>Files:</b> ${perm('files_upload') ? `drop files into the Files area of an asset and click ${b('Upload attachment')}. They are saved in the team Google Drive, up to ${CONFIG.MAX_UPLOAD_MB} MB each.` : 'you can download files from any asset you can see.'} Use the download icon to get a copy. Never store passwords in notes or files.</p>`],
+    ['notes', 'Meeting notes and action items', 'notebook-pen', `
+      ${perm('meeting_notes_view') ? '' : '<p class="small muted">Your role cannot see team meeting notes. You can still keep private notes in My Workspace if allowed.</p>'}
+      ${perm('meeting_notes_create') || perm('personal_workspace') ? step([`Go to ${b('Meeting Notes')} and click ${b('New meeting note')}${perm('meeting_notes_create') ? '' : ' (from My Workspace → My notes)'}.`,
+        `Fill in the ${b('Title')} and a one-line ${b('Description')}, then paste or type the ${b('Meeting notes')}. Line breaks are kept.`,
+        `Pick the ${b('Meeting type')}, attach files, and add ${b('Action items')} with a person, due date, priority and status.`,
+        `Click ${b('Create note')}. The note is dated today and saved as a Google Doc. If it shows ${b('Sync failed')}, the note is still safe: click ${b('Retry sync')} later.`]) : ''}
+      <p><b>Action items:</b> people are notified when a task is assigned to them, and again when it is due within two days. ${perm('action_items_update') ? 'Change the status of your own tasks from the note, and find them all under My open action items on the Overview.' : 'Your open tasks are listed on the Overview.'}</p>`],
+    ...(perm('personal_workspace') ? [['workspace', 'My Workspace', 'user-round', `
+      <p>${b('My Workspace')} holds your own assets and notes. They are hidden from other team members, but <b>administrators can see them</b>.</p>
+      ${step([`Add items with ${b('Add personal asset')} or ${b('My notes → New meeting note')}.`, `To keep private files, connect your own Google Drive in ${b('Settings → Google Drive → My Google Drive')}.`,
+        `Ready to share one item? Open it and click ${b('Share with team')}. It appears in the Team Repository but only you can edit it. ${b('Make private')} hides it again.`])}`]] : []),
+    ['alerts', 'Notifications and history', 'bell', `
+      <p>The bell shows new shared assets, link changes on your favorites, new meeting notes, tasks assigned to you, upcoming deadlines and Drive problems. Click one to open it; ${b('Mark all as read')} clears them.</p>
+      ${perm('activity_view') ? `<p>${b('Activity History')} lists who changed what and when. Nobody can edit or delete these records.</p>` : ''}`],
+    ...(perm('trash_access') ? [['trash', 'Archive and restore', 'archive', `
+      <p>${b('Archive')} in an asset or note moves it to ${b('Trash / Archive')} with its links, files and history. Click ${b('Restore')} there to bring it back. Permanent deletion is only possible after the retention period and asks you to type DELETE.</p>`]] : []),
+    ...(isAdmin() ? [['admin', 'For administrators', 'settings', `
+      ${step([`${b('Approve new people:')} Settings → Users & roles → Approve, then pick their role (Team member or Read-only). Disable leavers there too.`,
+        `${b('Decide what each role can do:')} Settings → Roles & permissions. Tick or untick features for Team members and Read-only users, then Save. People see the change after reloading.`,
+        `${b('Manage meeting types:')} Settings → Meeting types. Add, rename, reorder or remove, then Save.`,
+        `${b('Projects and categories:')} Settings → Projects & websites and Categories. No code changes are needed.`,
+        `${b('See private items:')} My Workspace → choose “All users’ items”. Private notes: Meeting Notes → “Private notes (all users)”.`,
+        `${b('Team Google Drive:')} Settings → Google Drive. Connect the team account and share its folder with anyone who needs to open files directly in Drive.`,
+        `${b('Housekeeping:')} Settings → Data & usage for exports, the retention period, database size and clearing old notifications.`])}`]] : []),
+    ['help', 'Common questions', 'circle-help', `
+      <dl class="kv" style="grid-template-columns:220px 1fr">
+        <dt>I can't find a button</dt><dd>Your role may not include that feature. Ask an administrator; they can change it in Roles & permissions.</dd>
+        <dt>An upload or Drive sync failed</dt><dd>The Google Drive connection may need reconnecting. The item itself is saved. Try again later or tell an administrator.</dd>
+        <dt>“Waiting for approval”</dt><dd>An administrator has not approved your account yet.</dd>
+        <dt>Something I added disappeared</dt><dd>It may have been archived. Ask someone with Trash access to restore it.</dd></dl>`],
+  ];
+  view.innerHTML = `<div class="page-head"><div><h1>Guide</h1><p>How to use Centralized Asset Hub, tailored to your role.</p></div></div>
+    <div class="guide-toc">${sections.map(([id, title, icon]) => `<button class="proj-pill" data-jump="${id}">${ico(icon)} ${esc(title)}</button>`).join('')}</div>
+    ${sections.map(([id, title, icon, html]) => `<section class="set-card guide-sec" id="g-${id}"><h2 style="display:flex;align-items:center;gap:8px">${ico(icon)} ${esc(title)}</h2><div class="prose" style="margin-top:10px">${html}</div></section>`).join('')}`;
+  $$('[data-jump]', view).forEach((b) => b.addEventListener('click', () => $('#g-' + b.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' })));
+  refreshIcons();
 }
 
 function handleDriveReturn() {
@@ -2567,10 +2779,11 @@ function openSearch(initial = '') {
 /* ============================ Quick add & quick upload ==================== */
 function openQuickAdd(anchor) {
   const p = openPopover(anchor, `
-    ${canWriteTeam() ? `<button class="pop-item" data-q="team">${ico('library')} Team asset</button>` : ''}
-    <button class="pop-item" data-q="personal">${ico('user-round')} Personal asset</button>
-    <button class="pop-item" data-q="note">${ico('notebook-pen')} Meeting note</button>
-    <button class="pop-item" data-q="upload">${ico('upload')} Upload file to an asset</button>
+    ${perm('team_assets_add') ? `<button class="pop-item" data-q="team">${ico('library')} Team asset</button>` : ''}
+    ${perm('personal_workspace') ? `<button class="pop-item" data-q="personal">${ico('user-round')} Personal asset</button>` : ''}
+    ${perm('meeting_notes_create') || perm('personal_workspace') ? `<button class="pop-item" data-q="note">${ico('notebook-pen')} Meeting note</button>` : ''}
+    ${perm('files_upload') || perm('personal_workspace') ? `<button class="pop-item" data-q="upload">${ico('upload')} Upload file to an asset</button>` : ''}
+    <div class="pop-sep"></div><button class="pop-item" data-q="guide">${ico('book-open')} How to use the hub</button>
     ${isAdmin() ? `<div class="pop-sep"></div><button class="pop-item" data-q="project">${ico('globe')} Project / website</button><button class="pop-item" data-q="category">${ico('tags')} Category</button>` : ''}`);
   $$('[data-q]', p).forEach((b) => b.addEventListener('click', () => {
     closePopover();
@@ -2578,6 +2791,7 @@ function openQuickAdd(anchor) {
     if (q === 'team' || q === 'personal') openAssetModal(null, q);
     else if (q === 'note') openNoteModal();
     else if (q === 'upload') openQuickUpload();
+    else if (q === 'guide') go('guide');
     else if (q === 'project') openProjectModal();
     else if (q === 'category') openCategoryModal(null, 'team');
   }));
@@ -2603,8 +2817,8 @@ async function openQuickUpload() {
     const a = assets.find((x) => x.id === $('#qu-asset', el).value);
     if (!a) { $('#qu-files-wrap', el).innerHTML = '<p class="small muted">Choose an asset first.</p>'; $('#qu-go', el).disabled = true; return; }
     const repo = a.is_personal ? 'personal' : 'team';
-    $('#qu-files-wrap', el).innerHTML = fileQueueWidget('qu-files', repo); refreshIcons();
-    fq = bindFileQueue($('#qu-files', el)); $('#qu-go', el).disabled = !driveOk(repo);
+    $('#qu-files-wrap', el).innerHTML = fileQueueWidget('qu-files', repo, a.owner_id); refreshIcons();
+    fq = bindFileQueue($('#qu-files', el)); $('#qu-go', el).disabled = !canUpload(repo, a.owner_id);
   });
   $('#qu-go', el).addEventListener('click', (e) => busy(e.currentTarget, async () => {
     const id = $('#qu-asset', el).value;
