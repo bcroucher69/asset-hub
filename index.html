@@ -655,6 +655,65 @@ body{background:
 #profile-btn .avatar{background:linear-gradient(135deg,#4A7BF2,#1F44B8);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 10px -4px rgba(36,87,214,.6)}
 .notif-count{top:2px;right:2px}
 @media (max-width:560px){.topbar{gap:4px}}
+
+/* Links & repositories */
+.badge.teal{background:linear-gradient(180deg,#E6F6F8,#D6EEF2);color:#0E6576}
+.link-badge{border:0;cursor:pointer;font:inherit}
+.ver-chip{display:inline-flex;align-items:center;height:calc(18px * var(--fz));padding:0 6px;border-radius:9px;font-size:calc(10.5px * var(--fz));font-weight:700;
+  color:#4B3A8F;background:linear-gradient(180deg,#F1EDFC,#E6DFFA);letter-spacing:.02em;flex:none;vertical-align:middle}
+.lk-toolbar .lk-search{max-width:420px}
+.pill-n{font-size:calc(11px * var(--fz));font-weight:600;color:var(--muted);margin-left:2px}
+.env-pill{padding-left:5px}
+.lk-summary{margin:2px 0 10px}
+.link-cards{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.link-card{cursor:pointer;gap:8px}
+.link-card .lc-top{display:flex;align-items:center;gap:6px;min-width:0}
+.link-card .lc-title{display:flex;align-items:center;gap:6px;font-size:calc(15px * var(--fz));font-weight:600;line-height:1.3;min-width:0}
+.link-card .lc-a{color:var(--text);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.link-card .lc-go{width:calc(15px * var(--fz));height:calc(15px * var(--fz));color:var(--muted);flex:none;transition:transform .3s var(--spring),color .2s}
+.link-card:hover .lc-a{color:var(--accent)}
+.link-card:hover .lc-go{color:var(--accent);transform:translate(2px,-2px)}
+.link-card .lc-url{display:flex;align-items:center;gap:7px;min-width:0;font-size:calc(12.5px * var(--fz));color:var(--text-2);
+  background:rgba(20,33,61,.035);border:1px solid rgba(20,33,61,.06);border-radius:8px;padding:6px 8px}
+.lc-fav{display:grid;place-items:center;width:calc(20px * var(--fz));height:calc(20px * var(--fz));border-radius:6px;flex:none;font-size:calc(11px * var(--fz));font-weight:700;color:#fff;
+  background:linear-gradient(135deg,var(--pc,#55607A),color-mix(in srgb,var(--pc,#55607A) 60%,#000))}
+.lc-host{font-weight:600;color:var(--text);white-space:nowrap}
+.lc-path{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);min-width:0}
+.link-card .lc-asset{display:flex;align-items:center;gap:6px;min-width:0;border:0;background:none;padding:0;font:inherit;font-size:calc(12.5px * var(--fz));color:var(--text-2);cursor:pointer;text-align:left}
+.link-card .lc-asset .dot{width:calc(8px * var(--fz));height:calc(8px * var(--fz));border-radius:2px;background:var(--pc);flex:none}
+.link-card .lc-asset-name{font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.link-card .lc-asset > .muted{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.link-card .lc-asset:hover .lc-asset-name{color:var(--accent);text-decoration:underline}
+.link-card .lc-meta{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:auto;padding-top:8px;border-top:1px solid var(--border);font-size:calc(11.5px * var(--fz));color:var(--muted)}
+.link-card .lc-meta span{display:inline-flex;align-items:center;gap:4px}
+.link-card .lc-meta svg.lucide{width:calc(12px * var(--fz));height:calc(12px * var(--fz))}
+.link-card .lc-src{color:#0E6576}
+.lk-tbl .lk-url-cell{max-width:220px}
+.lk-tbl td.lk-asset{max-width:200px;min-width:140px}
+.lk-tbl th,.lk-tbl td{padding-left:10px;padding-right:10px}
+.lk-tbl td.lk-asset > *{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.lk-tbl td.nowrap{white-space:nowrap}
+.lk-toolbar .select{max-width:calc(210px * var(--fz))}
+.lk-tbl .lk-url-cell a{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--accent);text-decoration:none}
+.lk-tbl .lk-url-cell a:hover{text-decoration:underline}
+.repo-ico{display:inline-grid;place-items:center;width:calc(34px * var(--fz));height:calc(34px * var(--fz));border-radius:10px;color:#fff;flex:none;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--pc,#2457D6) 80%,#fff),var(--pc,#2457D6));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px -8px var(--pc,#2457D6)}
+.repo-ico svg.lucide{width:calc(18px * var(--fz));height:calc(18px * var(--fz))}
+.repo-ico.sm{width:calc(26px * var(--fz));height:calc(26px * var(--fz));border-radius:8px}
+.repo-ico.sm svg.lucide{width:calc(14px * var(--fz));height:calc(14px * var(--fz))}
+.repo-card{cursor:pointer}
+.repo-card .rc-top{display:flex;align-items:center;gap:8px}
+.repo-card.archived{opacity:.7}
+.nav-repo svg.lucide{width:calc(15px * var(--fz));height:calc(15px * var(--fz));color:var(--pc);flex:none}
+.nav-repo.active{background:rgba(36,87,214,.09);color:var(--text);font-weight:600}
+.nav-repo .nav-ro{margin-left:auto;display:inline-flex;opacity:.6}
+.nav-repo .nav-ro svg.lucide{width:calc(13px * var(--fz));height:calc(13px * var(--fz));color:var(--muted)}
+.nav-heading-link{font:inherit;color:inherit;font-weight:600}
+.nav-heading-link:hover{color:var(--accent)}
+.ra-add{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}
+.swatch{width:calc(24px * var(--fz));height:calc(24px * var(--fz));border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--border);cursor:pointer;transition:transform .2s var(--spring)}
+.swatch:hover{transform:scale(1.15)}
+@media (max-width:560px){.ra-add{grid-template-columns:1fr}.lk-toolbar .lk-search{max-width:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -689,6 +748,9 @@ const S = {
   meet: { page: 1, range: 'all', from: '', to: '', website: '', type: '', creator: '', scope: 'all' },
   act:  { page: 1, action: '', rtype: '', user: '', from: '', to: '' },
   trash: { tab: 'assets' }, recent: { tab: 'recent' }, settingsTab: 'profile',
+  rp:   { page: 1, view: 'grid', sort: 'updated_at.desc', q: '', website: '', category: '', type: '', tag: '', creator: '', id: '' },
+  lk:   { q: '', source: '', website: '', env: '', creator: '', period: '', sort: 'updated.desc', view: 'grid', limit: 60 },
+  repos: [], myRepoAccess: new Map(), reposMissing: false,
 };
 const RESOURCE_TYPES = [
   ['link', 'Link', 'link'], ['website', 'Website', 'globe'], ['document', 'Document', 'file-text'],
@@ -717,7 +779,7 @@ const DEFAULT_PERMS = {
   viewer: { team_assets_add: false, team_assets_edit: false, files_upload: false, meeting_notes_view: true, meeting_notes_create: false, action_items_update: false, activity_view: true, export_data: true, personal_workspace: true, trash_access: false },
 };
 const mergePerms = (v) => ({ member: { ...DEFAULT_PERMS.member, ...(v?.member || {}) }, viewer: { ...DEFAULT_PERMS.viewer, ...(v?.viewer || {}) } });
-const ROLE_LABEL = { admin: 'Administrator', member: 'Team member', viewer: 'Read-only' };
+const ROLE_LABEL = { admin: 'Administrator', member: 'Team member', viewer: 'Read-only', guest: 'Repository only' };
 const PRIORITIES = [['low','Low'],['medium','Medium'],['high','High'],['urgent','Urgent']];
 const STATUSES = [['pending','Pending'],['in_progress','In progress'],['completed','Completed']];
 const CATEGORY_ICONS = ['folder','globe','shield','flask-conical','rocket','file-text','image','video','pen-tool','megaphone','book-open','code','database','bookmark','star','briefcase'];
@@ -730,6 +792,8 @@ const ACTION_LABELS = {
   drive_connected:'Connected Google Drive', drive_disconnected:'Disconnected Google Drive', drive_folder_shared:'Shared Drive folder',
   sync_failed:'Drive sync failed', shared_with_team:'Shared with team', unshared:'Made private',
   role_changed:'Changed role', user_status_changed:'Changed account status', deleted_permanently:'Deleted permanently', website_updated:'Edited project',
+  repository_created:'Created repository', repository_updated:'Edited repository', repository_deleted:'Deleted repository',
+  repo_access_granted:'Gave access to', repo_access_changed:'Changed access to', repo_access_removed:'Removed access to',
 };
 const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
@@ -745,9 +809,14 @@ function refreshIcons() {
 }
 const me = () => S.user?.id;
 const isAdmin = () => S.role === 'admin';
+const isGuest = () => S.role === 'guest';
+const repoById = (id) => S.repos.find((r) => r.id === id);
+// 'editor', 'viewer' or null. Administrators can edit every repository. The database enforces the same rule.
+const repoAccess = (id) => (!id ? null : isAdmin() ? 'editor' : (S.myRepoAccess.get(id) || null));
 // Administrators always have every permission. Others get what Settings -> Roles & permissions allows.
 const perm = (p) => isAdmin() || !!((S.perms || mergePerms(null))[S.role]?.[p]);
 const canEditAsset = (a) => !!a && (isAdmin() || (a.is_personal ? a.owner_id === me()
+  : a.repository_id ? (repoAccess(a.repository_id) === 'editor' && (!a.is_locked || a.created_by === me()))
   : ((perm('team_assets_edit') || (a.created_by === me() && perm('team_assets_add'))) && (!a.is_locked || a.created_by === me()))));
 const canEditNote = (n) => !!n && (isAdmin() || (n.is_personal ? n.owner_id === me() : perm('meeting_notes_create')));
 const site = (id) => S.websites.find((w) => w.id === id);
@@ -1042,7 +1111,7 @@ async function downloadAttachment(att, btn) {
 }
 // Private items store files in their owner's Drive (an administrator may work on someone else's item).
 function driveFor(repository, ownerId) {
-  if (repository === 'team') return S.drive.team;
+  if (repository === 'team' || repository === 'repo') return S.drive.team;   // repository files live in the team Drive
   const o = ownerId || me();
   return o === me() ? S.drive.personal : (S.drive.all.find((d) => d.connection_type === 'personal' && d.user_id === o) || null);
 }
@@ -1275,7 +1344,19 @@ async function loadReference() {
   S.perms = mergePerms(settings.find((s) => s.key === 'role_permissions')?.value);
   const mt = settings.find((s) => s.key === 'meeting_types')?.value;
   S.meetingTypes = Array.isArray(mt) && mt.length ? mt : MEETING_TYPES.slice();
+  await loadRepos();
 }
+// Repositories this person can open (RLS decides) and their own access level in each.
+async function loadRepos() {
+  try {
+    const [repos, mine] = await Promise.all([
+      must(S.sb.from('repositories').select('*').order('name')),
+      must(S.sb.from('repository_members').select('repository_id, access').eq('user_id', me())),
+    ]);
+    S.repos = repos; S.myRepoAccess = new Map(mine.map((m) => [m.repository_id, m.access])); S.reposMissing = false;
+  } catch { S.repos = []; S.myRepoAccess = new Map(); S.reposMissing = true; }   // database not updated yet
+}
+async function reloadRepos() { await loadRepos(); renderSidebarRepos(); }
 // Keep names of people who joined after this page loaded up to date (cheap: one small query a minute at most).
 async function refreshPeople(force = false) {
   if (!force && S.peopleAt && Date.now() - S.peopleAt < 60000) return;
@@ -1294,31 +1375,39 @@ async function reloadDrive() {
 
 /* ============================ Shell ======================================= */
 const NAV = [
-  ['overview', 'Overview', 'layout-dashboard'], ['repository', 'Team Repository', 'library'],
+  ['overview', 'Overview', 'layout-dashboard'], ['repository', 'Team Repository', 'library'], ['links', 'Links', 'link-2'],
   ['workspace', 'My Workspace', 'user-round'], ['meetings', 'Meeting Notes', 'notebook-pen'],
   ['activity', 'Activity History', 'history'], ['favorites', 'Favorites', 'heart'],
   ['recent', 'Recently Viewed', 'clock'], ['trash', 'Trash / Archive', 'archive'], ['guide', 'Guide', 'book-open'], ['settings', 'Settings', 'settings'],
+  ['repos', 'Repositories', 'folder-lock'], ['repo', 'Repository', 'folder-lock'],
 ];
+const navByKey = (k) => NAV.find((n) => n[0] === k);
 // Sections that need a permission. Everything else is open to every active user.
 const NAV_PERM = { workspace: 'personal_workspace', meetings: 'meeting_notes_view', activity: 'activity_view', trash: 'trash_access' };
-const navAllowed = (r) => !NAV_PERM[r] || perm(NAV_PERM[r]);
+// Repository-only users never see team sections (the database hides the data as well).
+const GUEST_BLOCKED = ['overview', 'repository', 'workspace', 'meetings', 'activity', 'trash'];
+const navAllowed = (r) => !(isGuest() && GUEST_BLOCKED.includes(r)) && (!NAV_PERM[r] || perm(NAV_PERM[r]));
+const homeRoute = () => (!isGuest() ? 'overview' : S.repos.length === 1 ? 'repo/' + S.repos[0].id : 'repos');
 function renderShell() {
   const p = S.profile;
   $('#root').innerHTML = `<div class="app">
     <aside class="sidebar" id="sidebar" aria-label="Main navigation">
       <div class="brand"><span class="brand-mark">${ico('layers')}</span><span class="brand-name">Centralized Asset Hub<small>${esc(ROLE_LABEL[S.role] || S.role)}</small></span></div>
       <nav class="nav">
-        ${NAV.slice(0, 4).filter((n) => navAllowed(n[0])).map(navItem).join('')}
+        ${['overview', 'repository', 'links', 'workspace', 'meetings'].filter(navAllowed).map((k) => navItem(navByKey(k))).join('')}
         <div class="nav-sep"></div>
-        ${NAV.slice(4, 8).filter((n) => navAllowed(n[0])).map(navItem).join('')}
-        <div class="nav-sep"></div>
+        ${['activity', 'favorites', 'recent', 'trash'].filter(navAllowed).map((k) => navItem(navByKey(k))).join('')}
+        <div id="nav-repos-wrap"><div class="nav-sep"></div>
+          <div class="nav-heading"><button class="link-btn nav-heading-link" id="nav-repos-all" title="All repositories">Repositories</button>${isAdmin() ? `<button class="btn btn-ghost btn-sm btn-icon" id="nav-add-repo" title="New repository" aria-label="New repository">${ico('plus')}</button>` : ''}</div>
+          <div id="nav-repos"></div></div>
+        ${isGuest() ? '' : `<div class="nav-sep"></div>
         <div class="nav-heading"><span>Projects</span>${isAdmin() ? `<button class="btn btn-ghost btn-sm btn-icon" id="nav-add-proj" title="Add project" aria-label="Add project">${ico('plus')}</button>` : ''}</div>
-        <div id="nav-projects"></div>
+        <div id="nav-projects"></div>`}
         <div class="nav-sep"></div>
-        ${navItem(NAV[8])}${navItem(NAV[9])}
+        ${navItem(navByKey('guide'))}${navItem(navByKey('settings'))}
       </nav>
       <div class="side-foot">
-        <button class="drive-status" id="drive-status" title="Google Drive connections"></button>
+        ${isGuest() ? '' : `<button class="drive-status" id="drive-status" title="Google Drive connections"></button>`}
         <div class="user-card">${avatar(p.id, 'lg')}<div class="meta"><div class="name">${esc(p.full_name || p.email)}</div><div class="email">${esc(p.email)}</div></div>
           <button class="btn btn-ghost btn-icon" id="logout" title="Sign out" aria-label="Sign out">${ico('log-out')}</button></div>
       </div>
@@ -1329,7 +1418,7 @@ function renderShell() {
         <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu">${ico('menu')}</button>
         <button class="search-trigger" id="search-trigger">${ico('search')}<span>Search assets, links, files, notes…</span><span class="kbd">Ctrl K</span></button>
         <div class="spacer"></div>
-        <button class="btn btn-primary" id="quick-add">${ico('plus')}<span class="hide-sm">Quick add</span></button>
+        ${!isGuest() || S.repos.some((r) => repoAccess(r.id) === 'editor') ? `<button class="btn btn-primary" id="quick-add">${ico('plus')}<span class="hide-sm">Quick add</span></button>` : ''}
         <button class="icon-btn" id="fz-btn" aria-label="Text size" title="Text size">${ico('a-large-small')}</button>
         <button class="icon-btn" id="notif-btn" aria-label="Notifications">${ico('bell')}<span class="notif-count" id="notif-count" hidden></span></button>
         <button class="icon-btn" id="profile-btn" aria-label="Profile">${avatar(p.id)}</button>
@@ -1337,19 +1426,31 @@ function renderShell() {
       <main class="view" id="view"></main>
     </div></div>`;
   renderSidebarProjects();
+  renderSidebarRepos();
   renderDriveStatus();
   refreshIcons();
   $$('.nav-item').forEach((b) => b.addEventListener('click', () => { go(b.dataset.route); closeSidebar(); }));
   $('#nav-add-proj')?.addEventListener('click', () => openProjectModal());
+  $('#nav-add-repo')?.addEventListener('click', () => openRepoModal());
+  $('#nav-repos-all')?.addEventListener('click', () => { go('repos'); closeSidebar(); });
   $('#logout').addEventListener('click', signOut);
   $('#menu-btn').addEventListener('click', () => { $('#sidebar').classList.add('open'); $('#scrim').classList.add('on'); });
   $('#scrim').addEventListener('click', closeSidebar);
   $('#search-trigger').addEventListener('click', () => openSearch());
-  $('#quick-add').addEventListener('click', (e) => openQuickAdd(e.currentTarget));
+  $('#quick-add')?.addEventListener('click', (e) => openQuickAdd(e.currentTarget));
   $('#notif-btn').addEventListener('click', (e) => openNotifications(e.currentTarget));
   $('#fz-btn').addEventListener('click', (e) => { if (popState?.anchor === e.currentTarget) { closePopover(); return; } const p = openPopover(e.currentTarget, fontControlHtml()); bindFontControl(p); });
   $('#profile-btn').addEventListener('click', (e) => openProfileMenu(e.currentTarget));
-  $('#drive-status').addEventListener('click', () => { S.settingsTab = 'drive'; go('settings'); closeSidebar(); });
+  $('#drive-status')?.addEventListener('click', () => { S.settingsTab = 'drive'; go('settings'); closeSidebar(); });
+}
+function renderSidebarRepos() {
+  const wrap = $('#nav-repos-wrap'); const el = $('#nav-repos'); if (!el) return;
+  const list = S.repos.filter((r) => !r.is_archived);
+  wrap.hidden = !isAdmin() && !list.length;
+  el.innerHTML = list.map((r) => `<button class="nav-proj nav-repo ${S.route === 'repo' && S.routeParam === r.id ? 'active' : ''}" data-rid="${r.id}" style="--pc:${esc(r.color)}">${ico('folder-lock')}<span>${esc(r.name)}</span>${!isAdmin() && repoAccess(r.id) === 'viewer' ? `<span class="nav-ro" title="View only">${ico('eye')}</span>` : ''}</button>`).join('')
+    || `<div class="small muted" style="padding:2px 10px">${S.reposMissing && isAdmin() ? 'Run the latest 01_schema.sql to enable' : 'No repositories yet'}</div>`;
+  $$('[data-rid]', el).forEach((b) => b.addEventListener('click', () => { go('repo/' + b.dataset.rid); closeSidebar(); }));
+  refreshIcons();
 }
 function navItem([r, label, icon]) { return `<button class="nav-item" data-route="${r}">${ico(icon)}<span>${label}</span></button>`; }
 function closeSidebar() { $('#sidebar')?.classList.remove('open'); $('#scrim')?.classList.remove('on'); }
@@ -1376,7 +1477,7 @@ function openProfileMenu(anchor) {
   const p = openPopover(anchor, `<div style="padding:8px 10px 10px"><div style="font-weight:600">${esc(S.profile.full_name || S.profile.email)}</div><div class="small muted">${esc(S.profile.email)}</div></div>
     <div class="pop-sep"></div>
     <button class="pop-item" data-a="profile">${ico('user-cog')} Profile settings</button>
-    <button class="pop-item" data-a="drive">${ico('hard-drive')} Google Drive</button>
+    ${isGuest() ? '' : `<button class="pop-item" data-a="drive">${ico('hard-drive')} Google Drive</button>`}
     <button class="pop-item" data-a="profile">${ico('a-large-small')} Text size</button>
     <div class="pop-sep"></div><button class="pop-item danger" data-a="out">${ico('log-out')} Sign out</button>`);
   $$('[data-a]', p).forEach((b) => b.addEventListener('click', () => {
@@ -1394,25 +1495,32 @@ function go(r, force = false) {
 function route() {
   const h = location.hash;
   if (h && !h.startsWith('#/')) return;          // e.g. Supabase auth fragments
-  const [r, param] = (h.replace(/^#\//, '') || 'overview').split('/');
-  S.route = NAV.some((n) => n[0] === r) ? r : 'overview';
-  if (!navAllowed(S.route)) { toast('Your role does not have access to that section.', 'error'); S.route = 'overview'; }
+  const [r, param] = (h.replace(/^#\//, '') || homeRoute()).split('/');
+  let target = NAV.some((n) => n[0] === r) ? r : null;
+  if (target === 'repo' && !param) target = 'repos';
+  if (!target || !navAllowed(target)) {
+    if (target) toast('Your role does not have access to that section.', 'error');
+    location.replace('#/' + homeRoute()); return;
+  }
+  S.route = target;
   S.routeParam = param || '';
   $$('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.route === S.route));
+  $$('.nav-repo').forEach((b) => b.classList.toggle('active', S.route === 'repo' && b.dataset.rid === S.routeParam));
   closePopover();
   const view = $('#view'); if (!view) return;
   view.innerHTML = loadingBlock();
   refreshIcons();
   window.scrollTo(0, 0);
   const fn0 = { overview: renderOverview, repository: () => renderAssetBrowser('team'), workspace: renderWorkspace, meetings: () => renderMeetings('all'),
-    activity: renderActivity, favorites: renderFavorites, recent: renderRecent, trash: renderTrash, guide: renderGuide, settings: renderSettings }[S.route];
+    activity: renderActivity, favorites: renderFavorites, recent: renderRecent, trash: renderTrash, guide: renderGuide, settings: renderSettings,
+    links: renderLinks, repos: renderRepos, repo: () => renderRepoView(S.routeParam) }[S.route];
   const fn = () => refreshPeople().then(fn0);
   Promise.resolve(fn()).catch((e) => { view.innerHTML = emptyState('circle-alert', 'This page could not load', errMsg(e), `<button class="btn" onclick="route()">Try again</button>`); refreshIcons(); });
 }
 function refreshCurrent() { if (!modalStack.length) route(); }
 
 /* ============================ Overview ==================================== */
-const ASSET_SELECT = 'id,name,description,website_id,category_id,resource_type,tags,owner_id,is_personal,visibility,is_locked,is_demo,is_archived,archived_at,archived_by,created_by,updated_by,created_at,updated_at,asset_urls(count),asset_attachments(count)';
+const ASSET_SELECT = 'id,name,description,website_id,category_id,repository_id,resource_type,tags,owner_id,is_personal,visibility,is_locked,is_demo,is_archived,archived_at,archived_by,created_by,updated_by,created_at,updated_at,asset_urls(count),asset_attachments(count)';
 const cnt = (x) => (Array.isArray(x) ? x[0]?.count : x?.count) || 0;
 
 async function renderOverview() {
@@ -1436,7 +1544,7 @@ async function renderOverview() {
       <div class="row">${perm('meeting_notes_create') ? `<button class="btn" id="ov-note">${ico('notebook-pen')} New meeting note</button>` : ''}${perm('team_assets_add') ? `<button class="btn btn-primary" id="ov-asset">${ico('plus')} Add asset</button>` : perm('personal_workspace') ? `<button class="btn btn-primary" id="ov-asset">${ico('plus')} Add personal asset</button>` : ''}</div></div>
     ${guideBanner()}
     <div class="stats">
-      ${stat('Total assets', counts.assets, 'library', 'repository')}${stat('Total links', counts.links, 'link', 'repository')}
+      ${stat('Total assets', counts.assets, 'library', 'repository')}${stat('Total links', counts.links, 'link', 'links')}
       ${stat('Documents & files', counts.documents, 'file-text', 'repository')}${stat('Websites & projects', counts.websites, 'globe', 'settings:projects')}
       ${stat('Meeting notes', counts.meeting_notes, 'notebook-pen', 'meetings')}${stat('Updated this week', counts.recently_updated, 'trending-up', 'repository')}
     </div>
@@ -1490,12 +1598,13 @@ function activityText(l) {
   return `<b style="font-weight:600">${esc(l.user_name || 'System')}</b> ${esc(label.toLowerCase())}${l.resource_name ? ` <span style="color:var(--text)">${esc(l.resource_name)}</span>` : ''}`;
 }
 function activityLine(l) {
-  const clickable = ['asset', 'meeting_note', 'action_item'].includes(l.resource_type) && l.resource_id;
+  const clickable = ['asset', 'meeting_note', 'action_item', 'repository'].includes(l.resource_type) && l.resource_id;
   return `<div class="li" ${clickable ? `data-act-res="${l.resource_type === 'action_item' ? (l.new_value?.meeting_note_id || '') : l.resource_id}" data-act-type="${l.resource_type === 'action_item' ? 'meeting_note' : l.resource_type}"` : ''}>
     ${avatar(l.user_id)}<div class="main-col"><div style="font-size:calc(13px * var(--fz));color:var(--text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${activityText(l)}</div><div class="sub">${timeAgo(l.created_at)}</div></div></div>`;
 }
 function openResource(type, id) {
   if (!id) return;
+  if (type === 'repository') { go('repo/' + id); return; }
   if (type === 'asset') openAssetDrawer(id);
   else if (type === 'meeting_note') openNoteDrawer(id);
 }
@@ -1503,6 +1612,10 @@ function openResource(type, id) {
 /* ============================ Asset cards ================================= */
 function assetBadges(a) {
   const b = [];
+  if (a.repository_id && !(S.route === 'repo' && S.routeParam === a.repository_id)) {
+    const r = repoById(a.repository_id);
+    b.push(`<span class="badge teal" title="Only people with access to this repository can see it">${ico('folder-lock')} ${esc(r?.name || 'Repository')}</span>`);
+  }
   if (a.is_personal) b.push(a.visibility === 'team' ? `<span class="badge blue" title="Personal asset shared with the team">${ico('share-2')} Shared</span>` : `<span class="badge" title="Only you can see this">${ico('lock')} Private</span>`);
   if (a.is_personal && a.owner_id && a.owner_id !== me()) b.push(`<span class="badge" title="Owner">${ico('user-round')} ${esc(personName(a.owner_id))}</span>`);
   if (a.is_locked) b.push(`<span class="badge amber" title="Only administrators and the creator can edit">${ico('lock')} Locked</span>`);
@@ -1565,7 +1678,8 @@ function bindWorkspaceTabs(root) { $$('[data-wstab]', root).forEach((b) => b.add
 
 function assetQuery(scope, f, { select = ASSET_SELECT, count = true } = {}) {
   let q = S.sb.from('assets').select(select, count ? { count: 'exact' } : undefined).eq('is_archived', false);
-  if (scope === 'team') q = q.eq('visibility', 'team');
+  if (scope === 'team') q = q.eq('visibility', 'team').is('repository_id', null);
+  else if (scope === 'repo') q = q.eq('repository_id', f.id);
   else if (isAdmin() && f.owner === 'all') q = q.eq('is_personal', true);   // administrators: every user's personal items
   else q = q.eq('is_personal', true).eq('owner_id', me());
   const term = pgSafe(f.q);
@@ -1580,38 +1694,44 @@ function assetQuery(scope, f, { select = ASSET_SELECT, count = true } = {}) {
 }
 
 async function renderAssetBrowser(scope) {
-  const f = scope === 'team' ? S.repo : S.ws;
+  const f = scope === 'team' ? S.repo : scope === 'repo' ? S.rp : S.ws;
+  const R = scope === 'repo' ? repoById(f.id) : null;
   const view = $('#view');
   const size = CONFIG.PAGE_SIZE;
   const { data, count } = await mustCount(assetQuery(scope, f).range((f.page - 1) * size, f.page * size - 1));
   const pages = Math.max(1, Math.ceil(count / size));
   if (f.page > pages && count) { f.page = pages; return renderAssetBrowser(scope); }
   const projects = S.websites.filter((w) => !w.is_archived);
-  const cats = S.categories.filter((c) => !c.is_archived && (scope === 'team' ? !c.owner_id : true));
-  const creators = [...S.people.values()].filter((p) => p.status === 'active').sort((a, b) => (a.full_name || a.email).localeCompare(b.full_name || b.email));
-  const canAdd = scope === 'personal' ? perm('personal_workspace') : perm('team_assets_add');
+  const cats = S.categories.filter((c) => !c.is_archived && (scope !== 'personal' ? !c.owner_id : true));
   const allPrivate = scope === 'personal' && isAdmin() && f.owner === 'all';
   const activeProj = site(f.website);
+  const creators = [...S.people.values()].filter((p) => p.status === 'active').sort((a, b) => (a.full_name || a.email).localeCompare(b.full_name || b.email));
+  const canAdd = scope === 'personal' ? perm('personal_workspace') : scope === 'repo' ? repoAccess(f.id) === 'editor' : perm('team_assets_add');
+  const access = scope === 'repo' ? repoAccess(f.id) : null;
+  const heading = scope === 'repo' ? esc(R?.name || 'Repository') : scope === 'team' ? (activeProj ? esc(activeProj.name) : 'Team Repository') : allPrivate ? 'All users’ personal items' : 'My Workspace';
+  const lead = scope === 'repo' ? (R?.description ? esc(R.description) : 'Shared only with the people an administrator gave access to.')
+    : scope === 'team' ? (activeProj?.description ? esc(activeProj.description) : 'Shared websites, links, documents and design files for the whole team.')
+    : allPrivate ? 'Administrator view: every user’s personal assets, private and shared.' : 'Private to you (administrators can also see it). Share any single asset with the team when it is ready.';
   view.innerHTML = `
     ${scope === 'personal' ? workspaceTabs('assets') : ''}
-    <div class="page-head"><div><h1>${scope === 'team' ? (activeProj ? esc(activeProj.name) : 'Team Repository') : allPrivate ? 'All users’ personal items' : 'My Workspace'}</h1>
-      <p>${scope === 'team' ? (activeProj?.description ? esc(activeProj.description) : 'Shared websites, links, documents and design files for the whole team.') : allPrivate ? 'Administrator view: every user’s personal assets, private and shared.' : 'Private to you (administrators can also see it). Share any single asset with the team when it is ready.'}</p></div>
-      <div class="row">${perm('export_data') ? `<button class="btn" id="ab-export">${ico('file-down')} Export CSV</button>` : ''}${canAdd ? `<button class="btn btn-primary" id="ab-add">${ico('plus')} ${scope === 'team' ? 'Add asset' : 'Add personal asset'}</button>` : ''}</div></div>
+    <div class="page-head"><div><h1 ${scope === 'repo' ? `style="display:flex;align-items:center;gap:10px"` : ''}>${scope === 'repo' ? `<span class="repo-ico" style="--pc:${esc(R?.color || '#2457D6')}">${ico('folder-lock')}</span>` : ''}${heading}</h1>
+      <p>${lead}${scope === 'repo' ? ` <span class="badge ${access === 'editor' ? 'green' : ''}" style="margin-left:4px">${ico(access === 'editor' ? 'pencil' : 'eye')} ${isAdmin() ? 'Administrator' : access === 'editor' ? 'You can edit' : 'View only'}</span>` : ''}</p></div>
+      <div class="row">${scope === 'repo' && isAdmin() ? `<button class="btn" id="ab-access">${ico('user-plus')} Manage access</button><button class="btn" id="ab-editrepo">${ico('pencil')} Edit</button>` : ''}${perm('export_data') ? `<button class="btn" id="ab-export">${ico('file-down')} Export CSV</button>` : ''}${canAdd ? `<button class="btn btn-primary" id="ab-add">${ico('plus')} ${scope === 'team' ? 'Add asset' : scope === 'repo' ? 'Add item' : 'Add personal asset'}</button>` : ''}</div></div>
     ${scope === 'team' ? `<div class="proj-strip"><button class="proj-pill ${!f.website ? 'on' : ''}" data-proj="" style="--pc:var(--text)">All projects</button>${projects.map((w) => `<button class="proj-pill ${f.website === w.id ? 'on' : ''}" data-proj="${w.id}" style="--pc:${esc(w.color)}"><span class="dot"></span>${esc(w.name)}</button>`).join('')}</div>` : ''}
     <div class="toolbar">
       <div class="search">${ico('search')}<input class="input" id="ab-q" placeholder="Filter by name, description or notes" value="${esc(f.q)}" aria-label="Filter assets"></div>
       ${scope === 'personal' && isAdmin() ? `<select class="select" id="ab-owner" aria-label="Whose items"><option value="me">My items</option><option value="all" ${f.owner === 'all' ? 'selected' : ''}>All users’ items</option></select>` : ''}
-      ${scope === 'personal' ? `<select class="select" id="ab-proj" aria-label="Project"><option value="">All projects</option><option value="none" ${f.website === 'none' ? 'selected' : ''}>No project</option>${projects.map((w) => `<option value="${w.id}" ${f.website === w.id ? 'selected' : ''}>${esc(w.name)}</option>`).join('')}</select>` : ''}
+      ${scope !== 'team' ? `<select class="select" id="ab-proj" aria-label="Project"><option value="">All projects</option><option value="none" ${f.website === 'none' ? 'selected' : ''}>No project</option>${projects.map((w) => `<option value="${w.id}" ${f.website === w.id ? 'selected' : ''}>${esc(w.name)}</option>`).join('')}</select>` : ''}
       <select class="select" id="ab-cat" aria-label="Category"><option value="">All categories</option>${cats.map((c) => `<option value="${c.id}" ${f.category === c.id ? 'selected' : ''}>${esc(c.name)}${c.owner_id ? ' (personal)' : ''}</option>`).join('')}</select>
       <select class="select" id="ab-type" aria-label="Resource type"><option value="">All types</option>${RESOURCE_TYPES.map((t) => `<option value="${t[0]}" ${f.type === t[0] ? 'selected' : ''}>${t[1]}</option>`).join('')}</select>
-      ${scope === 'team' ? `<select class="select" id="ab-creator" aria-label="Created by"><option value="">Anyone</option>${creators.map((p) => `<option value="${p.id}" ${f.creator === p.id ? 'selected' : ''}>${esc(p.full_name || p.email)}</option>`).join('')}</select>` : ''}
+      ${scope !== 'personal' ? `<select class="select" id="ab-creator" aria-label="Created by"><option value="">Anyone</option>${creators.map((p) => `<option value="${p.id}" ${f.creator === p.id ? 'selected' : ''}>${esc(p.full_name || p.email)}</option>`).join('')}</select>` : ''}
       <input class="input" id="ab-tag" placeholder="Tag" value="${esc(f.tag)}" style="width:calc(110px * var(--fz))" aria-label="Tag">
       <select class="select" id="ab-sort" aria-label="Sort"><option value="updated_at.desc">Last updated</option><option value="created_at.desc">Newest first</option><option value="created_at.asc">Oldest first</option><option value="name.asc">Name A–Z</option><option value="name.desc">Name Z–A</option></select>
       <div class="spacer"></div>
       <div class="seg" role="group" aria-label="View"><button class="${f.view === 'grid' ? 'on' : ''}" data-v="grid" aria-label="Grid view">${ico('layout-grid')}</button><button class="${f.view === 'list' ? 'on' : ''}" data-v="list" aria-label="List view">${ico('list')}</button></div>
     </div>
-    <div id="ab-results">${!data.length ? emptyState(scope === 'team' ? 'library' : 'folder', hasFilters(f) ? 'No assets match these filters' : (scope === 'team' ? 'The repository is empty' : 'Your workspace is empty'),
-        hasFilters(f) ? 'Clear a filter or try a different search.' : (scope === 'team' ? 'Add a website or project resource with all its links in one place.' : 'Keep private links, documents and notes here.'),
+    <div id="ab-results">${!data.length ? emptyState(scope === 'personal' ? 'folder' : scope === 'repo' ? 'folder-lock' : 'library', hasFilters(f) ? 'No assets match these filters' : (scope === 'team' ? 'The repository is empty' : scope === 'repo' ? 'Nothing in this repository yet' : 'Your workspace is empty'),
+        hasFilters(f) ? 'Clear a filter or try a different search.' : (scope === 'team' ? 'Add a website or project resource with all its links in one place.' : scope === 'repo' ? (canAdd ? 'Add the websites, links and files you want to share with the people who have access.' : 'Items appear here when an administrator or editor adds them.') : 'Keep private links, documents and notes here.'),
         hasFilters(f) ? `<button class="btn" id="ab-clear">Clear filters</button>` : (canAdd ? `<button class="btn btn-primary" id="ab-add2">${ico('plus')} Add asset</button>` : ''))
       : f.view === 'grid' ? `<div class="cards">${data.map(assetCard).join('')}</div>` : assetTable(data)}</div>
     ${count > size ? pager(f.page, pages, count) : count ? `<div class="pager"><span>${count} asset${count === 1 ? '' : 's'}</span></div>` : ''}`;
@@ -1627,8 +1747,10 @@ async function renderAssetBrowser(scope) {
   $('#ab-owner')?.addEventListener('change', (e) => set('owner', e.target.value));
   $$('[data-proj]', view).forEach((b) => b.addEventListener('click', () => set('website', b.dataset.proj)));
   $$('[data-v]', view).forEach((b) => b.addEventListener('click', () => { f.view = b.dataset.v; renderAssetBrowser(scope); }));
-  $('#ab-add')?.addEventListener('click', () => openAssetModal(null, scope, { website_id: f.website && f.website !== 'none' ? f.website : '' }));
-  $('#ab-add2')?.addEventListener('click', () => openAssetModal(null, scope));
+  $('#ab-add')?.addEventListener('click', () => openAssetModal(null, scope, { website_id: f.website && f.website !== 'none' ? f.website : '', repository_id: scope === 'repo' ? f.id : null }));
+  $('#ab-add2')?.addEventListener('click', () => openAssetModal(null, scope, { repository_id: scope === 'repo' ? f.id : null }));
+  $('#ab-access')?.addEventListener('click', () => openRepoAccessModal(f.id));
+  $('#ab-editrepo')?.addEventListener('click', () => openRepoModal(f.id));
   $('#ab-clear')?.addEventListener('click', () => { Object.assign(f, { q: '', website: '', category: '', type: '', tag: '', creator: '', page: 1 }); renderAssetBrowser(scope); });
   $('#ab-export')?.addEventListener('click', (e) => busy(e.currentTarget, () => exportAssets(scope, f)));
   bindPager(view, (p) => { f.page = p; renderAssetBrowser(scope); });
@@ -1706,11 +1828,11 @@ function fileQueueWidget(id, repository, ownerId) {
   }
   const other = repository === 'personal' && ownerId && ownerId !== me();
   const ok = driveOk(repository, ownerId);
-  const who = repository === 'team' ? 'The team Google Drive is not connected yet. An administrator can connect it in Settings → Google Drive.'
+  const who = repository !== 'personal' ? 'The team Google Drive is not connected yet. An administrator can connect it in Settings → Google Drive.'
     : other ? `${esc(personName(ownerId))} has not connected a Google Drive, so files cannot be added to their private items.`
     : 'Connect your own Google Drive in Settings → Google Drive to attach private files.';
   return `<div id="${id}">${ok ? `<label class="dropzone" tabindex="0">${ico('cloud-upload')}<span><b>Drop files here</b> or click to choose</span>
-      <span class="small muted">Saved to ${repository === 'team' ? 'the team' : other ? esc(personName(ownerId)) + '’s' : 'your'} Google Drive (${esc(driveFor(repository, ownerId)?.google_email || '')}). Up to ${CONFIG.MAX_UPLOAD_MB} MB each.</span>
+      <span class="small muted">Saved to ${repository !== 'personal' ? 'the team' : other ? esc(personName(ownerId)) + '’s' : 'your'} Google Drive (${esc(driveFor(repository, ownerId)?.google_email || '')}). Up to ${CONFIG.MAX_UPLOAD_MB} MB each.</span>
       <input type="file" multiple hidden></label><div class="fq-list"></div>`
     : `<div class="notice warn">${ico('cloud-off')}<div>${who}</div></div>`}</div>`;
 }
@@ -1764,13 +1886,17 @@ async function openAssetModal(assetId = null, scope = 'team', defaults = {}) {
         must(S.sb.from('asset_urls').select('*').eq('asset_id', assetId).order('sort_order').order('created_at')),
       ]);
     } catch (e) { toast(errMsg(e), 'error'); return; }
-    scope = a.is_personal ? 'personal' : 'team';
+    scope = a.repository_id ? 'repo' : a.is_personal ? 'personal' : 'team';
     if (!canEditAsset(a)) { toast('You do not have permission to edit this asset', 'error'); return; }
-  } else if (scope === 'team' && !perm('team_assets_add')) { scope = 'personal'; }
+  } else if (scope === 'repo' && repoAccess(defaults.repository_id) !== 'editor') { toast('You can view this repository but not add to it.', 'error'); return; }
+  else if (scope === 'team' && !perm('team_assets_add')) { scope = 'personal'; }
   if (!a && scope === 'personal' && !perm('personal_workspace')) { toast('Your role cannot add assets. Ask an administrator.', 'error'); return; }
-  const repoType = scope === 'team' ? 'team' : 'personal';
+  const repoId = a?.repository_id || (scope === 'repo' ? defaults.repository_id : null) || null;
+  const R = repoById(repoId);
+  const repoType = scope === 'personal' ? 'personal' : scope === 'repo' ? 'repo' : 'team';
   const projects = S.websites.filter((w) => !w.is_archived || w.id === a?.website_id);
-  const cats = S.categories.filter((c) => (!c.is_archived || c.id === a?.category_id) && (scope === 'team' ? !c.owner_id : (!c.owner_id || c.owner_id === me())));
+  const cats = S.categories.filter((c) => (!c.is_archived || c.id === a?.category_id) && (scope !== 'personal' ? !c.owner_id : (!c.owner_id || c.owner_id === me())));
+  const repoChoices = S.repos.filter((r) => !r.is_archived || r.id === repoId);
   const v = a || { name: '', description: '', website_id: defaults.website_id || '', category_id: '', resource_type: 'link', tags: [], notes: '', visibility: scope === 'team' ? 'team' : 'private', is_locked: false };
   if (!urls.length && !a) urls = [{ label: 'Website', url: '', environment: 'production' }];
   const urlRow = (u = {}, i) => `<div class="url-row" data-id="${u.id || ''}">
@@ -1779,7 +1905,7 @@ async function openAssetModal(assetId = null, scope = 'team', defaults = {}) {
     <input class="input u" data-k="url" placeholder="https://" value="${esc(u.url || '')}" maxlength="2048" inputmode="url" aria-label="URL">
     <button type="button" class="btn btn-ghost btn-icon" data-rmurl aria-label="Remove link">${ico('trash-2')}</button></div>`;
   const m = openModal({
-    title: a ? `Edit asset` : (scope === 'team' ? 'Add team asset' : 'Add personal asset'), size: 'wide',
+    title: a ? `Edit asset` : (scope === 'team' ? 'Add team asset' : scope === 'repo' ? `Add item to ${R?.name || 'repository'}` : 'Add personal asset'), size: 'wide',
     body: `<form id="asset-form" novalidate>
       <div class="form-section stack">
         <div class="field"><label class="req" for="af-name">Asset name</label><input class="input" id="af-name" maxlength="200" value="${esc(v.name)}" placeholder="e.g. Plum Accounting"></div>
@@ -1800,7 +1926,10 @@ async function openAssetModal(assetId = null, scope = 'team', defaults = {}) {
       <div class="form-section stack">
         <div class="field"><label for="af-notes">Notes</label><textarea class="textarea" id="af-notes" maxlength="10000" rows="3" placeholder="Anything the team should know: access process, owners, caveats. Do not store passwords here.">${esc(v.notes || '')}</textarea></div>
         ${scope === 'personal' ? `<div class="field"><label>Visibility</label><div class="seg" id="af-vis"><button type="button" data-vis="private" class="${v.visibility === 'private' ? 'on' : ''}">${ico('lock')} Only me</button><button type="button" data-vis="team" class="${v.visibility === 'team' ? 'on' : ''}">${ico('users')} Share with team</button></div><span class="hint">Shared personal assets appear in the Team Repository but stay editable only by you.</span></div>`
-          : `<div class="field"><label>Visibility</label><div class="row small muted">${ico('users')} Visible to everyone on the team.</div>${isAdmin() ? `<label class="checkbox" style="margin-top:6px"><input type="checkbox" id="af-lock" ${v.is_locked ? 'checked' : ''}> Lock: only administrators and the creator can edit</label>` : ''}</div>`}
+          : `<div class="field"><label${isAdmin() ? ' for="af-repo"' : ''}>Where it lives</label>
+              ${isAdmin() && !S.reposMissing ? `<select class="select" id="af-repo"><option value="">Team Repository (everyone on the team)</option>${repoChoices.map((r) => `<option value="${r.id}" ${repoId === r.id ? 'selected' : ''}>${esc(r.name)} (only people with access)</option>`).join('')}</select>` : ''}
+              <div class="row small muted" id="af-where" style="margin-top:6px">${scope === 'repo' ? `${ico('folder-lock')} Visible only to administrators and people with access to ${esc(R?.name || 'this repository')}.` : `${ico('users')} Visible to everyone on the team.`}</div>
+              ${isAdmin() ? `<label class="checkbox" style="margin-top:6px"><input type="checkbox" id="af-lock" ${v.is_locked ? 'checked' : ''}> Lock: only administrators and the creator can edit</label>` : ''}</div>`}
         ${a ? `<div class="field"><label for="af-change">What changed?</label><input class="input" id="af-change" maxlength="500" placeholder="Optional. Saved in the version history."></div>` : ''}
       </div>
       <div id="af-err" class="err-text" role="alert" style="margin-top:12px"></div>
@@ -1809,6 +1938,11 @@ async function openAssetModal(assetId = null, scope = 'team', defaults = {}) {
   });
   const el = m.el;
   const tags = bindChipInput($('#af-tags', el), { lower: true });
+  $('#af-repo', el)?.addEventListener('change', (e) => {
+    const r = repoById(e.target.value);
+    $('#af-where', el).innerHTML = r ? `${ico('folder-lock')} Visible only to administrators and people with access to ${esc(r.name)}.` : `${ico('users')} Visible to everyone on the team.`;
+    refreshIcons();
+  });
   const fq = bindFileQueue($('#af-files', el));
   let vis = v.visibility;
   $$('[data-vis]', el).forEach((b) => b.addEventListener('click', () => { vis = b.dataset.vis; $$('[data-vis]', el).forEach((x) => x.classList.toggle('on', x === b)); }));
@@ -1834,11 +1968,12 @@ async function openAssetModal(assetId = null, scope = 'team', defaults = {}) {
       notes: $('#af-notes', el).value.trim() || null, last_change_note: changeNote,
     };
     if (scope === 'personal') payload.visibility = vis;
-    if (scope === 'team' && isAdmin() && $('#af-lock', el)) payload.is_locked = $('#af-lock', el).checked;
+    if (scope !== 'personal' && isAdmin() && $('#af-lock', el)) payload.is_locked = $('#af-lock', el).checked;
+    if (scope !== 'personal') payload.repository_id = isAdmin() && $('#af-repo', el) ? ($('#af-repo', el).value || null) : repoId;
     try {
       let id = a?.id;
       if (!a) {
-        const created = await must(S.sb.from('assets').insert({ ...payload, owner_id: me(), created_by: me(), is_personal: scope === 'personal', visibility: scope === 'team' ? 'team' : vis }).select('id').single());
+        const created = await must(S.sb.from('assets').insert({ ...payload, owner_id: me(), created_by: me(), is_personal: scope === 'personal', visibility: scope === 'personal' ? vis : 'team' }).select('id').single());
         id = created.id;
         if (rows.length) await must(S.sb.from('asset_urls').insert(rows.map(({ id: _x, ...r }) => ({ ...r, asset_id: id }))));
       } else {
@@ -1885,12 +2020,13 @@ async function openAssetDrawer(id) {
   S.sb.rpc('record_asset_view', { p_asset_id: id }).then(() => {});
   const w = site(a.website_id); const c = cat(a.category_id); const t = typeInfo(a.resource_type);
   const editable = canEditAsset(a);
-  const repoType = a.is_personal ? 'personal' : 'team';
+  const repoType = a.is_personal ? 'personal' : a.repository_id ? 'repo' : 'team';
+  const R = repoById(a.repository_id);
   const fav = S.favs.get(id);
   const canDeleteForever = a.is_archived && (isAdmin() || (a.is_personal && a.owner_id === me() && perm('trash_access')));
   d.innerHTML = `
     <div class="drawer-head" style="--pc:${esc(w?.color || '#CBD2DC')}">
-      <div class="row"><span class="proj"><span class="dot"></span><span>${esc(w?.name || (a.is_personal ? 'Personal workspace' : 'No project'))}</span></span><div class="spacer"></div>
+      <div class="row"><span class="proj"><span class="dot"></span><span>${esc(w?.name || (a.is_personal ? 'Personal workspace' : 'No project'))}</span></span>${R ? `<button class="badge teal link-badge" id="dr-repo" title="Open repository">${ico('folder-lock')} ${esc(R.name)}</button>` : ''}<div class="spacer"></div>
         <button class="btn btn-ghost btn-icon" id="dr-x" aria-label="Close">${ico('x')}</button></div>
       <h2>${esc(a.name)}</h2>
       <div class="row wrap" style="gap:5px;margin-top:8px"><span class="badge">${ico(t[2])} ${esc(t[1])}</span>${c ? `<span class="badge">${ico(c.icon || 'folder')} ${esc(c.name)}</span>` : ''}${assetBadges(a)}</div>
@@ -1916,7 +2052,7 @@ async function openAssetDrawer(id) {
       <div class="dsec"><div class="dsec-head"><h3>${ico('info')} Details</h3></div><dl class="kv">
         <dt>Created by</dt><dd>${esc(personName(a.created_by))}</dd><dt>Created</dt><dd>${fmtDateTime(a.created_at)}</dd>
         <dt>Last updated by</dt><dd>${esc(personName(a.updated_by || a.created_by))}</dd><dt>Last updated</dt><dd>${fmtDateTime(a.updated_at)}</dd>
-        <dt>Visibility</dt><dd>${a.visibility === 'team' ? (a.is_personal ? 'Shared with team from a personal workspace' : 'Team') : 'Private (only you)'}</dd>
+        <dt>Visibility</dt><dd>${a.repository_id ? `Repository “${esc(R?.name || 'unknown')}”: administrators and people given access` : a.visibility === 'team' ? (a.is_personal ? 'Shared with team from a personal workspace' : 'Team') : 'Private (only you)'}</dd>
         ${a.is_archived ? `<dt>Archived</dt><dd>${fmtDateTime(a.archived_at)} by ${esc(personName(a.archived_by))}</dd>` : ''}
       </dl></div>
       <div class="dsec"><div class="dsec-head"><h3>${ico('history')} Version history <span class="n">${versions.length}${versions.length === 50 ? '+' : ''}</span></h3></div>
@@ -1924,6 +2060,7 @@ async function openAssetDrawer(id) {
     </div>`;
   refreshIcons();
   $('#dr-x', d).onclick = () => closeDrawer();
+  $('#dr-repo', d)?.addEventListener('click', () => { closeDrawer(); go('repo/' + a.repository_id); });
   $('#dr-edit', d)?.addEventListener('click', () => { closeDrawer(); openAssetModal(id); });
   $('#dr-fav', d)?.addEventListener('click', async () => { await toggleFavorite(id); openAssetDrawer(id); });
   $('#dr-pin', d)?.addEventListener('click', async () => { await togglePin(id); openAssetDrawer(id); });
@@ -1958,7 +2095,7 @@ async function openAssetDrawer(id) {
 function linkRow(u, editable) {
   const href = safeUrl(u.url);
   return `<div class="link-row" data-url-id="${u.id}"><span class="env ${esc(u.environment)}">${esc(envLabel(u.environment))}</span>
-    <div class="txt"><div class="lbl">${esc(u.label)}</div><div class="url" title="${esc(u.url)}">${esc(u.url)}</div></div>
+    <div class="txt"><div class="lbl">${esc(u.label)}${u.version ? ` <span class="ver-chip" title="Version ${u.version}">v${u.version}</span>` : ''}</div><div class="url" title="${esc(u.url)}">${esc(u.url)}</div></div>
     <div class="acts"><button class="btn btn-ghost btn-sm btn-icon" data-copy="${esc(u.url)}" title="Copy URL" aria-label="Copy URL">${ico('copy')}</button>
       ${href ? `<a class="btn btn-ghost btn-sm btn-icon" href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="Open URL" aria-label="Open URL">${ico('external-link')}</a>` : ''}
       ${editable ? `<button class="btn btn-ghost btn-sm btn-icon" data-editurl="${u.id}" title="Update URL" aria-label="Update URL">${ico('pencil')}</button>
@@ -2499,9 +2636,9 @@ const SETTINGS_TABS = [['profile', 'Profile', 'user-cog'], ['drive', 'Google Dri
 const ADMIN_TABS = ['types', 'users', 'permissions'];
 async function renderSettings() {
   const view = $('#view');
-  const tabs = SETTINGS_TABS.filter((t) => !ADMIN_TABS.includes(t[0]) || isAdmin());
+  const tabs = SETTINGS_TABS.filter((t) => (!ADMIN_TABS.includes(t[0]) || isAdmin()) && (!isGuest() || t[0] === 'profile'));
   if (!tabs.some((t) => t[0] === S.settingsTab)) S.settingsTab = 'profile';
-  view.innerHTML = `<div class="page-head"><div><h1>Settings</h1><p>Your profile, Google Drive connections and team configuration.</p></div></div>
+  view.innerHTML = `<div class="page-head"><div><h1>Settings</h1><p>${isGuest() ? 'Your name, password and text size.' : 'Your profile, Google Drive connections and team configuration.'}</p></div></div>
     <div class="settings"><nav class="settings-nav">${tabs.map(([k, l, i]) => `<button class="${S.settingsTab === k ? 'on' : ''}" data-st="${k}">${ico(i)} ${l}</button>`).join('')}</nav><div id="set-body">${loadingBlock()}</div></div>`;
   $$('[data-st]', view).forEach((b) => b.addEventListener('click', () => { S.settingsTab = b.dataset.st; renderSettings(); }));
   refreshIcons();
@@ -2516,7 +2653,7 @@ function setProfile(body) {
       <div class="stack" style="max-width:460px">
         <div class="field"><label for="sp-name">Full name</label><input class="input" id="sp-name" maxlength="120" value="${esc(p.full_name)}"></div>
         <div class="field"><label>Email</label><input class="input" value="${esc(p.email)}" disabled></div>
-        <div class="field"><label>Role</label><div class="row"><span class="badge blue">${esc(S.role === 'admin' ? 'Administrator' : S.role === 'member' ? 'Team member' : 'Read-only')}</span><span class="small muted">Only an administrator can change roles.</span></div></div>
+        <div class="field"><label>Role</label><div class="row"><span class="badge blue">${esc(ROLE_LABEL[S.role] || S.role)}</span><span class="small muted">Only an administrator can change roles.</span></div></div>
         <div><button class="btn btn-primary" id="sp-save" data-busy="Saving">Save profile</button></div></div></div>
     <div class="set-card"><h2>Text size</h2><p class="lead">Make everything in the hub larger or smaller. Saved on this device only.</p><div id="sp-fz" style="max-width:340px">${fontControlHtml()}</div></div>
     <div class="set-card"><h2>Password</h2><p class="lead">Choose a new password for signing in.</p>
@@ -2599,7 +2736,7 @@ function logoHtml(w, size = 40) {
   return `<span class="logo-box" style="--pc:${esc(w.color)};width:calc(${size}px * var(--fz));height:calc(${size}px * var(--fz))">${ok ? `<img src="${w.logo_url}" alt="">` : esc(initials(w.name))}</span>`;
 }
 async function setProjects(body) {
-  const counts = await must(S.sb.from('assets').select('website_id').eq('is_archived', false).eq('visibility', 'team').not('website_id', 'is', null).limit(5000));
+  const counts = await must(S.sb.from('assets').select('website_id').eq('is_archived', false).eq('visibility', 'team').is('repository_id', null).not('website_id', 'is', null).limit(5000));
   const byId = counts.reduce((m, r) => (m[r.website_id] = (m[r.website_id] || 0) + 1, m), {});
   body.innerHTML = `<div class="set-card"><div class="row" style="margin-bottom:4px"><h2>Projects & websites</h2><div class="spacer"></div>${isAdmin() ? `<button class="btn btn-primary" id="pj-add">${ico('plus')} Add project</button>` : ''}</div>
     <p class="lead">Projects group assets and meeting notes. ${isAdmin() ? 'Add new websites here; no code changes needed.' : 'Only administrators can change projects.'}</p>
@@ -2709,24 +2846,29 @@ async function setUsers(body) {
   users.forEach((u) => S.people.set(u.id, { id: u.id, full_name: u.full_name, email: u.email, status: u.status, avatar_url: u.avatar_url }));
   const roleOf = (u) => { const r = u.user_roles; return (Array.isArray(r) ? r[0]?.role : r?.role) || 'viewer'; };
   const pending = users.filter((u) => u.status === 'pending');
+  const repoCount = new Map();
+  try { (await must(S.sb.from('repository_members').select('user_id'))).forEach((x) => repoCount.set(x.user_id, (repoCount.get(x.user_id) || 0) + 1)); } catch { /* not set up yet */ }
   body.innerHTML = `${pending.length ? `<div class="notice warn" style="margin-bottom:16px">${ico('user-plus')}<div><b>${pending.length} account${pending.length > 1 ? 's' : ''} waiting for approval.</b> Approve people you recognise; they get the role shown next to their name.</div></div>` : ''}
     <div class="set-card"><h2>Users & roles</h2><p class="lead">People register themselves from the sign-in page. Approve them here and choose what they can do. Roles are enforced by the database, not just this screen.</p>
     <div class="table-wrap" style="box-shadow:none"><table class="tbl"><thead><tr><th>User</th><th>Status</th><th>Role</th><th class="hide-sm">Joined</th><th></th></tr></thead><tbody>
       ${users.map((u) => { const self = u.id === me(); return `<tr><td><div class="row">${avatar(u.id)}<div style="min-width:0"><div style="font-weight:550">${esc(u.full_name || '—')}${self ? ' <span class="small muted">(you)</span>' : ''}</div><div class="small muted">${esc(u.email)}</div></div></div></td>
         <td><span class="badge ${u.status === 'active' ? 'green' : u.status === 'pending' ? 'amber' : 'red'}">${esc(u.status)}</span></td>
-        <td>${self ? `<span class="badge blue">${esc(roleOf(u))}</span>` : `<select class="select sm" data-role="${u.id}" style="width:calc(140px * var(--fz))" aria-label="Role for ${esc(u.email)}"><option value="admin" ${roleOf(u) === 'admin' ? 'selected' : ''}>Administrator</option><option value="member" ${roleOf(u) === 'member' ? 'selected' : ''}>Team member</option><option value="viewer" ${roleOf(u) === 'viewer' ? 'selected' : ''}>Read-only</option></select>`}</td>
+        <td>${self ? `<span class="badge blue">${esc(ROLE_LABEL[roleOf(u)] || roleOf(u))}</span>` : `<select class="select sm" data-role="${u.id}" style="width:calc(140px * var(--fz))" aria-label="Role for ${esc(u.email)}"><option value="admin" ${roleOf(u) === 'admin' ? 'selected' : ''}>Administrator</option><option value="member" ${roleOf(u) === 'member' ? 'selected' : ''}>Team member</option><option value="viewer" ${roleOf(u) === 'viewer' ? 'selected' : ''}>Read-only</option><option value="guest" ${roleOf(u) === 'guest' ? 'selected' : ''}>Repository only</option></select>`}</td>
         <td class="hide-sm">${fmtDate(u.created_at)}</td>
-        <td>${self ? '' : u.status === 'pending' ? `<button class="btn btn-sm btn-primary" data-ustat="${u.id}" data-to="active">Approve</button> <button class="btn btn-sm" data-ustat="${u.id}" data-to="disabled">Decline</button>`
+        <td style="white-space:nowrap">${self || roleOf(u) === 'admin' ? '' : `<button class="btn btn-sm" data-urepos="${u.id}" title="Choose which repositories this person can open">${ico('folder-lock')} Repositories${repoCount.get(u.id) ? ` (${repoCount.get(u.id)})` : ''}</button> `}${self ? '' : u.status === 'pending' ? `<button class="btn btn-sm btn-primary" data-ustat="${u.id}" data-to="active">Approve</button> <button class="btn btn-sm" data-ustat="${u.id}" data-to="disabled">Decline</button>`
           : u.status === 'active' ? `<button class="btn btn-sm" data-ustat="${u.id}" data-to="disabled">Disable</button>` : `<button class="btn btn-sm" data-ustat="${u.id}" data-to="active">Enable</button>`}</td></tr>`; }).join('')}
     </tbody></table></div></div>
     <div class="set-card"><h2>What each role can do</h2><dl class="kv" style="grid-template-columns:150px 1fr">
       <dt>Administrator</dt><dd>Everything, always: all features, every user's private items, users and roles, permissions, projects, categories, meeting types, the team Google Drive, locked assets and permanent deletion.</dd>
       <dt>Team member</dt><dd>${esc(permSummary('member'))}</dd>
-      <dt>Read-only</dt><dd>${esc(permSummary('viewer'))}</dd></dl>
+      <dt>Read-only</dt><dd>${esc(permSummary('viewer'))}</dd>
+      <dt>Repository only</dt><dd>Sees only the repositories you give them (as Viewer or Editor), their Links and the Guide. No Team Repository, meeting notes, activity, projects list or My Workspace. Good for clients and outside partners. Pick this role <b>before</b> you click Approve.</dd></dl>
       <p class="small muted" style="margin-top:12px">Change what Team members and Read-only users can do in <button class="link-btn" id="to-perms">Roles & permissions</button>.</p></div>`;
   $('#to-perms', body)?.addEventListener('click', () => { S.settingsTab = 'permissions'; renderSettings(); });
+  $$('[data-urepos]', body).forEach((b) => b.addEventListener('click', () => openUserReposModal(b.dataset.urepos)));
   $$('[data-role]', body).forEach((s) => s.addEventListener('change', async () => {
-    try { await must(S.sb.from('user_roles').update({ role: s.value }).eq('user_id', s.dataset.role)); toast('Role updated'); }
+    try { await must(S.sb.from('user_roles').update({ role: s.value }).eq('user_id', s.dataset.role)); toast(s.value === 'guest' ? 'Role updated. Now choose their repositories.' : 'Role updated');
+      if (s.value === 'guest') openUserReposModal(s.dataset.role); }
     catch (e) { toast(errMsg(e), 'error'); setUsers(body).then(refreshIcons); }
   }));
   $$('[data-ustat]', body).forEach((b) => b.addEventListener('click', () => busy(b, async () => {
@@ -2756,7 +2898,7 @@ async function setData(body) {
       const k = b.dataset.exp; const stamp = isoDate(new Date());
       if (k === 'assets-csv') await exportAssets('team', { ...S.repo, q: '', website: '', category: '', type: '', tag: '', creator: '' });
       else if (k === 'mine') await exportAssets('personal', { ...S.ws, q: '', website: '', category: '', type: '', tag: '', creator: '' });
-      else if (k === 'assets-json') { const rows = await must(S.sb.from('assets').select('*, asset_urls(*), asset_attachments(file_name,mime_type,file_size,drive_url,created_at)').eq('visibility', 'team').limit(5000)); downloadBlob(`team-assets-${stamp}.json`, new Blob([JSON.stringify(rows, null, 2)], { type: 'application/json' })); toast(`Exported ${rows.length} assets`); }
+      else if (k === 'assets-json') { const rows = await must(S.sb.from('assets').select('*, asset_urls(*), asset_attachments(file_name,mime_type,file_size,drive_url,created_at)').eq('visibility', 'team').is('repository_id', null).limit(5000)); downloadBlob(`team-assets-${stamp}.json`, new Blob([JSON.stringify(rows, null, 2)], { type: 'application/json' })); toast(`Exported ${rows.length} assets`); }
       else if (k === 'notes') { const rows = await must(S.sb.from('meeting_notes').select('*, meeting_action_items(*)').limit(5000)); downloadBlob(`meeting-notes-${stamp}.json`, new Blob([JSON.stringify(rows, null, 2)], { type: 'application/json' })); toast(`Exported ${rows.length} notes`); }
       else if (k === 'activity') { const rows = await must(S.sb.from('activity_logs').select('*').order('created_at', { ascending: false }).limit(5000)); downloadBlob(`activity-${stamp}.csv`, new Blob([toCSV(rows, [['created_at', 'Timestamp (UTC)'], ['user_name', 'User'], ['user_email', 'Email'], ['action_type', 'Action'], ['resource_type', 'Resource type'], ['resource_name', 'Resource'], ['previous_value', 'Previous'], ['new_value', 'New']])], { type: 'text/csv' })); toast(`Exported ${rows.length} records`); }
     } catch (e) { toast(errMsg(e), 'error'); }
@@ -2851,7 +2993,34 @@ function renderGuide() {
   const y = (ok) => ok ? `<span class="badge green">${ico('check')} Yes</span>` : `<span class="badge">${ico('minus')} No</span>`;
   const step = (items) => `<ol class="guide-steps">${items.map((t) => `<li>${t}</li>`).join('')}</ol>`;
   const b = (t) => `<b>${esc(t)}</b>`;
-  const sections = [
+  const repoList = S.repos.filter((r) => !r.is_archived);
+  const linksSec = ['links', 'Links', 'link-2', `
+      <p>${b('Links')} in the sidebar lists every single link you can open, across ${isGuest() ? 'your repositories' : 'all assets'}, each with its name, address, environment, version, who added it and when.</p>
+      ${step([`Type in the search box: it matches the link name, the address, the asset, the project and people’s names.`,
+        `Narrow down with the filters: ${isGuest() ? 'repository' : 'where it lives (Team Repository, My Workspace or a repository)'}, project, who created it, when it was added or updated, and the environment chips (Production, QA, Admin…).`,
+        `Switch between ${b('Cards')} and ${b('Table')} with the buttons on the right. Sort by last updated, newest, name or version.`,
+        `Click a card or row to open the link in a new tab. Use the copy button to copy the address, or the panel button to see the asset with its full version history.`])}
+      <p class="small muted">The <span class="ver-chip">v2</span> chip is the link’s version: it goes up by one every time someone changes the address, name or environment.</p>`];
+  const reposSec = ['repos', 'Repositories', 'folder-lock', isAdmin() ? `
+      <p>A ${b('repository')} is a separate space shared only with the people you choose, for example one per client. Team members do not see it unless you add them.</p>
+      ${step([`Click ${b('+')} next to ${b('Repositories')} in the sidebar (or Quick add → Repository). Give it a name, description and colour.`,
+        `In ${b('Who can open')}, choose a person and ${b('Viewer')} (view only) or ${b('Editor')} (can add and change items), then ${b('Give access')}.`,
+        `For clients or partners who must see ${b('nothing else')}: Settings → Users & roles → set the role to ${b('Repository only')} before you approve them, then pick their repositories with the ${b('Repositories')} button.`,
+        `Add items with ${b('Add item')} inside the repository. To move an existing asset in or out, edit it and change ${b('Where it lives')}.`,
+        `${b('Archive')} a repository (Edit → Archive) to hide it from everyone but administrators. Deleting only works when it is empty.`])}`
+    : `<p>${repoList.length ? `You can open ${repoList.length === 1 ? 'this repository' : 'these repositories'}:` : 'No repository has been shared with you yet. An administrator decides who can open each one.'}</p>
+      ${repoList.length ? `<ul>${repoList.map((r) => `<li><b>${esc(r.name)}</b>: ${repoAccess(r.id) === 'editor' ? 'you can view and edit' : 'view only'}</li>`).join('')}</ul>` : ''}
+      ${step([`Open one from ${b('Repositories')} in the sidebar.`, `Search and filter its items like the Team Repository, and click an item to see all its links and files.`,
+        `${S.repos.some((r) => repoAccess(r.id) === 'editor') ? `Where you are an Editor, use ${b('Add item')} and the pencil buttons to add or change things.` : 'You have view-only access: you can open, copy and download, but not change anything.'}`])}`];
+  const guestSections = [
+    ['start', 'Getting started', 'rocket', `<p>You are signed in as <b>${esc(S.profile.full_name || S.profile.email)}</b> with the role <span class="badge teal">Repository only</span>. You see only the repositories an administrator has shared with you.</p>
+      <p>Forgot your password? Use ${b('Forgot password?')} on the sign-in page. Change your name or password any time in Settings → Profile.</p>`],
+    reposSec, linksSec,
+    ['find', 'Finding things', 'search', `${step([`Press ${b('Ctrl + K')} (Cmd + K on Mac) to search everything you can open.`, `Click the heart on an item to add it to ${b('Favorites')}. ${b('Recently Viewed')} lists what you opened.`])}`],
+    ['alerts', 'Notifications', 'bell', `<p>The bell tells you when you get access to a repository, when items are added to one, and when links on your favorites change.</p>`],
+    ['help', 'Common questions', 'circle-help', `<dl class="kv" style="grid-template-columns:220px 1fr"><dt>I can't see a repository</dt><dd>Ask an administrator to give you access.</dd><dt>I can't change anything</dt><dd>You have view-only access. Ask an administrator for Editor access if you need it.</dd></dl>`],
+  ];
+  const sections = isGuest() ? guestSections : [
     ['start', 'Getting started', 'rocket', `
       <p>You are signed in as <b>${esc(S.profile.full_name || S.profile.email)}</b> with the role <span class="badge blue">${esc(ROLE_LABEL[S.role] || S.role)}</span>.</p>
       <p><b>How new people join:</b></p>
@@ -2869,6 +3038,7 @@ function renderGuide() {
         `In ${b('Team Repository')}, filter by category, type, creator or tag, switch between grid and list view, and sort.`,
         `Click the heart on any card to add it to ${b('Favorites')}; use ${b('Pin')} in an asset's panel to keep it at the top of the Overview.`,
         `${b('Recently Viewed')} lists what you opened; the ${b('Frequent')} tab sorts by how often.`])}`],
+    linksSec,
     ['assets', 'Assets, links and files', 'library', `
       <p>An <b>asset</b> is one thing your team uses, usually a website or product, with all its links in one card: production, QA, admin panel, design file, documentation.</p>
       ${perm('team_assets_add') ? step([`Click ${b('Add asset')} (or ${b('Quick add → Team asset')}).`, 'Give it a name, choose the project, category and type, and add one row per link. Use Add another link for each environment.', 'Add tags and notes, attach files if needed, and click Create asset.']) : '<p class="small muted">Your role cannot add team assets.</p>'}
@@ -2881,6 +3051,7 @@ function renderGuide() {
         `Pick the ${b('Meeting type')}, attach files, and add ${b('Action items')} with a person, due date, priority and status.`,
         `Click ${b('Create note')}. The note is dated today and saved as a Google Doc. If it shows ${b('Sync failed')}, the note is still safe: click ${b('Retry sync')} later.`]) : ''}
       <p><b>Action items:</b> people are notified when a task is assigned to them, and again when it is due within two days. ${perm('action_items_update') ? 'Change the status of your own tasks from the note, and find them all under My open action items on the Overview.' : 'Your open tasks are listed on the Overview.'}</p>`],
+    ...(isAdmin() || repoList.length ? [reposSec] : []),
     ...(perm('personal_workspace') ? [['workspace', 'My Workspace', 'user-round', `
       <p>${b('My Workspace')} holds your own assets and notes. They are hidden from other team members, but <b>administrators can see them</b>.</p>
       ${step([`Add items with ${b('Add personal asset')} or ${b('My notes → New meeting note')}.`, `To keep private files, connect your own Google Drive in ${b('Settings → Google Drive → My Google Drive')}.`,
@@ -2891,7 +3062,7 @@ function renderGuide() {
     ...(perm('trash_access') ? [['trash', 'Archive and restore', 'archive', `
       <p>${b('Archive')} in an asset or note moves it to ${b('Trash / Archive')} with its links, files and history. Click ${b('Restore')} there to bring it back. Permanent deletion is only possible after the retention period and asks you to type DELETE.</p>`]] : []),
     ...(isAdmin() ? [['admin', 'For administrators', 'settings', `
-      ${step([`${b('Approve new people:')} Settings → Users & roles → Approve, then pick their role (Team member or Read-only). Disable leavers there too.`,
+      ${step([`${b('Approve new people:')} Settings → Users & roles → pick their role (Team member, Read-only or Repository only), then Approve. Disable leavers there too.`,
         `${b('Decide what each role can do:')} Settings → Roles & permissions. Tick or untick features for Team members and Read-only users, then Save. People see the change after reloading.`,
         `${b('Manage meeting types:')} Settings → Meeting types. Add, rename, reorder or remove, then Save.`,
         `${b('Projects and categories:')} Settings → Projects & websites and Categories. No code changes are needed.`,
@@ -2921,9 +3092,358 @@ function handleDriveReturn() {
   S.settingsTab = 'drive';
 }
 
+/* ============================ Links ======================================= */
+// Every link the person can open, one by one, with search, filters, cards and a table.
+const LINK_SELECT = 'id,label,url,environment,version,created_at,updated_at,created_by,updated_by,asset_id,assets!inner(id,name,website_id,repository_id,is_personal,visibility,owner_id,is_archived,resource_type,created_by)';
+const LINK_LIMIT = 5000;
+const LINK_PERIODS = [['', 'Any time'], ['c7', 'Added in the last 7 days'], ['c30', 'Added in the last 30 days'], ['c90', 'Added in the last 90 days'],
+  ['u7', 'Updated in the last 7 days'], ['u30', 'Updated in the last 30 days']];
+const LINK_SORTS = [['updated.desc', 'Last updated'], ['created.desc', 'Newest first'], ['created.asc', 'Oldest first'], ['label.asc', 'Name A–Z'],
+  ['asset.asc', 'Asset A–Z'], ['version.desc', 'Most changed (version)']];
+// Links saved before creators were recorded fall back to the asset's creator.
+const linkCreator = (l) => l.created_by || l.assets?.created_by || null;
+const linkUpdater = (l) => l.updated_by || linkCreator(l);
+function linkSource(l) {
+  const a = l.assets;
+  if (a.repository_id) return repoById(a.repository_id)?.name || 'Repository';
+  if (a.is_personal) return a.owner_id === me() ? 'My Workspace' : `${personName(a.owner_id)} (personal)`;
+  return 'Team Repository';
+}
+async function loadLinks() {
+  const { data, error } = await S.sb.from('asset_urls').select(LINK_SELECT).eq('assets.is_archived', false)
+    .order('updated_at', { ascending: false }).limit(LINK_LIMIT);
+  if (error) {
+    if (/version|repository_id|schema cache/i.test(error.message || '')) throw new Error('The database needs the latest update: run database/01_schema.sql again in the Supabase SQL Editor, then reload.');
+    throw error;
+  }
+  return data || [];
+}
+function linkFilter(f, { ignoreEnv = false } = {}) {
+  const words = f.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const now = Date.now();
+  return (l) => {
+    const a = l.assets; if (!a) return false;
+    const othersPersonal = a.is_personal && a.owner_id !== me();
+    if (!f.source && othersPersonal) return false;                       // admins: other people's private links only on request
+    if (f.source === 'team' && (a.repository_id || a.is_personal)) return false;
+    if (f.source === 'mine' && !(a.is_personal && a.owner_id === me())) return false;
+    if (f.source === 'others' && !othersPersonal) return false;
+    if (f.source.startsWith('repo:') && a.repository_id !== f.source.slice(5)) return false;
+    if (f.website && (f.website === 'none' ? !!a.website_id : a.website_id !== f.website)) return false;
+    if (!ignoreEnv && f.env && l.environment !== f.env) return false;
+    if (f.creator && linkCreator(l) !== f.creator) return false;
+    if (f.period) {
+      const days = Number(f.period.slice(1)); const t = new Date(f.period[0] === 'c' ? l.created_at : l.updated_at).getTime();
+      if (t < now - days * 864e5) return false;
+    }
+    if (words.length) {
+      const hay = [l.label, l.url, a.name, site(a.website_id)?.name, a.repository_id ? linkSource(l) : '', linkCreator(l) ? personName(linkCreator(l)) : '',
+        linkUpdater(l) ? personName(linkUpdater(l)) : '', envLabel(l.environment)].join(' ').toLowerCase();
+      if (!words.every((w) => hay.includes(w))) return false;
+    }
+    return true;
+  };
+}
+function sortLinks(list, sort) {
+  const [k, dir] = sort.split('.'); const m = dir === 'asc' ? 1 : -1;
+  const val = { updated: (l) => l.updated_at, created: (l) => l.created_at, label: (l) => (l.label || '').toLowerCase(), asset: (l) => (l.assets?.name || '').toLowerCase(), version: (l) => l.version || 1 }[k];
+  return list.slice().sort((x, y) => { const a = val(x), b = val(y); return (a < b ? -1 : a > b ? 1 : 0) * m || (y.updated_at > x.updated_at ? 1 : -1); });
+}
+async function renderLinks() {
+  const view = $('#view'); const f = S.lk;
+  S.linksAll = await loadLinks();
+  const all = S.linksAll;
+  if (f.source.startsWith('repo:') && !repoById(f.source.slice(5))) f.source = '';
+  const projects = S.websites.filter((w) => !w.is_archived);
+  const people = [...new Set(all.map(linkCreator).filter(Boolean))].map((id) => ({ id, name: personName(id) })).sort((a, b) => a.name.localeCompare(b.name));
+  const repos = S.repos.filter((r) => !r.is_archived);
+  view.innerHTML = `
+    <div class="page-head"><div><h1>Links</h1><p>Every link you can open, one by one. Click a link to open it in a new tab.</p></div>
+      <div class="row">${perm('export_data') ? `<button class="btn" id="lk-export">${ico('file-down')} Export CSV</button>` : ''}</div></div>
+    <div class="toolbar lk-toolbar">
+      <div class="search lk-search">${ico('search')}<input class="input" id="lk-q" placeholder="Search name, URL, asset, project or person" value="${esc(f.q)}" aria-label="Search links" autocomplete="off"></div>
+      <select class="select" id="lk-source" aria-label="Where">
+        <option value="">${isGuest() ? 'All my repositories' : 'All links'}</option>
+        ${isGuest() ? '' : `<option value="team">Team Repository</option>`}
+        ${perm('personal_workspace') && !isGuest() ? `<option value="mine">My Workspace</option>` : ''}
+        ${isAdmin() ? `<option value="others">Other people’s personal items</option>` : ''}
+        ${repos.length ? `<optgroup label="Repositories">${repos.map((r) => `<option value="repo:${r.id}">${esc(r.name)}</option>`).join('')}</optgroup>` : ''}
+      </select>
+      ${projects.length ? `<select class="select" id="lk-proj" aria-label="Project"><option value="">All projects</option><option value="none">No project</option>${projects.map((w) => `<option value="${w.id}">${esc(w.name)}</option>`).join('')}</select>` : ''}
+      <select class="select" id="lk-creator" aria-label="Created by"><option value="">Anyone</option>${people.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select>
+      <select class="select" id="lk-period" aria-label="Date">${LINK_PERIODS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select>
+      <select class="select" id="lk-sort" aria-label="Sort">${LINK_SORTS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select>
+      <div class="spacer"></div>
+      <div class="seg" role="group" aria-label="View"><button class="${f.view === 'grid' ? 'on' : ''}" data-lv="grid" aria-label="Card view" title="Cards">${ico('layout-grid')}</button><button class="${f.view === 'table' ? 'on' : ''}" data-lv="table" aria-label="Table view" title="Table">${ico('table-2')}</button></div>
+    </div>
+    <div class="proj-strip" id="lk-envs"></div>
+    <div id="lk-results"></div>`;
+  [['lk-source', 'source'], ['lk-proj', 'website'], ['lk-creator', 'creator'], ['lk-period', 'period'], ['lk-sort', 'sort']].forEach(([id, k]) => {
+    const el = $('#' + id, view); if (!el) return;
+    el.value = f[k]; if (el.value !== f[k]) { f[k] = ''; el.value = ''; }
+    el.addEventListener('change', () => { f[k] = el.value; f.limit = 60; drawLinkResults(); });
+  });
+  $('#lk-q', view).addEventListener('input', debounce((e) => { f.q = e.target.value; f.limit = 60; drawLinkResults(); }, 180));
+  $$('[data-lv]', view).forEach((b) => b.addEventListener('click', () => { f.view = b.dataset.lv; $$('[data-lv]', view).forEach((x) => x.classList.toggle('on', x === b)); drawLinkResults(); }));
+  $('#lk-export')?.addEventListener('click', () => exportLinks());
+  drawLinkResults();
+}
+function drawLinkResults() {
+  const f = S.lk; const all = S.linksAll || [];
+  const base = all.filter(linkFilter(f, { ignoreEnv: true }));
+  const counts = {}; base.forEach((l) => { counts[l.environment] = (counts[l.environment] || 0) + 1; });
+  const envEl = $('#lk-envs');
+  if (envEl) {
+    envEl.innerHTML = `<button class="proj-pill ${!f.env ? 'on' : ''}" data-env="" style="--pc:var(--text)">All <span class="pill-n">${base.length}</span></button>`
+      + ENVIRONMENTS.filter(([k]) => counts[k] || f.env === k).map(([k, label]) => `<button class="proj-pill env-pill ${f.env === k ? 'on' : ''}" data-env="${k}"><span class="env ${k}">${esc(label)}</span><span class="pill-n">${counts[k] || 0}</span></button>`).join('');
+    $$('[data-env]', envEl).forEach((b) => b.addEventListener('click', () => { f.env = b.dataset.env; f.limit = 60; drawLinkResults(); }));
+  }
+  const list = sortLinks(base.filter(linkFilter(f)), f.sort);
+  const shown = list.slice(0, f.limit);
+  const filtered = !!(f.q || f.source || f.website || f.env || f.creator || f.period);
+  const box = $('#lk-results'); if (!box) return;
+  box.innerHTML = !list.length
+    ? emptyState('link-2', all.length ? 'No links match' : 'No links yet', all.length ? 'Try a different search or clear the filters.' : (isGuest() ? 'Links appear here when they are added to a repository you can open.' : 'Links you add to assets appear here.'),
+        filtered ? `<button class="btn" id="lk-clear">Clear filters</button>` : '')
+    : `<div class="lk-summary small muted">${list.length === all.length ? `${list.length.toLocaleString()} link${list.length === 1 ? '' : 's'}` : `${list.length.toLocaleString()} of ${all.length.toLocaleString()} links`}${filtered ? ` · <button class="link-btn" id="lk-clear">Clear filters</button>` : ''}${all.length >= LINK_LIMIT ? ` · showing the ${LINK_LIMIT.toLocaleString()} most recently updated` : ''}</div>
+      ${f.view === 'grid' ? `<div class="cards link-cards">${shown.map(linkCard).join('')}</div>` : linkTable(shown)}
+      ${list.length > shown.length ? `<div class="pager"><span>Showing ${shown.length} of ${list.length}</span><button class="btn btn-sm" id="lk-more">${ico('chevrons-down')} Show more</button></div>` : ''}`;
+  $('#lk-clear', box)?.addEventListener('click', () => {
+    Object.assign(f, { q: '', source: '', website: '', env: '', creator: '', period: '', limit: 60 });
+    ['lk-q', 'lk-source', 'lk-proj', 'lk-creator', 'lk-period'].forEach((id) => { const el = $('#' + id); if (el) el.value = ''; });
+    drawLinkResults();
+  });
+  $('#lk-more', box)?.addEventListener('click', () => { f.limit += 60; drawLinkResults(); });
+  bindLinkItems(box);
+  refreshIcons();
+}
+function urlParts(u) { try { const x = new URL(u); return { host: x.host.replace(/^www\./, ''), rest: (x.pathname === '/' ? '' : x.pathname) + x.search }; } catch { return { host: u, rest: '' }; } }
+function linkCard(l) {
+  const a = l.assets; const w = site(a.website_id); const href = safeUrl(l.url); const parts = urlParts(l.url);
+  const changed = l.updated_at && new Date(l.updated_at) - new Date(l.created_at) > 60000;
+  return `<article class="asset-card link-card" ${href ? `data-href="${esc(href)}" tabindex="0" role="link" aria-label="Open ${esc(l.label)}"` : ''} style="--pc:${esc(w?.color || repoById(a.repository_id)?.color || '#CBD2DC')}">
+    <div class="lc-top"><span class="env ${esc(l.environment)}">${esc(envLabel(l.environment))}</span><span class="ver-chip" title="Version ${l.version || 1}: changed ${Math.max(0, (l.version || 1) - 1)} time${(l.version || 1) === 2 ? '' : 's'}">v${l.version || 1}</span>
+      <div class="spacer"></div>
+      <button class="btn btn-ghost btn-sm btn-icon" data-lcopy="${esc(l.url)}" title="Copy URL" aria-label="Copy URL">${ico('copy')}</button>
+      <button class="btn btn-ghost btn-sm btn-icon" data-lasset="${a.id}" title="Open asset details" aria-label="Open asset details">${ico('panel-right-open')}</button></div>
+    <div class="lc-title">${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="lc-a">${esc(l.label)}</a>` : esc(l.label)}${ico('arrow-up-right', 'class="lc-go"')}</div>
+    <div class="lc-url" title="${esc(l.url)}"><span class="lc-fav">${esc((parts.host[0] || '?').toUpperCase())}</span><span class="lc-host">${esc(parts.host)}</span><span class="lc-path">${esc(parts.rest)}</span></div>
+    <button class="lc-asset" data-lasset="${a.id}" title="Open asset"><span class="dot"></span><span class="lc-asset-name">${esc(a.name)}</span><span class="muted">· ${esc(w?.name || linkSource(l))}</span></button>
+    <div class="lc-meta">
+      <span title="${esc(fmtDateTime(l.created_at))}">${ico('calendar-plus')} ${fmtDate(l.created_at)} · ${esc(personName(linkCreator(l)))}</span>
+      ${changed ? `<span title="${esc(fmtDateTime(l.updated_at))}">${ico('pencil-line')} ${timeAgo(l.updated_at)} · ${esc(personName(linkUpdater(l)))}</span>` : ''}
+      ${a.repository_id ? `<span class="lc-src">${ico('folder-lock')} ${esc(linkSource(l))}</span>` : a.is_personal ? `<span class="lc-src">${ico('lock')} ${esc(linkSource(l))}</span>` : ''}
+    </div>
+  </article>`;
+}
+function linkTable(rows) {
+  return `<div class="table-wrap"><table class="tbl lk-tbl"><thead><tr><th>Name</th><th>URL</th><th>Environment</th><th class="hide-sm">Asset · project</th><th>Version</th><th class="hide-sm">Created</th><th class="hide-sm">Created by</th><th>Last updated</th><th></th></tr></thead><tbody>
+    ${rows.map((l) => { const a = l.assets; const w = site(a.website_id); const href = safeUrl(l.url); return `<tr class="click" ${href ? `data-href="${esc(href)}"` : ''} style="--pc:${esc(w?.color || '#CBD2DC')}">
+      <td><div class="name-cell"><span class="rail" style="height:calc(22px * var(--fz))"></span><span style="font-weight:550">${esc(l.label)}</span></div></td>
+      <td class="lk-url-cell">${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="${esc(l.url)}">${esc(l.url)}</a>` : esc(l.url)}</td>
+      <td><span class="env ${esc(l.environment)}">${esc(envLabel(l.environment))}</span></td>
+      <td class="hide-sm lk-asset"><button class="link-btn" data-lasset="${a.id}" title="${esc(a.name)}">${esc(a.name)}</button><div class="small muted" title="${esc([w?.name, a.repository_id || !w ? linkSource(l) : ''].filter(Boolean).join(' · '))}">${esc([w?.name, a.repository_id || !w ? linkSource(l) : ''].filter(Boolean).join(' · '))}</div></td>
+      <td><span class="ver-chip">v${l.version || 1}</span></td>
+      <td class="hide-sm nowrap" title="${esc(fmtDateTime(l.created_at))}">${fmtDate(l.created_at)}</td>
+      <td class="hide-sm nowrap">${esc(personName(linkCreator(l)))}</td>
+      <td class="nowrap" title="${esc(fmtDateTime(l.updated_at))}">${timeAgo(l.updated_at)}<div class="small muted">${esc(personName(linkUpdater(l)))}</div></td>
+      <td><div class="row" style="gap:2px;flex-wrap:nowrap"><button class="btn btn-ghost btn-sm btn-icon" data-lcopy="${esc(l.url)}" title="Copy URL" aria-label="Copy URL">${ico('copy')}</button><button class="btn btn-ghost btn-sm btn-icon" data-lasset="${a.id}" title="Open asset details" aria-label="Open asset details">${ico('panel-right-open')}</button></div></td></tr>`; }).join('')}
+  </tbody></table></div>`;
+}
+function bindLinkItems(root) {
+  const open = (href) => { if (href) window.open(href, '_blank', 'noopener,noreferrer'); };
+  $$('[data-href]', root).forEach((el) => {
+    el.addEventListener('click', (e) => { if (e.target.closest('a,button')) return; open(el.dataset.href); });
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === el) open(el.dataset.href); });
+  });
+  $$('[data-lcopy]', root).forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); copyText(b.dataset.lcopy); }));
+  $$('[data-lasset]', root).forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); openAssetDrawer(b.dataset.lasset); }));
+}
+function exportLinks() {
+  const f = S.lk; const list = sortLinks((S.linksAll || []).filter(linkFilter(f)), f.sort);
+  const csv = toCSV(list, [['label', 'Name'], ['url', 'URL'], [(l) => envLabel(l.environment), 'Environment'], [(l) => l.version || 1, 'Version'],
+    [(l) => l.assets?.name || '', 'Asset'], [(l) => site(l.assets?.website_id)?.name || '', 'Project'], [(l) => linkSource(l), 'Where'],
+    ['created_at', 'Created (UTC)'], [(l) => personName(linkCreator(l)), 'Created by'], ['updated_at', 'Last updated (UTC)'], [(l) => personName(linkUpdater(l)), 'Last updated by']]);
+  downloadBlob(`links-${isoDate(new Date())}.csv`, new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+}
+
+/* ============================ Repositories ================================ */
+// Extra repositories (for example one per client). Administrators create them and decide who may
+// open each one (Viewer or Editor). People with the "Repository only" role see nothing else.
+async function renderRepos() {
+  const view = $('#view');
+  await loadRepos(); renderSidebarRepos();
+  if (S.reposMissing) {
+    view.innerHTML = emptyState('database', 'Repositories need a database update', isAdmin() ? 'Run database/01_schema.sql again in the Supabase SQL Editor, then reload this page.' : 'Ask an administrator to update the database.');
+    refreshIcons(); return;
+  }
+  let counts = new Map(), members = new Map();
+  try {
+    const rows = await must(S.sb.from('repositories').select('id, assets(count)'));
+    counts = new Map(rows.map((r) => [r.id, cnt(r.assets)]));
+    if (isAdmin()) { const ms = await must(S.sb.from('repository_members').select('repository_id')); ms.forEach((m) => members.set(m.repository_id, (members.get(m.repository_id) || 0) + 1)); }
+  } catch { /* counts are optional */ }
+  const active = S.repos.filter((r) => !r.is_archived); const archived = S.repos.filter((r) => r.is_archived);
+  const card = (r) => {
+    const acc = repoAccess(r.id);
+    return `<article class="asset-card repo-card ${r.is_archived ? 'archived' : ''}" data-open-repo="${r.id}" tabindex="0" style="--pc:${esc(r.color)}">
+      <div class="rc-top"><span class="repo-ico">${ico(r.icon || 'folder-lock')}</span>
+        <div class="spacer"></div>${r.is_demo ? '<span class="badge demo">Demo</span>' : ''}
+        <span class="badge ${acc === 'editor' ? 'green' : ''}">${ico(isAdmin() ? 'shield' : acc === 'editor' ? 'pencil' : 'eye')} ${isAdmin() ? 'Admin' : acc === 'editor' ? 'Editor' : 'Viewer'}</span></div>
+      <h3>${esc(r.name)}</h3><p class="desc">${esc(r.description || 'No description')}</p>
+      <div class="foot"><span class="it">${ico('library')} ${counts.get(r.id) ?? 0} item${counts.get(r.id) === 1 ? '' : 's'}</span>
+        ${isAdmin() ? `<span class="it">${ico('users')} ${members.get(r.id) || 0} with access</span>` : ''}
+        ${isAdmin() ? `<span class="row" style="margin-left:auto;gap:2px"><button class="btn btn-ghost btn-sm btn-icon" data-repo-access="${r.id}" title="Manage access" aria-label="Manage access">${ico('user-plus')}</button><button class="btn btn-ghost btn-sm btn-icon" data-repo-edit="${r.id}" title="Edit repository" aria-label="Edit repository">${ico('pencil')}</button></span>` : ''}</div>
+    </article>`;
+  };
+  view.innerHTML = `<div class="page-head"><div><h1>Repositories</h1><p>${isAdmin() ? 'Separate spaces you share with chosen people only, for example one per client. Team members do not see a repository unless you give them access.' : 'The repositories an administrator has shared with you.'}</p></div>
+      <div class="row">${isAdmin() ? `<button class="btn btn-primary" id="rp-new">${ico('plus')} New repository</button>` : ''}</div></div>
+    ${active.length ? `<div class="cards repo-cards">${active.map(card).join('')}</div>`
+      : emptyState('folder-lock', isAdmin() ? 'No repositories yet' : 'Nothing shared with you yet', isAdmin() ? 'Create one, add items to it, then give people access. Use the Repository only role for people who should see nothing else.' : 'When an administrator gives you access to a repository, it appears here and in the sidebar.',
+        isAdmin() ? `<button class="btn btn-primary" id="rp-new2">${ico('plus')} New repository</button>` : '')}
+    ${isAdmin() && archived.length ? `<h2 style="margin:28px 0 12px;display:flex;align-items:center;gap:8px">${ico('archive')} Archived <span class="small muted" style="font-weight:400">Hidden from everyone except administrators</span></h2><div class="cards repo-cards">${archived.map(card).join('')}</div>` : ''}`;
+  $('#rp-new', view)?.addEventListener('click', () => openRepoModal());
+  $('#rp-new2', view)?.addEventListener('click', () => openRepoModal());
+  $$('[data-open-repo]', view).forEach((el) => {
+    el.addEventListener('click', (e) => { if (e.target.closest('button')) return; go('repo/' + el.dataset.openRepo); });
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === el) go('repo/' + el.dataset.openRepo); });
+  });
+  $$('[data-repo-access]', view).forEach((b) => b.addEventListener('click', () => openRepoAccessModal(b.dataset.repoAccess)));
+  $$('[data-repo-edit]', view).forEach((b) => b.addEventListener('click', () => openRepoModal(b.dataset.repoEdit)));
+  refreshIcons();
+}
+async function renderRepoView(id) {
+  if (!repoById(id)) await loadRepos();
+  const r = repoById(id);
+  if (!r) {
+    $('#view').innerHTML = emptyState('folder-lock', 'Repository not available', 'It does not exist, was archived, or you do not have access to it.', `<button class="btn" onclick="go('repos')">All repositories</button>`);
+    refreshIcons(); return;
+  }
+  if (S.rp.id !== id) Object.assign(S.rp, { id, page: 1, q: '', website: '', category: '', type: '', tag: '', creator: '' });
+  renderSidebarRepos();
+  return renderAssetBrowser('repo');
+}
+const REPO_COLORS = ['#2457D6', '#0E7490', '#1F7A5A', '#6B3FA0', '#B4442F', '#C2410C', '#A21CAF', '#334155'];
+function openRepoModal(id = null) {
+  if (!isAdmin()) return;
+  if (S.reposMissing) { toast('Run the latest database/01_schema.sql in Supabase first.', 'error'); return; }
+  const r = id ? repoById(id) : { name: '', description: '', color: REPO_COLORS[S.repos.length % REPO_COLORS.length], is_archived: false };
+  const m = openModal({
+    title: id ? 'Edit repository' : 'New repository',
+    body: `<div class="stack">
+      <div class="field"><label class="req" for="rm-name">Name</label><input class="input" id="rm-name" maxlength="120" value="${esc(r.name)}" placeholder="e.g. Acme Foods (client)"></div>
+      <div class="field"><label for="rm-desc">Description</label><textarea class="textarea" id="rm-desc" maxlength="2000" rows="2" placeholder="What is shared here and with whom?">${esc(r.description || '')}</textarea></div>
+      <div class="field"><label for="rm-color">Colour</label><div class="row wrap"><input type="color" class="color-input" id="rm-color" value="${esc(r.color)}">${REPO_COLORS.map((c) => `<button type="button" class="swatch" data-sw="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('')}</div></div>
+      ${id ? `<div class="notice info">${ico('info')}<div>${r.is_archived ? 'This repository is archived: only administrators can see it.' : 'Archiving hides the repository and everything in it from everyone except administrators. You can restore it later.'}</div></div>` : `<p class="small muted">Next you choose who can open it. Until then only administrators can see it.</p>`}
+      <div id="rm-err" class="err-text"></div></div>`,
+    foot: `${id ? `<button class="btn btn-danger" id="rm-del" style="margin-right:auto">${ico('trash-2')} Delete</button><button class="btn" id="rm-arch">${ico(r.is_archived ? 'rotate-ccw' : 'archive')} ${r.is_archived ? 'Restore' : 'Archive'}</button>` : ''}
+      <button class="btn" data-close>Cancel</button><button class="btn btn-primary" id="rm-save" data-busy="Saving">${id ? 'Save' : 'Create and give access'}</button>`,
+  });
+  const el = m.el;
+  $$('[data-sw]', el).forEach((b) => b.addEventListener('click', () => { $('#rm-color', el).value = b.dataset.sw; }));
+  $('#rm-save', el).addEventListener('click', (e) => busy(e.currentTarget, async () => {
+    const name = $('#rm-name', el).value.trim(); if (!name) { $('#rm-err', el).textContent = 'Enter a name.'; return; }
+    const payload = { name, description: $('#rm-desc', el).value.trim() || null, color: $('#rm-color', el).value };
+    try {
+      let rid = id;
+      if (id) await must(S.sb.from('repositories').update(payload).eq('id', id));
+      else rid = (await must(S.sb.from('repositories').insert(payload).select('id').single())).id;
+      await reloadRepos(); m.close(); toast(id ? 'Repository saved' : 'Repository created');
+      if (!id) { go('repo/' + rid); setTimeout(() => openRepoAccessModal(rid), 250); } else refreshCurrent();
+    } catch (ex) { $('#rm-err', el).textContent = /duplicate|unique/i.test(errMsg(ex)) ? 'A repository with this name already exists.' : errMsg(ex); }
+  }));
+  $('#rm-arch', el)?.addEventListener('click', (e) => busy(e.currentTarget, async () => {
+    try { await must(S.sb.from('repositories').update({ is_archived: !r.is_archived }).eq('id', id)); await reloadRepos(); m.close(); toast(r.is_archived ? 'Repository restored' : 'Repository archived'); if (S.route === 'repo' && r.is_archived === false) go('repos'); else refreshCurrent(); }
+    catch (ex) { $('#rm-err', el).textContent = errMsg(ex); }
+  }));
+  $('#rm-del', el)?.addEventListener('click', async () => {
+    if (!(await confirmDialog({ title: 'Delete this repository?', message: `<b>${esc(r.name)}</b> and everyone’s access to it are removed. This only works when the repository is empty: move or delete its items first. Archiving is usually the better choice.`, confirmText: 'Delete repository', danger: true }))) return;
+    try { await must(S.sb.from('repositories').delete().eq('id', id)); await reloadRepos(); m.close(); toast('Repository deleted'); go('repos', true); }
+    catch (ex) { $('#rm-err', el).textContent = /foreign key|violates/i.test(errMsg(ex)) ? 'This repository still has items. Move them to another repository or delete them first, or archive the repository instead.' : errMsg(ex); }
+  });
+}
+async function openRepoAccessModal(repoId) {
+  if (!isAdmin()) return;
+  const r = repoById(repoId); if (!r) return;
+  const m = openModal({ title: `Who can open ${r.name}`, size: 'wide', body: `<div id="ra-body">${loadingBlock()}</div>`, foot: `<button class="btn btn-primary" data-close>Done</button>` });
+  const el = m.el;
+  const roleOf = new Map();
+  const draw = async () => {
+    const box = $('#ra-body', el); if (!box) return;
+    let rows, users;
+    try {
+      [rows, users] = await Promise.all([
+        must(S.sb.from('repository_members').select('*').eq('repository_id', repoId).order('created_at')),
+        must(S.sb.from('profiles').select('id, full_name, email, status, user_roles!user_roles_user_id_fkey(role)').order('full_name')),
+      ]);
+    } catch (e) { box.innerHTML = `<div class="err-text">${esc(errMsg(e))}</div>`; return; }
+    users.forEach((u) => { const x = u.user_roles; roleOf.set(u.id, (Array.isArray(x) ? x[0]?.role : x?.role) || 'viewer'); S.people.set(u.id, { id: u.id, full_name: u.full_name, email: u.email, status: u.status }); });
+    const memberIds = new Set(rows.map((x) => x.user_id));
+    const candidates = users.filter((u) => u.status !== 'disabled' && !memberIds.has(u.id) && roleOf.get(u.id) !== 'admin');
+    box.innerHTML = `
+      <div class="notice info" style="margin-bottom:14px">${ico('shield-check')}<div><b>Viewer</b> can open, search and copy everything in this repository. <b>Editor</b> can also add and change items, links and files. Administrators always have full access.
+        People who should see <b>only</b> their repositories need the <b>Repository only</b> role in Settings → Users & roles.</div></div>
+      <div class="ra-add">
+        <select class="select" id="ra-user" aria-label="Person"><option value="">Choose a person…</option>${candidates.map((u) => `<option value="${u.id}">${esc(u.full_name || u.email)} · ${esc(u.email)} (${esc(ROLE_LABEL[roleOf.get(u.id)] || roleOf.get(u.id))}${u.status === 'pending' ? ', not approved yet' : ''})</option>`).join('')}</select>
+        <select class="select" id="ra-access" aria-label="Access"><option value="viewer">Viewer (view only)</option><option value="editor">Editor (can edit)</option></select>
+        <button class="btn btn-primary" id="ra-grant" data-busy="Adding">${ico('user-plus')} Give access</button>
+      </div>
+      <div id="ra-err" class="err-text" style="margin:6px 0"></div>
+      ${rows.length ? `<div class="table-wrap" style="box-shadow:none;margin-top:8px"><table class="tbl"><thead><tr><th>Person</th><th class="hide-sm">Role</th><th>Access</th><th class="hide-sm">Since</th><th></th></tr></thead><tbody>
+        ${rows.map((x) => `<tr><td><div class="row">${avatar(x.user_id)}<div style="min-width:0"><div style="font-weight:550">${esc(personName(x.user_id))}</div><div class="small muted">${esc(person(x.user_id)?.email || '')}</div></div></div></td>
+          <td class="hide-sm"><span class="badge ${roleOf.get(x.user_id) === 'guest' ? 'teal' : ''}">${esc(ROLE_LABEL[roleOf.get(x.user_id)] || '—')}</span></td>
+          <td><select class="select sm" data-ra-set="${x.id}" aria-label="Access for ${esc(personName(x.user_id))}" style="width:calc(130px * var(--fz))"><option value="viewer" ${x.access === 'viewer' ? 'selected' : ''}>Viewer</option><option value="editor" ${x.access === 'editor' ? 'selected' : ''}>Editor</option></select></td>
+          <td class="hide-sm">${fmtDate(x.created_at)}</td>
+          <td><button class="btn btn-ghost btn-sm" data-ra-rm="${x.id}" data-name="${esc(personName(x.user_id))}">${ico('user-minus')} Remove</button></td></tr>`).join('')}
+      </tbody></table></div>` : `<p class="small muted" style="margin-top:10px">Nobody has access yet. Only administrators can open this repository.</p>`}`;
+    refreshIcons();
+    $('#ra-grant', box).addEventListener('click', (e) => busy(e.currentTarget, async () => {
+      const uid = $('#ra-user', box).value; if (!uid) { $('#ra-err', box).textContent = 'Choose a person first.'; return; }
+      try { await must(S.sb.from('repository_members').insert({ repository_id: repoId, user_id: uid, access: $('#ra-access', box).value })); toast('Access given'); await draw(); }
+      catch (ex) { $('#ra-err', box).textContent = errMsg(ex); }
+    }));
+    $$('[data-ra-set]', box).forEach((s) => s.addEventListener('change', async () => {
+      try { await must(S.sb.from('repository_members').update({ access: s.value }).eq('id', s.dataset.raSet)); toast('Access updated'); } catch (ex) { toast(errMsg(ex), 'error'); draw(); }
+    }));
+    $$('[data-ra-rm]', box).forEach((b) => b.addEventListener('click', async () => {
+      if (!(await confirmDialog({ title: 'Remove access?', message: `<b>${esc(b.dataset.name)}</b> will no longer be able to open ${esc(r.name)}.`, confirmText: 'Remove access', danger: true }))) return;
+      try { await must(S.sb.from('repository_members').delete().eq('id', b.dataset.raRm)); toast('Access removed'); draw(); } catch (ex) { toast(errMsg(ex), 'error'); }
+    }));
+  };
+  await draw();
+}
+// From Settings → Users & roles: every repository for one person at once.
+async function openUserReposModal(userId) {
+  if (!isAdmin()) return;
+  if (S.reposMissing) { toast('Run the latest database/01_schema.sql in Supabase first.', 'error'); return; }
+  await loadRepos();
+  const repos = S.repos.filter((r) => !r.is_archived);
+  let rows = [];
+  try { rows = await must(S.sb.from('repository_members').select('*').eq('user_id', userId)); } catch (e) { toast(errMsg(e), 'error'); return; }
+  const cur = new Map(rows.map((x) => [x.repository_id, x]));
+  const m = openModal({
+    title: `Repositories for ${personName(userId)}`,
+    body: repos.length ? `<p class="small muted" style="margin-bottom:10px">Choose what ${esc(personName(userId))} can do in each repository. Changes save immediately.</p>
+      <div class="table-wrap" style="box-shadow:none"><table class="tbl"><tbody>${repos.map((r) => `<tr><td><div class="row"><span class="repo-ico sm" style="--pc:${esc(r.color)}">${ico('folder-lock')}</span><div><div style="font-weight:550">${esc(r.name)}</div><div class="small muted">${esc(r.description || '')}</div></div></div></td>
+        <td style="width:calc(170px * var(--fz))"><select class="select sm" data-ur="${r.id}" aria-label="Access to ${esc(r.name)}"><option value="">No access</option><option value="viewer" ${cur.get(r.id)?.access === 'viewer' ? 'selected' : ''}>Viewer</option><option value="editor" ${cur.get(r.id)?.access === 'editor' ? 'selected' : ''}>Editor</option></select></td></tr>`).join('')}</tbody></table></div>`
+      : emptyState('folder-lock', 'No repositories yet', 'Create a repository first.', `<button class="btn btn-primary" id="ur-new">${ico('plus')} New repository</button>`),
+    foot: `<button class="btn btn-primary" data-close>Done</button>`,
+  });
+  $('#ur-new', m.el)?.addEventListener('click', () => { m.close(); openRepoModal(); });
+  $$('[data-ur]', m.el).forEach((s) => s.addEventListener('change', async () => {
+    const rid = s.dataset.ur; const row = cur.get(rid);
+    try {
+      if (!s.value && row) { await must(S.sb.from('repository_members').delete().eq('id', row.id)); cur.delete(rid); }
+      else if (s.value && row) { await must(S.sb.from('repository_members').update({ access: s.value }).eq('id', row.id)); row.access = s.value; }
+      else if (s.value) { const n = await must(S.sb.from('repository_members').insert({ repository_id: rid, user_id: userId, access: s.value }).select('*').single()); cur.set(rid, n); }
+      toast('Access saved');
+    } catch (ex) { toast(errMsg(ex), 'error'); }
+  }));
+}
+
 /* ============================ Notifications =============================== */
 const NOTIF_ICONS = { asset_created: 'library', url_updated: 'link', meeting_note_created: 'notebook-pen', action_assigned: 'list-todo', deadline: 'calendar-clock',
-  sync_failed: 'cloud-off', user_pending: 'user-plus', account_approved: 'circle-check', role_changed: 'user-cog' };
+  sync_failed: 'cloud-off', user_pending: 'user-plus', account_approved: 'circle-check', role_changed: 'user-cog', repo_access: 'folder-lock' };
 async function loadUnread() {
   const { count } = await S.sb.from('notifications').select('id', { count: 'exact', head: true }).eq('user_id', me()).eq('is_read', false);
   S.unread = count || 0;
@@ -2947,6 +3467,7 @@ async function openNotifications(anchor) {
       closePopover();
       if (n.resource_type === 'asset') openAssetDrawer(n.resource_id);
       else if (n.resource_type === 'meeting_note') openNoteDrawer(n.resource_id);
+      else if (n.resource_type === 'repository') { reloadRepos().then(() => go('repo/' + n.resource_id, true)); }
       else if (n.type === 'user_pending' && isAdmin()) { S.settingsTab = 'users'; go('settings', true); }
       else if (n.type === 'account_approved' || n.type === 'role_changed') location.reload();
     }));
@@ -2970,6 +3491,7 @@ function subscribeRealtime() {
     .on('postgres_changes', { event: '*', schema: 'public', table: 'assets' }, (payload) => { if (payload.new?.updated_by !== me()) softRefresh(); })
     .on('postgres_changes', { event: '*', schema: 'public', table: 'meeting_notes' }, (payload) => { if (payload.new?.updated_by !== me()) softRefresh(); })
     .on('postgres_changes', { event: '*', schema: 'public', table: 'google_drive_connections' }, () => reloadDrive())
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'repository_members', filter: `user_id=eq.${me()}` }, () => reloadRepos().then(softRefresh))
     .subscribe();
 }
 
@@ -3059,17 +3581,21 @@ function openSearch(initial = '') {
 
 /* ============================ Quick add & quick upload ==================== */
 function openQuickAdd(anchor) {
+  const editableRepos = S.repos.filter((r) => !r.is_archived && repoAccess(r.id) === 'editor');
   const p = openPopover(anchor, `
     ${perm('team_assets_add') ? `<button class="pop-item" data-q="team">${ico('library')} Team asset</button>` : ''}
+    ${editableRepos.slice(0, 6).map((r) => `<button class="pop-item" data-q="repo" data-rid="${r.id}">${ico('folder-lock')} Item in ${esc(r.name)}</button>`).join('')}
     ${perm('personal_workspace') ? `<button class="pop-item" data-q="personal">${ico('user-round')} Personal asset</button>` : ''}
     ${perm('meeting_notes_create') || perm('personal_workspace') ? `<button class="pop-item" data-q="note">${ico('notebook-pen')} Meeting note</button>` : ''}
-    ${perm('files_upload') || perm('personal_workspace') ? `<button class="pop-item" data-q="upload">${ico('upload')} Upload file to an asset</button>` : ''}
+    ${perm('files_upload') || perm('personal_workspace') || editableRepos.length ? `<button class="pop-item" data-q="upload">${ico('upload')} Upload file to an asset</button>` : ''}
     <div class="pop-sep"></div><button class="pop-item" data-q="guide">${ico('book-open')} How to use the hub</button>
-    ${isAdmin() ? `<div class="pop-sep"></div><button class="pop-item" data-q="project">${ico('globe')} Project / website</button><button class="pop-item" data-q="category">${ico('tags')} Category</button>` : ''}`);
+    ${isAdmin() ? `<div class="pop-sep"></div><button class="pop-item" data-q="newrepo">${ico('folder-lock')} Repository</button><button class="pop-item" data-q="project">${ico('globe')} Project / website</button><button class="pop-item" data-q="category">${ico('tags')} Category</button>` : ''}`);
   $$('[data-q]', p).forEach((b) => b.addEventListener('click', () => {
     closePopover();
     const q = b.dataset.q;
     if (q === 'team' || q === 'personal') openAssetModal(null, q);
+    else if (q === 'repo') openAssetModal(null, 'repo', { repository_id: b.dataset.rid });
+    else if (q === 'newrepo') openRepoModal();
     else if (q === 'note') openNoteModal();
     else if (q === 'upload') openQuickUpload();
     else if (q === 'guide') go('guide');
@@ -3080,24 +3606,24 @@ function openQuickAdd(anchor) {
 async function openQuickUpload() {
   const m = openModal({ title: 'Upload a file', size: 'wide',
     body: `<div class="stack"><div class="grid-2">
-      <div class="field"><label for="qu-proj">1. Project</label><select class="select" id="qu-proj"><option value="">All projects</option>${S.websites.filter((w) => !w.is_archived).map((w) => `<option value="${w.id}">${esc(w.name)}</option>`).join('')}<option value="personal">My workspace</option></select></div>
+      <div class="field"><label for="qu-proj">1. Project</label><select class="select" id="qu-proj"><option value="">All projects</option>${S.websites.filter((w) => !w.is_archived).map((w) => `<option value="${w.id}">${esc(w.name)}</option>`).join('')}${perm('personal_workspace') ? '<option value="personal">My workspace</option>' : ''}${S.repos.filter((r) => !r.is_archived && repoAccess(r.id) === 'editor').map((r) => `<option value="repo:${r.id}">Repository: ${esc(r.name)}</option>`).join('')}</select></div>
       <div class="field"><label for="qu-asset" class="req">2. Asset</label><select class="select" id="qu-asset"><option value="">Loading…</option></select></div></div>
       <div class="field"><label>3. File</label><div id="qu-files-wrap"><p class="small muted">Choose an asset first.</p></div></div><div id="qu-err" class="err-text"></div></div>`,
     foot: `<button class="btn" data-close>Close</button><button class="btn btn-primary" id="qu-go" data-busy="Uploading" disabled>${ico('upload')} Upload</button>` });
   const el = m.el; let fq = null; let assets = [];
   const loadAssets = async () => {
     const v = $('#qu-proj', el).value;
-    let q = S.sb.from('assets').select('id,name,is_personal,owner_id,is_locked,created_by,visibility,website_id').eq('is_archived', false).order('name').limit(500);
-    q = v === 'personal' ? q.eq('is_personal', true).eq('owner_id', me()) : v ? q.eq('website_id', v) : q;
+    let q = S.sb.from('assets').select('id,name,is_personal,owner_id,is_locked,created_by,visibility,website_id,repository_id').eq('is_archived', false).order('name').limit(500);
+    q = v === 'personal' ? q.eq('is_personal', true).eq('owner_id', me()) : v.startsWith('repo:') ? q.eq('repository_id', v.slice(5)) : v ? q.eq('website_id', v) : q;
     try { assets = (await must(q)).filter(canEditAsset); } catch (e) { assets = []; toast(errMsg(e), 'error'); }
-    $('#qu-asset', el).innerHTML = `<option value="">${assets.length ? 'Choose an asset' : 'No assets you can edit here'}</option>${assets.map((a) => `<option value="${a.id}">${esc(a.name)}${a.is_personal ? ' (personal)' : ''}</option>`).join('')}`;
+    $('#qu-asset', el).innerHTML = `<option value="">${assets.length ? 'Choose an asset' : 'No assets you can edit here'}</option>${assets.map((a) => `<option value="${a.id}">${esc(a.name)}${a.is_personal ? ' (personal)' : a.repository_id ? ` (${esc(repoById(a.repository_id)?.name || 'repository')})` : ''}</option>`).join('')}`;
     $('#qu-files-wrap', el).innerHTML = '<p class="small muted">Choose an asset first.</p>'; $('#qu-go', el).disabled = true;
   };
   $('#qu-proj', el).addEventListener('change', loadAssets);
   $('#qu-asset', el).addEventListener('change', () => {
     const a = assets.find((x) => x.id === $('#qu-asset', el).value);
     if (!a) { $('#qu-files-wrap', el).innerHTML = '<p class="small muted">Choose an asset first.</p>'; $('#qu-go', el).disabled = true; return; }
-    const repo = a.is_personal ? 'personal' : 'team';
+    const repo = a.is_personal ? 'personal' : a.repository_id ? 'repo' : 'team';
     $('#qu-files-wrap', el).innerHTML = fileQueueWidget('qu-files', repo, a.owner_id); refreshIcons();
     fq = bindFileQueue($('#qu-files', el)); $('#qu-go', el).disabled = !canUpload(repo, a.owner_id);
   });
