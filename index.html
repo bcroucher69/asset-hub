@@ -714,6 +714,13 @@ body{background:
 .swatch{width:calc(24px * var(--fz));height:calc(24px * var(--fz));border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--border);cursor:pointer;transition:transform .2s var(--spring)}
 .swatch:hover{transform:scale(1.15)}
 @media (max-width:560px){.ra-add{grid-template-columns:1fr}.lk-toolbar .lk-search{max-width:none}}
+
+/* Google Drive import */
+.gd-logo{width:calc(16px * var(--fz));height:calc(14px * var(--fz));flex:none}
+.pop-item .gd-logo{margin-right:2px}
+.gd-tag{display:inline-flex;align-items:center;gap:3px;color:#1A73E8}
+.gd-tag svg.lucide{width:calc(12px * var(--fz));height:calc(12px * var(--fz))}
+.di-list{display:flex;flex-direction:column;gap:6px;max-height:320px;overflow:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -845,6 +852,8 @@ const safeUrl = (u) => { try { const x = new URL(u); return ['http:', 'https:'].
 const validUrl = (u) => /^https?:\/\/[^\s]+$/i.test(u) && !!safeUrl(u);
 const pgSafe = (s) => String(s || '').replace(/[,()*%\\:"]/g, ' ').trim();
 function fileIcon(mime = '') {
+  if (mime === 'application/vnd.google-apps.folder') return 'folder';
+  if (mime === 'application/vnd.google-apps.document') return 'file-text';
   if (mime.startsWith('image/')) return 'image';
   if (mime.startsWith('video/')) return 'video';
   if (mime.includes('pdf')) return 'file-text';
@@ -1290,6 +1299,7 @@ function teardown() {
   if (S.channel) { S.sb.removeChannel(S.channel); S.channel = null; }
   closeDrawer(true); while (closeTopModal()) { /* close all */ }
   S.user = null; S.profile = null; S.role = null;
+  gToken = null;   // the Google sign-in for the file picker belongs to this browser session only
 }
 
 async function bootApp(fromLogin = false) {
@@ -1716,7 +1726,7 @@ async function renderAssetBrowser(scope) {
     ${scope === 'personal' ? workspaceTabs('assets') : ''}
     <div class="page-head"><div><h1 ${scope === 'repo' ? `style="display:flex;align-items:center;gap:10px"` : ''}>${scope === 'repo' ? `<span class="repo-ico" style="--pc:${esc(R?.color || '#2457D6')}">${ico('folder-lock')}</span>` : ''}${heading}</h1>
       <p>${lead}${scope === 'repo' ? ` <span class="badge ${access === 'editor' ? 'green' : ''}" style="margin-left:4px">${ico(access === 'editor' ? 'pencil' : 'eye')} ${isAdmin() ? 'Administrator' : access === 'editor' ? 'You can edit' : 'View only'}</span>` : ''}</p></div>
-      <div class="row">${scope === 'repo' && isAdmin() ? `<button class="btn" id="ab-access">${ico('user-plus')} Manage access</button><button class="btn" id="ab-editrepo">${ico('pencil')} Edit</button>` : ''}${perm('export_data') ? `<button class="btn" id="ab-export">${ico('file-down')} Export CSV</button>` : ''}${canAdd ? `<button class="btn btn-primary" id="ab-add">${ico('plus')} ${scope === 'team' ? 'Add asset' : scope === 'repo' ? 'Add item' : 'Add personal asset'}</button>` : ''}</div></div>
+      <div class="row">${scope === 'repo' && isAdmin() ? `<button class="btn" id="ab-access">${ico('user-plus')} Manage access</button><button class="btn" id="ab-editrepo">${ico('pencil')} Edit</button>` : ''}${perm('export_data') ? `<button class="btn" id="ab-export">${ico('file-down')} Export CSV</button>` : ''}${canAdd && (scope !== 'team' || perm('files_upload')) ? `<button class="btn gd-btn" id="ab-gdrive" title="Turn files or folders from Google Drive into ${scope === 'repo' ? 'items' : 'assets'}">${gdLogo()} Import from Drive</button>` : ''}${canAdd ? `<button class="btn btn-primary" id="ab-add">${ico('plus')} ${scope === 'team' ? 'Add asset' : scope === 'repo' ? 'Add item' : 'Add personal asset'}</button>` : ''}</div></div>
     ${scope === 'team' ? `<div class="proj-strip"><button class="proj-pill ${!f.website ? 'on' : ''}" data-proj="" style="--pc:var(--text)">All projects</button>${projects.map((w) => `<button class="proj-pill ${f.website === w.id ? 'on' : ''}" data-proj="${w.id}" style="--pc:${esc(w.color)}"><span class="dot"></span>${esc(w.name)}</button>`).join('')}</div>` : ''}
     <div class="toolbar">
       <div class="search">${ico('search')}<input class="input" id="ab-q" placeholder="Filter by name, description or notes" value="${esc(f.q)}" aria-label="Filter assets"></div>
@@ -1750,6 +1760,7 @@ async function renderAssetBrowser(scope) {
   $('#ab-add')?.addEventListener('click', () => openAssetModal(null, scope, { website_id: f.website && f.website !== 'none' ? f.website : '', repository_id: scope === 'repo' ? f.id : null }));
   $('#ab-add2')?.addEventListener('click', () => openAssetModal(null, scope, { repository_id: scope === 'repo' ? f.id : null }));
   $('#ab-access')?.addEventListener('click', () => openRepoAccessModal(f.id));
+  $('#ab-gdrive')?.addEventListener('click', () => openDriveImportModal({ where: scope === 'repo' ? 'repo:' + f.id : scope, website_id: f.website && f.website !== 'none' ? f.website : '' }));
   $('#ab-editrepo')?.addEventListener('click', () => openRepoModal(f.id));
   $('#ab-clear')?.addEventListener('click', () => { Object.assign(f, { q: '', website: '', category: '', type: '', tag: '', creator: '', page: 1 }); renderAssetBrowser(scope); });
   $('#ab-export')?.addEventListener('click', (e) => busy(e.currentTarget, () => exportAssets(scope, f)));
@@ -2046,7 +2057,7 @@ async function openAssetDrawer(id) {
         <div id="dr-urls">${urls.length ? urls.map((u) => linkRow(u, editable && !a.is_archived)).join('') : `<p class="small muted">No links yet.</p>`}</div></div>
       <div class="dsec"><div class="dsec-head"><h3>${ico('paperclip')} Files <span class="n">${files.length}</span></h3></div>
         ${files.length ? files.map((f) => fileRow(f, editable)).join('') : `<p class="small muted" style="margin-bottom:10px">No files attached.</p>`}
-        ${editable && !a.is_archived ? `<div style="margin-top:10px">${fileQueueWidget('dr-files', repoType, a.owner_id)}<button class="btn btn-sm btn-primary" id="dr-upload" style="margin-top:8px;display:none">${ico('upload')} Upload attachment</button></div>` : ''}</div>
+        ${editable && !a.is_archived ? `<div style="margin-top:10px">${fileQueueWidget('dr-files', repoType, a.owner_id)}<div class="row wrap" style="margin-top:8px"><button class="btn btn-sm btn-primary" id="dr-upload" style="display:none">${ico('upload')} Upload attachment</button>${canLinkDrive(a) ? `<button class="btn btn-sm gd-btn" id="dr-gdrive" title="Pick files or folders that are already in Google Drive">${gdLogo()} Add from Google Drive</button>` : ''}</div></div>` : ''}</div>
       ${a.tags?.length ? `<div class="dsec"><div class="dsec-head"><h3>${ico('tags')} Tags</h3></div><div class="tags">${a.tags.map((x) => `<span class="tag">#${esc(x)}</span>`).join('')}</div></div>` : ''}
       ${a.notes ? `<div class="dsec"><div class="dsec-head"><h3>${ico('sticky-note')} Notes</h3></div><p class="prose" style="white-space:pre-wrap">${esc(a.notes)}</p></div>` : ''}
       <div class="dsec"><div class="dsec-head"><h3>${ico('info')} Details</h3></div><dl class="kv">
@@ -2076,6 +2087,19 @@ async function openAssetDrawer(id) {
   $('#dr-addurl', d)?.addEventListener('click', () => editLinkInline(d, a, null));
   bindLinkRows(d, a, urls);
   bindFileRows(d, files, () => openAssetDrawer(id));
+  const gdBtn = $('#dr-gdrive', d);
+  if (gdBtn) {
+    prepareDrivePicker().catch(() => { /* reported on click */ });
+    gdBtn.addEventListener('click', () => busy(gdBtn, async () => {
+      try {
+        const docs = await pickFromDrive();
+        if (!docs.length) return;
+        const r = await driveCall('link_drive_files', { asset_id: id, files: docs });
+        toast(r.added ? `${r.added} item${r.added === 1 ? '' : 's'} from Google Drive added${r.skipped ? ` (${r.skipped} already here)` : ''}` : 'Those files are already attached');
+        openAssetDrawer(id); refreshCurrent();
+      } catch (e) { toast(errMsg(e), 'error', 9000); }
+    }));
+  }
   const upBox = $('#dr-files', d);
   if (upBox) {
     const fq = bindFileQueue(upBox); const upBtn = $('#dr-upload', d);
@@ -2136,17 +2160,19 @@ function editLinkInline(d, a, u) {
   });
 }
 function fileRow(f, editable) {
-  return `<div class="file-row"><span class="file-ico">${ico(fileIcon(f.mime_type || ''))}</span><div class="txt"><div class="fname" title="${esc(f.file_name)}">${esc(f.file_name)}</div>
-    <div class="fmeta">${fmtBytes(f.file_size)} · ${esc(personName(f.uploaded_by))} · ${fmtDate(f.created_at)} · ${f.repository === 'team' ? 'Team Drive' : 'Personal Drive'}${f.sync_status === 'failed' ? ` · <span class="err-text">${esc(f.sync_error || 'Sync failed')}</span>` : ''}</div></div>
-    <button class="btn btn-ghost btn-sm btn-icon" data-dl="${f.id}" title="Download" aria-label="Download">${ico('download')}</button>
-    ${f.drive_url && safeUrl(f.drive_url) ? `<a class="btn btn-ghost btn-sm btn-icon" href="${esc(safeUrl(f.drive_url))}" target="_blank" rel="noopener noreferrer" title="Open in Google Drive (requires Drive access)" aria-label="Open in Google Drive">${ico('external-link')}</a>` : ''}
+  const linked = f.source === 'drive_link';
+  return `<div class="file-row ${linked ? 'linked' : ''}"><span class="file-ico">${ico(fileIcon(f.mime_type || ''))}</span><div class="txt"><div class="fname" title="${esc(f.file_name)}">${esc(f.file_name)}</div>
+    <div class="fmeta">${f.file_size ? fmtBytes(f.file_size) + ' · ' : ''}${esc(personName(f.uploaded_by))} · ${fmtDate(f.created_at)} · ${linked ? `<span class="gd-tag">${ico('link-2')} Linked from Google Drive</span>` : f.repository === 'team' ? 'Team Drive' : 'Personal Drive'}${f.sync_status === 'failed' ? ` · <span class="err-text">${esc(f.sync_error || 'Sync failed')}</span>` : ''}</div></div>
+    ${linked ? '' : `<button class="btn btn-ghost btn-sm btn-icon" data-dl="${f.id}" title="Download" aria-label="Download">${ico('download')}</button>`}
+    ${f.drive_url && safeUrl(f.drive_url) ? `<a class="btn btn-ghost btn-sm btn-icon" href="${esc(safeUrl(f.drive_url))}" target="_blank" rel="noopener noreferrer" title="Open in Google Drive (needs access to the file in Drive)" aria-label="Open in Google Drive">${ico('external-link')}</a>` : ''}
     ${editable ? `<button class="btn btn-ghost btn-sm btn-icon" data-rmfile="${f.id}" title="Remove file" aria-label="Remove file">${ico('trash-2')}</button>` : ''}</div>`;
 }
 function bindFileRows(root, files, after) {
   $$('[data-dl]', root).forEach((b) => b.addEventListener('click', () => downloadAttachment(files.find((f) => f.id === b.dataset.dl), b)));
   $$('[data-rmfile]', root).forEach((b) => b.addEventListener('click', async () => {
     const f = files.find((x) => x.id === b.dataset.rmfile);
-    if (!(await confirmDialog({ title: 'Remove this file?', message: `<b>${esc(f.file_name)}</b> moves to the Google Drive trash (recoverable there for 30 days) and is detached from this record.`, confirmText: 'Remove file', danger: true }))) return;
+    const linked = f.source === 'drive_link';
+    if (!(await confirmDialog({ title: linked ? 'Remove this Drive link?' : 'Remove this file?', message: linked ? `<b>${esc(f.file_name)}</b> is removed from this record only. The file itself stays in Google Drive.` : `<b>${esc(f.file_name)}</b> moves to the Google Drive trash (recoverable there for 30 days) and is detached from this record.`, confirmText: linked ? 'Remove link' : 'Remove file', danger: !linked }))) return;
     await busy(b, async () => { try { await driveCall('delete_attachment', { attachment_id: f.id }); toast('File removed'); after(); } catch (e) { toast(errMsg(e), 'error'); } });
   }));
 }
@@ -3011,7 +3037,7 @@ function renderGuide() {
     : `<p>${repoList.length ? `You can open ${repoList.length === 1 ? 'this repository' : 'these repositories'}:` : 'No repository has been shared with you yet. An administrator decides who can open each one.'}</p>
       ${repoList.length ? `<ul>${repoList.map((r) => `<li><b>${esc(r.name)}</b>: ${repoAccess(r.id) === 'editor' ? 'you can view and edit' : 'view only'}</li>`).join('')}</ul>` : ''}
       ${step([`Open one from ${b('Repositories')} in the sidebar.`, `Search and filter its items like the Team Repository, and click an item to see all its links and files.`,
-        `${S.repos.some((r) => repoAccess(r.id) === 'editor') ? `Where you are an Editor, use ${b('Add item')} and the pencil buttons to add or change things.` : 'You have view-only access: you can open, copy and download, but not change anything.'}`])}`];
+        `${S.repos.some((r) => repoAccess(r.id) === 'editor') ? `Where you are an Editor, use ${b('Add item')} and the pencil buttons to add or change things, and ${b('Import from Drive')} to add files that are already in your Google Drive.` : 'You have view-only access: you can open, copy and download, but not change anything.'}`])}`];
   const guestSections = [
     ['start', 'Getting started', 'rocket', `<p>You are signed in as <b>${esc(S.profile.full_name || S.profile.email)}</b> with the role <span class="badge teal">Repository only</span>. You see only the repositories an administrator has shared with you.</p>
       <p>Forgot your password? Use ${b('Forgot password?')} on the sign-in page. Change your name or password any time in Settings → Profile.</p>`],
@@ -3043,7 +3069,8 @@ function renderGuide() {
       <p>An <b>asset</b> is one thing your team uses, usually a website or product, with all its links in one card: production, QA, admin panel, design file, documentation.</p>
       ${perm('team_assets_add') ? step([`Click ${b('Add asset')} (or ${b('Quick add → Team asset')}).`, 'Give it a name, choose the project, category and type, and add one row per link. Use Add another link for each environment.', 'Add tags and notes, attach files if needed, and click Create asset.']) : '<p class="small muted">Your role cannot add team assets.</p>'}
       <p><b>Changing a link:</b> open the asset, click the pencil next to the link, enter the new address and an optional note, then ${b('Update URL')}. Every change is kept in ${b('Version history')}${perm('team_assets_edit') || perm('team_assets_add') ? `, and ${b('Restore this URL')} brings an old address back` : ''}.</p>
-      <p><b>Files:</b> ${perm('files_upload') ? `drop files into the Files area of an asset and click ${b('Upload attachment')}. They are saved in the team Google Drive, up to ${CONFIG.MAX_UPLOAD_MB} MB each.` : 'you can download files from any asset you can see.'} Use the download icon to get a copy. Never store passwords in notes or files.</p>`],
+      <p><b>Files:</b> ${perm('files_upload') ? `drop files into the Files area of an asset and click ${b('Upload attachment')}. They are saved in the team Google Drive, up to ${CONFIG.MAX_UPLOAD_MB} MB each.` : 'you can download files from any asset you can see.'} Use the download icon to get a copy. Never store passwords in notes or files.</p>
+      <p><b>Files already in Google Drive:</b> open an asset and click ${b('Add from Google Drive')}, or click ${b('Import from Drive')} at the top of a repository to turn several Drive files or folders into assets at once. Google asks you to sign in to your own Google account and shows its file picker. Only a link is saved: nothing is copied or moved, removing it never deletes the file, and people need access to the file in Google Drive to open it.</p>`],
     ['notes', 'Meeting notes and action items', 'notebook-pen', `
       ${perm('meeting_notes_view') ? '' : '<p class="small muted">Your role cannot see team meeting notes. You can still keep private notes in My Workspace if allowed.</p>'}
       ${perm('meeting_notes_create') || perm('personal_workspace') ? step([`Go to ${b('Meeting Notes')} and click ${b('New meeting note')}${perm('meeting_notes_create') ? '' : ' (from My Workspace → My notes)'}.`,
@@ -3090,6 +3117,152 @@ function handleDriveReturn() {
   else toast(`Google Drive was not connected: ${p.get('message') || 'unknown error'}`, 'error', 9000);
   history.replaceState(null, '', location.pathname + '#/settings');
   S.settingsTab = 'drive';
+}
+
+/* ============================ Google Drive picker ========================= */
+// "Add from Google Drive": the person signs in to Google in a pop-up with their OWN account
+// (drive.file scope, kept in memory only) and picks files or folders in Google's picker.
+// Only the id, name, type, size and Drive link of what they pick are saved, as a linked
+// attachment. Nothing is copied or moved, and Google Drive sharing decides who can open it.
+let gPickerCfg = null, gToken = null, gLoad = null;
+const GD_FOLDER = 'application/vnd.google-apps.folder';
+const gdLogo = () => `<svg class="gd-logo" viewBox="0 0 87.3 78" aria-hidden="true"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg>`;
+// Same rule as uploads: team items need "Upload files", repository items need Editor access.
+const canLinkDrive = (a) => canEditAsset(a) && (a.is_personal || a.repository_id || perm('files_upload'));
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const el = document.createElement('script'); el.src = src; el.async = true; el.onload = resolve;
+    el.onerror = () => reject(new Error('Google’s file picker could not load. Check your internet connection or ad blocker.'));
+    document.head.appendChild(el);
+  });
+}
+// Loads Google's scripts and the picker settings early, so the click can open Google's sign-in pop-up straight away.
+function prepareDrivePicker() {
+  if (!gLoad) {
+    gLoad = (async () => {
+      const cfg = driveCall('picker_config');
+      if (!window.gapi) await loadScript('https://apis.google.com/js/api.js');
+      if (!window.google?.accounts?.oauth2) await loadScript('https://accounts.google.com/gsi/client');
+      await new Promise((resolve, reject) => window.gapi.load('picker', { callback: resolve, onerror: () => reject(new Error('Google’s file picker could not load.')) }));
+      gPickerCfg = await cfg;
+    })();
+    gLoad.catch(() => { gLoad = null; });
+  }
+  return gLoad;
+}
+function googleToken() {
+  if (gToken && gToken.exp > Date.now() + 60000) return Promise.resolve(gToken.value);
+  return new Promise((resolve, reject) => {
+    const client = window.google.accounts.oauth2.initTokenClient({
+      client_id: gPickerCfg.client_id, scope: 'https://www.googleapis.com/auth/drive.file',
+      callback: (r) => {
+        if (!r || r.error || !r.access_token) { reject(new Error('Google sign-in did not complete' + (r?.error ? ` (${r.error})` : '') + '.')); return; }
+        gToken = { value: r.access_token, exp: Date.now() + (Number(r.expires_in) || 3600) * 1000 };
+        resolve(r.access_token);
+      },
+      error_callback: (e) => reject(new Error(e?.type === 'popup_failed_to_open' ? 'Your browser blocked the Google sign-in window. Allow pop-ups for this site and try again.'
+        : e?.type === 'popup_closed' ? 'The Google sign-in window was closed.' : 'Google sign-in failed.')),
+    });
+    client.requestAccessToken({ prompt: gToken ? '' : 'select_account' });
+  });
+}
+async function pickFromDrive({ folders = true } = {}) {
+  await prepareDrivePicker();
+  const token = await googleToken();
+  const P = window.google.picker;
+  return new Promise((resolve) => {
+    const view = (fn) => fn(new P.DocsView(P.ViewId.DOCS).setIncludeFolders(true).setSelectFolderEnabled(folders));
+    const b = new P.PickerBuilder()
+      .setTitle('Choose files or folders from Google Drive')
+      .setOAuthToken(token).setDeveloperKey(gPickerCfg.api_key).setOrigin(location.protocol + '//' + location.host)
+      .enableFeature(P.Feature.MULTISELECT_ENABLED).enableFeature(P.Feature.SUPPORT_DRIVES)
+      .addView(view((v) => v.setOwnedByMe(true))).addView(view((v) => v.setOwnedByMe(false))).addView(view((v) => v.setEnableDrives(true)))
+      .setCallback((data) => {
+        if (data.action === P.Action.PICKED) {
+          resolve((data.docs || []).map((d) => ({ id: d.id, name: d.name, mimeType: d.mimeType || '', url: d.url || '', sizeBytes: d.sizeBytes ?? null })));
+        } else if (data.action === P.Action.CANCEL) resolve([]);
+      });
+    if (gPickerCfg.app_id) b.setAppId(gPickerCfg.app_id);
+    b.build().setVisible(true);
+  });
+}
+// Where people may create new items from Drive files.
+function driveImportTargets() {
+  const t = [];
+  if (!isGuest() && perm('team_assets_add') && perm('files_upload')) t.push(['team', 'Team Repository']);
+  S.repos.filter((r) => !r.is_archived && repoAccess(r.id) === 'editor').forEach((r) => t.push(['repo:' + r.id, 'Repository: ' + r.name]));
+  if (!isGuest() && perm('personal_workspace')) t.push(['personal', 'My Workspace (private)']);
+  return t;
+}
+const gdTypeFor = (mime) => mime === GD_FOLDER ? 'link' : mime.startsWith('image/') ? 'image' : mime.startsWith('video/') ? 'video'
+  : mime === 'application/vnd.google-apps.drawing' ? 'design' : 'document';
+const gdAssetName = (d) => (d.mimeType.startsWith('application/vnd.google-apps') ? d.name : d.name.replace(/\.[A-Za-z0-9]{1,6}$/, '')) || d.name;
+function openDriveImportModal({ where = '', website_id = '' } = {}) {
+  const targets = driveImportTargets();
+  if (!targets.length) { toast('Your role cannot add items from Google Drive.', 'error'); return; }
+  if (!targets.some((t) => t[0] === where)) where = targets[0][0];
+  const projects = S.websites.filter((w) => !w.is_archived);
+  const cats = S.categories.filter((c) => !c.is_archived && !c.owner_id);
+  let picked = [], already = new Set();
+  const m = openModal({
+    title: 'Import from Google Drive', size: 'wide',
+    body: `<div class="stack">
+      <p class="small muted" style="margin:0">Each file or folder you pick becomes its own ${where.startsWith('repo:') ? 'item' : 'asset'}, with a link to it and the Drive file attached. Nothing is copied or moved in Drive, and people need access to the file in Google Drive to open it.</p>
+      <div class="grid-3">
+        <div class="field"><label for="di-where">Add to</label><select class="select" id="di-where">${targets.map(([v, l]) => `<option value="${esc(v)}" ${v === where ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></div>
+        <div class="field"><label for="di-proj">Project</label><select class="select" id="di-proj"><option value="">No project</option>${projects.map((w) => `<option value="${w.id}" ${w.id === website_id ? 'selected' : ''}>${esc(w.name)}</option>`).join('')}</select></div>
+        <div class="field"><label for="di-cat">Category</label><select class="select" id="di-cat"><option value="">None</option>${cats.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></div>
+      </div>
+      <div><button class="btn gd-btn" id="di-pick" type="button">${gdLogo()} Choose from Google Drive</button></div>
+      <div id="di-list"></div>
+      <div id="di-err" class="err-text" role="alert"></div></div>`,
+    foot: `<button class="btn" data-close>Cancel</button><button class="btn btn-primary" id="di-go" data-busy="Importing" disabled>${ico('download')} Import</button>`,
+  });
+  const el = m.el;
+  prepareDrivePicker().catch((e) => { $('#di-err', el).textContent = errMsg(e); });
+  const draw = (status = {}) => {
+    const box = $('#di-list', el);
+    const todo = picked.filter((d) => !already.has(d.id));
+    box.innerHTML = picked.length ? `<div class="di-list">${picked.map((d) => `<div class="file-row"><span class="file-ico">${ico(fileIcon(d.mimeType))}</span>
+      <div class="txt"><div class="fname">${esc(gdAssetName(d))}</div><div class="fmeta">${d.mimeType === GD_FOLDER ? 'Folder' : esc(typeInfo(gdTypeFor(d.mimeType))[1])}${d.sizeBytes ? ' · ' + fmtBytes(Number(d.sizeBytes)) : ''}</div></div>
+      <span class="small ${status[d.id] === 'error' ? 'err-text' : 'muted'}">${already.has(d.id) ? 'Already in the hub, skipped' : status[d.id] === 'done' ? `${ico('check')} Imported` : status[d.id] === 'error' ? 'Failed' : status[d.id] === 'busy' ? 'Importing…' : 'Ready'}</span></div>`).join('')}</div>` : '';
+    $('#di-go', el).disabled = !todo.length;
+    $('#di-go', el).innerHTML = `${ico('download')} Import ${todo.length || ''} ${todo.length === 1 ? 'item' : 'items'}`;
+    refreshIcons();
+  };
+  $('#di-pick', el).addEventListener('click', (e) => busy(e.currentTarget, async () => {
+    $('#di-err', el).textContent = '';
+    try {
+      const docs = await pickFromDrive();
+      if (!docs.length) return;
+      const ids = new Set(picked.map((d) => d.id)); docs.forEach((d) => { if (!ids.has(d.id)) picked.push(d); });
+      const found = await must(S.sb.from('asset_attachments').select('drive_file_id').in('drive_file_id', picked.map((d) => d.id)));
+      already = new Set(found.map((x) => x.drive_file_id));
+      draw();
+    } catch (ex) { $('#di-err', el).textContent = errMsg(ex); }
+  }));
+  $('#di-go', el).addEventListener('click', (e) => busy(e.currentTarget, async () => {
+    const w = $('#di-where', el).value; const repoId = w.startsWith('repo:') ? w.slice(5) : null; const personal = w === 'personal';
+    const status = {}; let failed = 0, done = 0;
+    for (const d of picked.filter((x) => !already.has(x.id))) {
+      status[d.id] = 'busy'; draw(status);
+      try {
+        const a = await must(S.sb.from('assets').insert({
+          name: gdAssetName(d).slice(0, 200), resource_type: gdTypeFor(d.mimeType), website_id: $('#di-proj', el).value || null, category_id: $('#di-cat', el).value || null,
+          owner_id: me(), created_by: me(), is_personal: personal, visibility: personal ? 'private' : 'team', repository_id: repoId,
+          last_change_note: 'Imported from Google Drive',
+        }).select('id').single());
+        const url = safeUrl(d.url) || (d.mimeType === GD_FOLDER ? `https://drive.google.com/drive/folders/${d.id}` : `https://drive.google.com/file/d/${d.id}/view`);
+        await must(S.sb.from('asset_urls').insert({ asset_id: a.id, label: d.mimeType === GD_FOLDER ? 'Google Drive folder' : 'Google Drive', url, environment: 'documentation', sort_order: 1 }));
+        await driveCall('link_drive_files', { asset_id: a.id, files: [d] });
+        status[d.id] = 'done'; done++; already.add(d.id);
+      } catch (ex) { status[d.id] = 'error'; failed++; $('#di-err', el).textContent = errMsg(ex); }
+      draw(status);
+    }
+    if (!failed) { m.close(); toast(`${done} item${done === 1 ? '' : 's'} imported from Google Drive`); }
+    else toast(`${done} imported, ${failed} failed`, 'error');
+    if (repoId) go('repo/' + repoId, true); else if (personal) { S.ws.tab = 'assets'; go('workspace', true); } else if (S.route !== 'repository') go('repository'); else refreshCurrent();
+  }));
 }
 
 /* ============================ Links ======================================= */
@@ -3586,6 +3759,7 @@ function openQuickAdd(anchor) {
     ${perm('team_assets_add') ? `<button class="pop-item" data-q="team">${ico('library')} Team asset</button>` : ''}
     ${editableRepos.slice(0, 6).map((r) => `<button class="pop-item" data-q="repo" data-rid="${r.id}">${ico('folder-lock')} Item in ${esc(r.name)}</button>`).join('')}
     ${perm('personal_workspace') ? `<button class="pop-item" data-q="personal">${ico('user-round')} Personal asset</button>` : ''}
+    ${driveImportTargets().length ? `<button class="pop-item" data-q="gdrive">${gdLogo()} Import from Google Drive</button>` : ''}
     ${perm('meeting_notes_create') || perm('personal_workspace') ? `<button class="pop-item" data-q="note">${ico('notebook-pen')} Meeting note</button>` : ''}
     ${perm('files_upload') || perm('personal_workspace') || editableRepos.length ? `<button class="pop-item" data-q="upload">${ico('upload')} Upload file to an asset</button>` : ''}
     <div class="pop-sep"></div><button class="pop-item" data-q="guide">${ico('book-open')} How to use the hub</button>
@@ -3596,6 +3770,7 @@ function openQuickAdd(anchor) {
     if (q === 'team' || q === 'personal') openAssetModal(null, q);
     else if (q === 'repo') openAssetModal(null, 'repo', { repository_id: b.dataset.rid });
     else if (q === 'newrepo') openRepoModal();
+    else if (q === 'gdrive') openDriveImportModal({});
     else if (q === 'note') openNoteModal();
     else if (q === 'upload') openQuickUpload();
     else if (q === 'guide') go('guide');
