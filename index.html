@@ -721,6 +721,65 @@ body{background:
 .gd-tag{display:inline-flex;align-items:center;gap:3px;color:#1A73E8}
 .gd-tag svg.lucide{width:calc(12px * var(--fz));height:calc(12px * var(--fz))}
 .di-list{display:flex;flex-direction:column;gap:6px;max-height:320px;overflow:auto}
+
+/* Phase 2: lists, icons, stats, folders, menus */
+.env{background:color-mix(in srgb,var(--ec,#55607A) 13%,#fff);color:var(--ec,#55607A);gap:4px}
+.env svg.lucide{width:calc(11px * var(--fz));height:calc(11px * var(--fz));flex:none}
+.status-badge{background:color-mix(in srgb,var(--sc,#55607A) 13%,#fff)!important;color:var(--sc,#55607A)!important}
+.status-badge svg.lucide{width:calc(12px * var(--fz));height:calc(12px * var(--fz))}
+.list-ico{display:inline-grid;place-items:center;width:calc(32px * var(--fz));height:calc(32px * var(--fz));border-radius:9px;flex:none;color:var(--ic,#55607A);
+  background:color-mix(in srgb,var(--ic,#55607A) 12%,#fff)}
+.list-ico svg.lucide{width:calc(17px * var(--fz));height:calc(17px * var(--fz))}
+.icon-picker{border:1px solid var(--border);border-radius:10px;padding:8px;background:var(--surface)}
+.icon-picker .ip-current{display:inline-grid;place-items:center;width:calc(34px * var(--fz));height:calc(34px * var(--fz));border-radius:9px;background:var(--accent-soft);color:var(--accent);flex:none}
+.icon-picker .ip-search{flex:1;min-width:0}
+.ip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(34px * var(--fz)),1fr));gap:4px;max-height:calc(176px * var(--fz));overflow:auto;margin-top:8px;padding:2px}
+.ip-btn{display:grid;place-items:center;height:calc(34px * var(--fz));border:1px solid transparent;border-radius:8px;background:none;color:var(--text-2);cursor:pointer;transition:background .15s,transform .2s var(--spring)}
+.ip-btn:hover{background:var(--surface-2);transform:scale(1.08)}
+.ip-btn.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.ip-btn svg.lucide{width:calc(17px * var(--fz));height:calc(17px * var(--fz))}
+.open-chip{display:inline-flex;align-items:center;gap:3px;height:calc(18px * var(--fz));padding:0 6px;border-radius:9px;border:0;font:inherit;font-size:calc(10.5px * var(--fz));font-weight:700;
+  color:#0E6576;background:linear-gradient(180deg,#E6F6F8,#D6EEF2);vertical-align:middle;flex:none}
+.open-chip svg.lucide{width:calc(11px * var(--fz));height:calc(11px * var(--fz))}
+button.open-chip[data-who-url]{cursor:pointer}
+button.open-chip[data-who-url]:hover{filter:brightness(.95)}
+.nt{width:calc(12px * var(--fz));height:calc(12px * var(--fz));margin-left:4px;vertical-align:-1px;opacity:.65;flex:none}
+.lbl-a{color:inherit;text-decoration:none}
+.lbl-a:hover{color:var(--accent);text-decoration:underline}
+.link-card .lc-go{display:inline-flex}
+.link-card .lc-go svg.lucide{width:calc(14px * var(--fz));height:calc(14px * var(--fz))}
+.hot-link a{color:var(--text);text-decoration:none}
+.hot-link a:hover{color:var(--accent);text-decoration:underline}
+.proj-bar{display:grid;grid-template-columns:minmax(90px,1fr) 2fr auto;gap:10px;align-items:center;border:0;background:none;font:inherit;padding:0;cursor:pointer;text-align:left;color:var(--text)}
+.proj-bar .pb-name{display:flex;align-items:center;gap:6px;font-size:calc(13px * var(--fz));overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.proj-bar .dot{width:calc(8px * var(--fz));height:calc(8px * var(--fz));border-radius:2px;background:var(--pc);flex:none}
+.proj-bar .pb-track{height:calc(8px * var(--fz));border-radius:4px;background:var(--surface-2);overflow:hidden}
+.proj-bar .pb-fill{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 70%,#fff),var(--pc));transition:width .6s var(--smooth)}
+.proj-bar .pb-n{font-size:calc(12px * var(--fz));font-weight:700;color:var(--text-2);min-width:calc(28px * var(--fz));text-align:right}
+.proj-bar:hover .pb-name{color:var(--accent)}
+.card-menu{width:calc(28px * var(--fz));height:calc(28px * var(--fz));margin-left:2px;opacity:.7}
+.asset-card:hover .card-menu,.card-menu:focus-visible{opacity:1}
+.pop-item.danger{color:var(--danger,#B42318)}
+.pop-item.danger svg.lucide{color:inherit}
+.row-del{width:calc(28px * var(--fz));height:calc(28px * var(--fz));opacity:0;transition:opacity .15s}
+.mtg:hover .row-del,.row-del:focus-visible{opacity:.75}
+.row-del:hover{opacity:1!important;color:var(--danger,#B42318)}
+.fp-row{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.fp-row label{display:inline-flex;align-items:center;gap:4px}
+.fp-row label svg.lucide{width:calc(13px * var(--fz));height:calc(13px * var(--fz))}
+.fp-row .fp-select{flex:1;min-width:calc(180px * var(--fz));max-width:420px}
+.fp-newbox{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}
+.fp-newbox .fp-name{max-width:240px}
+.mf-actions{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.mf-actions summary{cursor:pointer;color:var(--accent)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+@media (max-width:560px){.fp-row .fp-select{max-width:none}.proj-bar{grid-template-columns:1fr 1fr auto}}
+.asset-card .foot{flex-wrap:nowrap;min-width:0;gap:8px}
+.asset-card .foot .it-type{min-width:calc(52px * var(--fz))}
+.asset-card .foot .it{white-space:nowrap;flex:none}
+.asset-card .foot .it-type{flex:0 1 auto;min-width:0;overflow:hidden}
+.asset-card .foot .it-type svg.lucide{color:var(--tc)}
+.asset-card .foot .it-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -759,13 +818,28 @@ const S = {
   lk:   { q: '', source: '', website: '', env: '', creator: '', period: '', sort: 'updated.desc', view: 'grid', limit: 60 },
   repos: [], myRepoAccess: new Map(), reposMissing: false,
 };
-const RESOURCE_TYPES = [
-  ['link', 'Link', 'link'], ['website', 'Website', 'globe'], ['document', 'Document', 'file-text'],
-  ['image', 'Image', 'image'], ['video', 'Video', 'video'], ['design', 'Design', 'pen-tool'],
-  ['api', 'API / Dev', 'code'], ['other', 'Other', 'box'],
+// [key, label, icon, colour, archived]. Administrators edit these lists in Settings → Lists & icons;
+// the values below are only used until the lists load (or if the database is not updated yet).
+let RESOURCE_TYPES = [
+  ['link', 'Link', 'link', '#2457D6'], ['website', 'Website', 'globe', '#0E7490'], ['document', 'Document', 'file-text', '#334155'],
+  ['image', 'Image', 'image', '#A21CAF'], ['video', 'Video', 'video', '#B4442F'], ['design', 'Design', 'pen-tool', '#6B3FA0'],
+  ['api', 'API / Dev', 'code', '#0F766E'], ['other', 'Other', 'box', '#55607A'],
 ];
-const ENVIRONMENTS = [['production','Production'],['qa','QA'],['staging','Staging'],['development','Development'],
-  ['admin','Admin'],['design','Design'],['documentation','Docs'],['api','API'],['other','Other']];
+let ENVIRONMENTS = [['production', 'Production', 'rocket', '#17803D'], ['qa', 'QA', 'bug', '#9A5B07'], ['staging', 'Staging', 'flask-conical', '#0E7490'],
+  ['development', 'Development', 'code', '#0F766E'], ['admin', 'Admin', 'shield', '#6B3FA0'], ['design', 'Design', 'pen-tool', '#A21CAF'],
+  ['documentation', 'Docs', 'book-open', '#334155'], ['api', 'API', 'braces', '#0F766E'], ['other', 'Other', 'link', '#55607A']];
+// Icons offered by the icon picker (Lucide names).
+const ICON_SET = ['folder', 'folder-open', 'folder-lock', 'archive', 'box', 'package', 'link', 'link-2', 'globe', 'globe-lock', 'file', 'file-text', 'file-code',
+  'file-spreadsheet', 'file-image', 'file-video', 'file-audio', 'image', 'video', 'film', 'camera', 'music', 'mic', 'headphones', 'pen-tool', 'palette', 'brush',
+  'figma', 'framer', 'dribbble', 'code', 'braces', 'terminal', 'git-branch', 'github', 'gitlab', 'database', 'server', 'cloud', 'hard-drive', 'cpu', 'monitor',
+  'laptop', 'smartphone', 'tablet', 'wifi', 'rocket', 'bug', 'flask-conical', 'test-tube', 'wrench', 'hammer', 'settings', 'sliders-horizontal', 'shield',
+  'shield-check', 'lock', 'key-round', 'eye', 'search', 'filter', 'layers', 'layout-dashboard', 'layout-grid', 'list', 'list-checks', 'clipboard-list', 'table-2',
+  'trending-up', 'activity', 'gauge', 'target', 'flag', 'bookmark', 'star', 'heart', 'thumbs-up', 'award', 'trophy', 'gift', 'zap', 'sparkles', 'flame',
+  'circle', 'circle-check', 'circle-x', 'circle-pause', 'circle-play', 'circle-alert', 'circle-help', 'circle-dot', 'loader', 'clock', 'hourglass', 'calendar',
+  'calendar-check', 'bell', 'mail', 'message-square', 'megaphone', 'phone', 'users', 'user', 'user-check', 'briefcase', 'building-2', 'store', 'home',
+  'map-pin', 'map', 'truck', 'shopping-cart', 'credit-card', 'wallet', 'receipt', 'dollar-sign', 'book', 'book-open', 'notebook-pen', 'graduation-cap',
+  'newspaper', 'tag', 'tags', 'hash', 'at-sign', 'share-2', 'download', 'upload', 'send', 'youtube', 'instagram', 'facebook', 'linkedin', 'twitter',
+  'slack', 'chrome', 'trello', 'coffee', 'utensils', 'leaf', 'sun', 'moon', 'puzzle'];
 const MEETING_TYPES = ['Internal','Planning','Weekly sync','Stand-up','Client','Review','Retrospective','Training','Other'];
 /* Feature permissions an administrator can switch on or off for Team members and Read-only users.
    The database enforces every one of these except "Export data" (see its description). */
@@ -789,7 +863,6 @@ const mergePerms = (v) => ({ member: { ...DEFAULT_PERMS.member, ...(v?.member ||
 const ROLE_LABEL = { admin: 'Administrator', member: 'Team member', viewer: 'Read-only', guest: 'Repository only' };
 const PRIORITIES = [['low','Low'],['medium','Medium'],['high','High'],['urgent','Urgent']];
 const STATUSES = [['pending','Pending'],['in_progress','In progress'],['completed','Completed']];
-const CATEGORY_ICONS = ['folder','globe','shield','flask-conical','rocket','file-text','image','video','pen-tool','megaphone','book-open','code','database','bookmark','star','briefcase'];
 const ACTION_LABELS = {
   login:'Signed in', logout:'Signed out', asset_created:'Created asset', asset_updated:'Edited asset',
   url_added:'Added link', url_updated:'Changed link', url_removed:'Removed link', url_restored:'Restored link',
@@ -800,6 +873,7 @@ const ACTION_LABELS = {
   sync_failed:'Drive sync failed', shared_with_team:'Shared with team', unshared:'Made private',
   role_changed:'Changed role', user_status_changed:'Changed account status', deleted_permanently:'Deleted permanently', website_updated:'Edited project',
   repository_created:'Created repository', repository_updated:'Edited repository', repository_deleted:'Deleted repository',
+  drive_folder_created:'Created Drive folder', drive_main_folder:'Changed the main Drive folder', file_linked:'Linked Drive files',
   repo_access_granted:'Gave access to', repo_access_changed:'Changed access to', repo_access_removed:'Removed access to',
 };
 const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -832,8 +906,15 @@ const person = (id) => S.people.get(id);
 const personName = (id) => { const p = person(id); return p ? (p.full_name || p.email) : (id ? 'Former user' : '—'); };
 const initials = (s) => String(s || '?').split(/[\s@._-]+/).filter(Boolean).slice(0, 2).map((x) => x[0].toUpperCase()).join('') || '?';
 const avatar = (id, cls = '') => `<span class="avatar ${cls}" title="${esc(personName(id))}">${esc(initials(personName(id)))}</span>`;
-const typeInfo = (t) => RESOURCE_TYPES.find((r) => r[0] === t) || RESOURCE_TYPES[7];
-const envLabel = (e) => (ENVIRONMENTS.find((x) => x[0] === e) || ['other', 'Other'])[1];
+const typeInfo = (t) => RESOURCE_TYPES.find((r) => r[0] === t) || [t || 'other', t || 'Other', 'box', '#55607A'];
+const envInfo = (e) => ENVIRONMENTS.find((x) => x[0] === e) || [e || 'other', e || 'Other', 'link', '#55607A'];
+const envLabel = (e) => envInfo(e)[1];
+const envBadge = (e) => { const x = envInfo(e); return `<span class="env ${esc(x[0])}" style="--ec:${esc(x[3] || '#55607A')}">${ico(x[2] || 'link')}${esc(x[1])}</span>`; };
+const listOptions = (list, current) => list.filter((x) => !x[4] || x[0] === current).map((x) => `<option value="${esc(x[0])}" ${x[0] === current ? 'selected' : ''}>${esc(x[1])}</option>`).join('');
+const statusById = (id) => (S.statuses || []).find((x) => x.id === id);
+const statusBadge = (id) => { const x = statusById(id); return x ? `<span class="badge status-badge" style="--sc:${esc(x.color)}" title="Status">${ico(x.icon)}${esc(x.name)}</span>` : ''; };
+const statusOptions = (current, blank = 'No status') => `<option value="">${blank}</option>` + (S.statuses || []).filter((x) => !x.is_archived || x.id === current)
+  .map((x) => `<option value="${x.id}" ${x.id === current ? 'selected' : ''}>${esc(x.name)}</option>`).join('');
 function fmtDate(d) { if (!d) return '—'; const x = new Date(d.length === 10 ? d + 'T00:00:00' : d); return x.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }); }
 function fmtDateTime(d) { if (!d) return '—'; return new Date(d).toLocaleString(undefined, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
 function timeAgo(d) {
@@ -919,6 +1000,16 @@ function bindFontControl(root) {
 setFontScale(getFontScale());
 
 /* ============================ Click ripple & motion helpers ================ */
+// Counts link opens (database function record_open). Anchors carry data-track="<link id>".
+function trackLink(id, source) {
+  if (!id || !S.user) return;
+  S.sb.rpc('record_open', { p_kind: 'link', p_id: id, p_source: source || 'app' }).then(() => {}, () => {});
+}
+['click', 'auxclick'].forEach((ev) => document.addEventListener(ev, (e) => {
+  if (ev === 'auxclick' && e.button !== 1) return;
+  const a = e.target.closest && e.target.closest('a[data-track]');
+  if (a) trackLink(a.dataset.track, a.dataset.src);
+}, true));
 const reducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const RIPPLE_TARGETS = '.btn,.icon-btn,.nav-item,.nav-proj,.proj-pill,.range-chip,.pop-item,.seg button,.settings-nav button,.stat,.li,.mtg,.drive-status,.fz-presets button';
 document.addEventListener('pointerdown', (e) => {
@@ -1102,6 +1193,7 @@ async function driveUpload(file, target) {
   fd.append('file', file, file.name);
   if (target.asset_id) fd.append('asset_id', target.asset_id);
   if (target.meeting_note_id) fd.append('meeting_note_id', target.meeting_note_id);
+  if (target.folder_id) fd.append('folder_id', target.folder_id);
   let res;
   try {
     res = await fetch(fnUrl(), { method: 'POST', headers: { Authorization: `Bearer ${await accessToken()}`, apikey: getConfig().key }, body: fd });
@@ -1355,6 +1447,21 @@ async function loadReference() {
   const mt = settings.find((s) => s.key === 'meeting_types')?.value;
   S.meetingTypes = Array.isArray(mt) && mt.length ? mt : MEETING_TYPES.slice();
   await loadRepos();
+  await loadLists();
+}
+// Statuses, resource types and link types (Settings → Lists & icons).
+async function loadLists() {
+  try {
+    const [types, envs, sts] = await Promise.all([
+      must(S.sb.from('resource_types').select('*').order('sort_order').order('label')),
+      must(S.sb.from('link_environments').select('*').order('sort_order').order('label')),
+      must(S.sb.from('statuses').select('*').order('sort_order').order('name')),
+    ]);
+    S.typesRaw = types; S.envsRaw = envs; S.statuses = sts;
+    if (types.length) RESOURCE_TYPES = types.map((t) => [t.key, t.label, t.icon, t.color, t.is_archived]);
+    if (envs.length) ENVIRONMENTS = envs.map((t) => [t.key, t.label, t.icon, t.color, t.is_archived]);
+    S.listsMissing = false;
+  } catch { S.statuses = []; S.typesRaw = null; S.envsRaw = null; S.listsMissing = true; }
 }
 // Repositories this person can open (RLS decides) and their own access level in each.
 async function loadRepos() {
@@ -1457,7 +1564,7 @@ function renderSidebarRepos() {
   const wrap = $('#nav-repos-wrap'); const el = $('#nav-repos'); if (!el) return;
   const list = S.repos.filter((r) => !r.is_archived);
   wrap.hidden = !isAdmin() && !list.length;
-  el.innerHTML = list.map((r) => `<button class="nav-proj nav-repo ${S.route === 'repo' && S.routeParam === r.id ? 'active' : ''}" data-rid="${r.id}" style="--pc:${esc(r.color)}">${ico('folder-lock')}<span>${esc(r.name)}</span>${!isAdmin() && repoAccess(r.id) === 'viewer' ? `<span class="nav-ro" title="View only">${ico('eye')}</span>` : ''}</button>`).join('')
+  el.innerHTML = list.map((r) => `<button class="nav-proj nav-repo ${S.route === 'repo' && S.routeParam === r.id ? 'active' : ''}" data-rid="${r.id}" style="--pc:${esc(r.color)}">${ico(r.icon || 'folder-lock')}<span>${esc(r.name)}</span>${!isAdmin() && repoAccess(r.id) === 'viewer' ? `<span class="nav-ro" title="View only">${ico('eye')}</span>` : ''}</button>`).join('')
     || `<div class="small muted" style="padding:2px 10px">${S.reposMissing && isAdmin() ? 'Run the latest 01_schema.sql to enable' : 'No repositories yet'}</div>`;
   $$('[data-rid]', el).forEach((b) => b.addEventListener('click', () => { go('repo/' + b.dataset.rid); closeSidebar(); }));
   refreshIcons();
@@ -1530,12 +1637,15 @@ function route() {
 function refreshCurrent() { if (!modalStack.length) route(); }
 
 /* ============================ Overview ==================================== */
-const ASSET_SELECT = 'id,name,description,website_id,category_id,repository_id,resource_type,tags,owner_id,is_personal,visibility,is_locked,is_demo,is_archived,archived_at,archived_by,created_by,updated_by,created_at,updated_at,asset_urls(count),asset_attachments(count)';
+const ASSET_SELECT = 'id,name,description,website_id,category_id,repository_id,resource_type,tags,owner_id,is_personal,visibility,is_locked,is_demo,is_archived,archived_at,archived_by,created_by,updated_by,created_at,updated_at,status_id,asset_urls(count),asset_attachments(count),asset_stats(view_count,link_open_count)';
 const cnt = (x) => (Array.isArray(x) ? x[0]?.count : x?.count) || 0;
+const one = (x) => (Array.isArray(x) ? x[0] : x) || null;
+const opensOf = (a) => { const st = one(a.asset_stats); return st ? (st.link_open_count || 0) + (st.view_count || 0) : 0; };
+const openTitle = (a) => { const st = one(a.asset_stats) || {}; return `Opened ${(st.link_open_count || 0).toLocaleString()} time${st.link_open_count === 1 ? '' : 's'} via its links, details viewed ${(st.view_count || 0).toLocaleString()} time${st.view_count === 1 ? '' : 's'}`; };
 
 async function renderOverview() {
   const view = $('#view');
-  const [counts, added, updated, notes, acts, quick, myItems] = await Promise.all([
+  const [counts, added, updated, notes, acts, quick, myItems, topLinks, projStats] = await Promise.all([
     must(S.sb.rpc('dashboard_counts')),
     must(S.sb.from('assets').select(ASSET_SELECT).eq('is_archived', false).order('created_at', { ascending: false }).limit(6)),
     must(S.sb.from('assets').select(ASSET_SELECT).eq('is_archived', false).order('updated_at', { ascending: false }).limit(6)),
@@ -1543,7 +1653,12 @@ async function renderOverview() {
     must(S.sb.from('activity_logs').select('*').order('created_at', { ascending: false }).limit(8)),
     must(S.sb.from('user_favorites').select('is_pinned, created_at, assets(' + ASSET_SELECT + ')').eq('user_id', me()).order('is_pinned', { ascending: false }).order('created_at', { ascending: false }).limit(8)),
     must(S.sb.from('meeting_action_items').select('id,description,due_date,priority,status,meeting_note_id,meeting_notes(title)').eq('assigned_to', me()).neq('status', 'completed').order('due_date', { ascending: true, nullsFirst: false }).limit(6)),
+    S.sb.from('link_stats').select('open_count,last_opened_at,asset_urls(id,label,url,environment,assets(id,name,website_id,is_archived))').gt('open_count', 0).order('open_count', { ascending: false }).limit(12).then((r) => r.data || []),
+    S.sb.rpc('project_open_stats').then((r) => r.data || []),
   ]);
+  const hotLinks = topLinks.map((r) => ({ ...one(r.asset_urls), opens: r.open_count })).filter((u) => u.id && u.assets && !u.assets.is_archived).slice(0, 6);
+  const hotProjects = projStats.map((p) => ({ ...p, total: Number(p.link_opens) + Number(p.views), w: site(p.website_id) })).filter((p) => p.w && p.total > 0).sort((a, b) => b.total - a.total).slice(0, 6);
+  const maxProj = Math.max(1, ...hotProjects.map((p) => p.total));
   const first = (S.profile.full_name || '').split(' ')[0];
   const hr = new Date().getHours();
   const greet = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
@@ -1573,6 +1688,15 @@ async function renderOverview() {
           <div class="list">${myItems.length ? myItems.map((i) => `<div class="li" data-note="${i.meeting_note_id}"><span class="prio ${i.priority}"></span><div class="main-col"><div class="title">${esc(i.description)}</div>
             <div class="sub"><span>${esc(i.meeting_notes?.title || '')}</span></div></div><div class="end ${i.due_date && i.due_date < isoDate(new Date()) ? 'err-text' : ''}">${i.due_date ? fmtDate(i.due_date) : 'No due date'}</div></div>`).join('')
             : `<div class="panel-body small muted">Nothing assigned to you. Action items from meeting notes appear here.</div>`}</div></section>
+        <section class="panel"><div class="panel-head"><h2>Most opened links</h2><button class="btn btn-ghost btn-sm" id="ov-hot">All links</button></div>
+          <div class="list">${hotLinks.length ? hotLinks.map((u) => { const href = safeUrl(u.url); const w = site(u.assets.website_id); return `<div class="li hot-link" style="--pc:${esc(w?.color || '#CBD2DC')}"><span class="rail"></span>
+            <div class="main-col"><div class="title">${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" data-track="${u.id}" data-src="overview" title="Opens in a new tab">${esc(u.label)}${ico('external-link', 'class="nt"')}</a>` : esc(u.label)}</div>
+            <div class="sub"><span>${esc(u.assets.name)}</span>${w ? `<span class="proj"><span class="dot"></span><span>${esc(w.name)}</span></span>` : ''}</div></div>
+            <div class="end"><span class="open-chip">${ico('mouse-pointer-click')}${u.opens.toLocaleString()}</span></div></div>`; }).join('')
+            : `<div class="panel-body small muted">Open counts start now: each click on a link is counted here.</div>`}</div></section>
+        ${hotProjects.length ? `<section class="panel"><div class="panel-head"><h2>Busiest projects</h2><span class="small muted">link opens + detail views</span></div>
+          <div class="panel-body stack" style="gap:10px">${hotProjects.map((p) => `<button class="proj-bar" data-proj="${p.website_id}" style="--pc:${esc(p.w.color)}"><span class="pb-name"><span class="dot"></span>${esc(p.w.name)}</span>
+            <span class="pb-track"><span class="pb-fill" style="width:${Math.max(4, Math.round((p.total / maxProj) * 100))}%"></span></span><span class="pb-n" title="${Number(p.link_opens).toLocaleString()} link opens, ${Number(p.views).toLocaleString()} detail views">${p.total.toLocaleString()}</span></button>`).join('')}</div></section>` : ''}
         <section class="panel"><div class="panel-head"><h2>Recent meeting notes</h2><button class="btn btn-ghost btn-sm" data-go="meetings">All notes</button></div>
           <div class="list">${notes.length ? notes.map(noteLine).join('') : `<div class="panel-body small muted">No meeting notes yet.</div>`}</div></section>
         <section class="panel"><div class="panel-head"><h2>Recent activity</h2><button class="btn btn-ghost btn-sm" data-go="activity">Full history</button></div>
@@ -1588,6 +1712,8 @@ async function renderOverview() {
   $('#gb-open')?.addEventListener('click', () => { markGuideSeen(); go('guide'); });
   $('#gb-x')?.addEventListener('click', () => { markGuideSeen(); $('#guide-banner')?.remove(); });
   $('#ov-note')?.addEventListener('click', () => openNoteModal());
+  $('#ov-hot')?.addEventListener('click', () => { S.lk.sort = 'opens.desc'; go('links'); });
+  $$('[data-proj]', view).forEach((b) => b.addEventListener('click', () => { Object.assign(S.repo, { website: b.dataset.proj, page: 1 }); go('repository'); }));
   refreshIcons();
 }
 function assetLine(a, mode) {
@@ -1622,6 +1748,7 @@ function openResource(type, id) {
 /* ============================ Asset cards ================================= */
 function assetBadges(a) {
   const b = [];
+  if (a.status_id && statusById(a.status_id)) b.push(statusBadge(a.status_id));
   if (a.repository_id && !(S.route === 'repo' && S.routeParam === a.repository_id)) {
     const r = repoById(a.repository_id);
     b.push(`<span class="badge teal" title="Only people with access to this repository can see it">${ico('folder-lock')} ${esc(r?.name || 'Repository')}</span>`);
@@ -1642,22 +1769,52 @@ function assetCard(a) {
   const links = cnt(a.asset_urls), files = cnt(a.asset_attachments);
   return `<article class="asset-card" data-asset="${a.id}" style="--pc:${esc(w?.color || '#CBD2DC')}" tabindex="0">
     <div class="top"><span class="proj"><span class="dot"></span><span>${esc(w?.name || (a.is_personal ? 'Personal' : 'No project'))}</span></span>
-      ${a._pinned ? `<span class="badge" title="Pinned">${ico('pin')}</span>` : ''}${favButton(a.id)}</div>
+      ${a._pinned ? `<span class="badge" title="Pinned">${ico('pin')}</span>` : ''}${favButton(a.id)}${cardMenuButton(a)}</div>
     <h3>${esc(a.name)}</h3>
     <p class="desc">${esc(a.description || 'No description')}</p>
     ${a.tags?.length ? `<div class="tags">${a.tags.slice(0, 4).map((x) => `<span class="tag">#${esc(x)}</span>`).join('')}${a.tags.length > 4 ? `<span class="tag">+${a.tags.length - 4}</span>` : ''}</div>` : ''}
     ${assetBadges(a) ? `<div class="row wrap" style="gap:5px">${assetBadges(a)}</div>` : ''}
-    <div class="foot"><span class="it" title="${esc(t[1])}">${ico(t[2])}${esc(c?.name || t[1])}</span>
+    <div class="foot"><span class="it it-type" title="${esc(c?.name ? `${c.name} · ${t[1]}` : t[1])}" style="--tc:${esc(t[3] || '#55607A')}">${ico(t[2])}<span class="it-txt">${esc(c?.name || t[1])}</span></span>
       <span class="it" title="Links">${ico('link')}${links}</span><span class="it" title="Files">${ico('paperclip')}${files}</span>
+      <span class="it" title="${esc(openTitle(a))}">${ico('mouse-pointer-click')}${opensOf(a).toLocaleString()}</span>
       <span class="it" style="margin-left:auto" title="Updated ${esc(fmtDateTime(a.updated_at))}">${timeAgo(a.updated_at)}</span></div>
   </article>`;
 }
+// Cards and table rows remember the asset they show, for the "more actions" menu.
+const cardAssets = new Map();
+function cardMenuButton(a) {
+  cardAssets.set(a.id, a);
+  return `<button class="icon-btn card-menu" data-cmenu="${a.id}" aria-label="More actions for ${esc(a.name)}" title="More actions">${ico('ellipsis')}</button>`;
+}
 function bindAssetCards(root) {
   $$('[data-asset]', root).forEach((el) => {
-    el.addEventListener('click', (e) => { if (e.target.closest('[data-fav]')) return; openAssetDrawer(el.dataset.asset); });
+    el.addEventListener('click', (e) => { if (e.target.closest('[data-fav],[data-cmenu]')) return; openAssetDrawer(el.dataset.asset); });
     el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === el) openAssetDrawer(el.dataset.asset); });
   });
   $$('[data-fav]', root).forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); toggleFavorite(b.dataset.fav, b); }));
+  $$('[data-cmenu]', root).forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); openCardMenu(b, cardAssets.get(b.dataset.cmenu)); }));
+}
+function openCardMenu(btn, a) {
+  if (!a) return;
+  const edit = canEditAsset(a); const trash = edit && perm('trash_access');
+  const p = openPopover(btn, `
+    <button class="pop-item" data-cm="open">${ico('panel-right-open')} Open details</button>
+    ${edit ? `<button class="pop-item" data-cm="edit">${ico('pencil')} Edit</button>` : ''}
+    <button class="pop-item" data-cm="copy">${ico('copy')} Copy all links</button>
+    ${trash ? `<div class="pop-sep"></div>${a.is_archived ? `<button class="pop-item" data-cm="restore">${ico('rotate-ccw')} Restore</button>${isAdmin() ? `<button class="pop-item danger" data-cm="purge">${ico('trash-2')} Delete permanently</button>` : ''}`
+      : `<button class="pop-item danger" data-cm="trash">${ico('trash-2')} Delete (move to Trash)</button>`}` : ''}`);
+  $$('[data-cm]', p).forEach((b) => b.addEventListener('click', async () => {
+    closePopover();
+    const k = b.dataset.cm;
+    if (k === 'open') openAssetDrawer(a.id);
+    else if (k === 'edit') openAssetModal(a.id);
+    else if (k === 'copy') {
+      try { const urls = await must(S.sb.from('asset_urls').select('label,url').eq('asset_id', a.id).order('sort_order')); if (!urls.length) { toast('This asset has no links'); return; } copyText(urls.map((u) => `${u.label}: ${u.url}`).join('\n')); }
+      catch (e) { toast(errMsg(e), 'error'); }
+    } else if (k === 'trash') archiveAsset(a, true);
+    else if (k === 'restore') archiveAsset(a, false);
+    else if (k === 'purge') deleteAssetForever(a);
+  }));
 }
 async function toggleFavorite(assetId, btn) {
   const on = S.favs.has(assetId);
@@ -1697,6 +1854,7 @@ function assetQuery(scope, f, { select = ASSET_SELECT, count = true } = {}) {
   if (f.website) q = f.website === 'none' ? q.is('website_id', null) : q.eq('website_id', f.website);
   if (f.category) q = q.eq('category_id', f.category);
   if (f.type) q = q.eq('resource_type', f.type);
+  if (f.status) q = q.eq('status_id', f.status);
   if (f.creator) q = q.eq('created_by', f.creator);
   if (f.tag) q = q.contains('tags', [f.tag.toLowerCase().trim()]);
   const [col, dir] = f.sort.split('.');
@@ -1733,7 +1891,8 @@ async function renderAssetBrowser(scope) {
       ${scope === 'personal' && isAdmin() ? `<select class="select" id="ab-owner" aria-label="Whose items"><option value="me">My items</option><option value="all" ${f.owner === 'all' ? 'selected' : ''}>All users’ items</option></select>` : ''}
       ${scope !== 'team' ? `<select class="select" id="ab-proj" aria-label="Project"><option value="">All projects</option><option value="none" ${f.website === 'none' ? 'selected' : ''}>No project</option>${projects.map((w) => `<option value="${w.id}" ${f.website === w.id ? 'selected' : ''}>${esc(w.name)}</option>`).join('')}</select>` : ''}
       <select class="select" id="ab-cat" aria-label="Category"><option value="">All categories</option>${cats.map((c) => `<option value="${c.id}" ${f.category === c.id ? 'selected' : ''}>${esc(c.name)}${c.owner_id ? ' (personal)' : ''}</option>`).join('')}</select>
-      <select class="select" id="ab-type" aria-label="Resource type"><option value="">All types</option>${RESOURCE_TYPES.map((t) => `<option value="${t[0]}" ${f.type === t[0] ? 'selected' : ''}>${t[1]}</option>`).join('')}</select>
+      <select class="select" id="ab-type" aria-label="Resource type"><option value="">All types</option>${RESOURCE_TYPES.filter((t) => !t[4] || f.type === t[0]).map((t) => `<option value="${t[0]}" ${f.type === t[0] ? 'selected' : ''}>${esc(t[1])}</option>`).join('')}</select>
+      ${(S.statuses || []).length ? `<select class="select" id="ab-status" aria-label="Status">${statusOptions(f.status || '', 'All statuses')}</select>` : ''}
       ${scope !== 'personal' ? `<select class="select" id="ab-creator" aria-label="Created by"><option value="">Anyone</option>${creators.map((p) => `<option value="${p.id}" ${f.creator === p.id ? 'selected' : ''}>${esc(p.full_name || p.email)}</option>`).join('')}</select>` : ''}
       <input class="input" id="ab-tag" placeholder="Tag" value="${esc(f.tag)}" style="width:calc(110px * var(--fz))" aria-label="Tag">
       <select class="select" id="ab-sort" aria-label="Sort"><option value="updated_at.desc">Last updated</option><option value="created_at.desc">Newest first</option><option value="created_at.asc">Oldest first</option><option value="name.asc">Name A–Z</option><option value="name.desc">Name Z–A</option></select>
@@ -1751,6 +1910,7 @@ async function renderAssetBrowser(scope) {
   $('#ab-tag').addEventListener('change', (e) => set('tag', e.target.value));
   $('#ab-cat').addEventListener('change', (e) => set('category', e.target.value));
   $('#ab-type').addEventListener('change', (e) => set('type', e.target.value));
+  $('#ab-status')?.addEventListener('change', (e) => set('status', e.target.value));
   $('#ab-sort').addEventListener('change', (e) => set('sort', e.target.value));
   $('#ab-creator')?.addEventListener('change', (e) => set('creator', e.target.value));
   $('#ab-proj')?.addEventListener('change', (e) => set('website', e.target.value));
@@ -1769,14 +1929,14 @@ async function renderAssetBrowser(scope) {
   bindWorkspaceTabs(view);
   refreshIcons();
 }
-const hasFilters = (f) => !!(f.q || f.website || f.category || f.type || f.tag || f.creator);
+const hasFilters = (f) => !!(f.q || f.website || f.category || f.type || f.tag || f.creator || f.status);
 function assetTable(rows) {
-  return `<div class="table-wrap"><table class="tbl"><thead><tr><th>Name</th><th>Project</th><th>Category</th><th class="hide-sm">Links</th><th class="hide-sm">Files</th><th class="hide-sm">Created by</th><th>Updated</th><th></th></tr></thead><tbody>
+  return `<div class="table-wrap"><table class="tbl"><thead><tr><th>Name</th><th>Project</th><th>Category</th><th class="hide-sm">Links</th><th class="hide-sm">Files</th><th class="hide-sm" title="Times its links were opened plus times its details were viewed">Opens</th><th class="hide-sm">Created by</th><th>Updated</th><th></th></tr></thead><tbody>
     ${rows.map((a) => { const w = site(a.website_id); return `<tr class="click" data-asset="${a.id}" style="--pc:${esc(w?.color || '#CBD2DC')}">
       <td><div class="name-cell"><span class="rail" style="height:calc(22px * var(--fz))"></span><span>${esc(a.name)}</span>${assetBadges(a)}</div></td>
       <td><span class="proj"><span class="dot"></span><span>${esc(w?.name || '—')}</span></span></td>
-      <td>${esc(cat(a.category_id)?.name || typeInfo(a.resource_type)[1])}</td><td class="hide-sm">${cnt(a.asset_urls)}</td><td class="hide-sm">${cnt(a.asset_attachments)}</td>
-      <td class="hide-sm">${esc(personName(a.created_by))}</td><td title="${esc(fmtDateTime(a.updated_at))}">${timeAgo(a.updated_at)}</td><td>${favButton(a.id)}</td></tr>`; }).join('')}
+      <td>${esc(cat(a.category_id)?.name || typeInfo(a.resource_type)[1])}</td><td class="hide-sm">${cnt(a.asset_urls)}</td><td class="hide-sm">${cnt(a.asset_attachments)}</td><td class="hide-sm" title="${esc(openTitle(a))}">${opensOf(a).toLocaleString()}</td>
+      <td class="hide-sm">${esc(personName(a.created_by))}</td><td title="${esc(fmtDateTime(a.updated_at))}">${timeAgo(a.updated_at)}</td><td><div class="row" style="gap:2px;flex-wrap:nowrap">${favButton(a.id)}${cardMenuButton(a)}</div></td></tr>`; }).join('')}
   </tbody></table></div>`;
 }
 function pager(page, pages, count) {
@@ -1833,7 +1993,7 @@ function bindChipInput(el, { lower = false, max = 30 } = {}) {
   return { get: () => { if (input.value.trim()) add(input.value); return [...values]; } };
 }
 
-function fileQueueWidget(id, repository, ownerId) {
+function fileQueueWidget(id, repository, ownerId, repositoryId = null) {
   if (repository === 'team' && !perm('files_upload')) {
     return `<div id="${id}"><div class="notice info">${ico('lock')}<div>Your role cannot upload files to team items. Ask an administrator if you need this.</div></div></div>`;
   }
@@ -1844,13 +2004,77 @@ function fileQueueWidget(id, repository, ownerId) {
     : 'Connect your own Google Drive in Settings → Google Drive to attach private files.';
   return `<div id="${id}">${ok ? `<label class="dropzone" tabindex="0">${ico('cloud-upload')}<span><b>Drop files here</b> or click to choose</span>
       <span class="small muted">Saved to ${repository !== 'personal' ? 'the team' : other ? esc(personName(ownerId)) + '’s' : 'your'} Google Drive (${esc(driveFor(repository, ownerId)?.google_email || '')}). Up to ${CONFIG.MAX_UPLOAD_MB} MB each.</span>
-      <input type="file" multiple hidden></label><div class="fq-list"></div>`
+      <input type="file" multiple hidden></label>
+      <div class="fp-row" data-fp data-rtype="${esc(repository)}" data-owner="${esc(ownerId || '')}" data-rid="${esc(repositoryId || '')}">
+        <label class="small muted" for="${id}-folder">${ico('folder')} Save in</label>
+        <select class="select sm fp-select" id="${id}-folder"><option value="">Automatic (suggested folder)</option></select>
+        <button type="button" class="btn btn-sm fp-new">${ico('folder-plus')} New folder</button>
+      </div>
+      <div class="fp-newbox" hidden><input class="input sm fp-name" maxlength="120" placeholder="New folder name" aria-label="New folder name">
+        <button type="button" class="btn btn-sm btn-primary fp-create" data-busy="Creating">Create</button><button type="button" class="btn btn-sm btn-ghost fp-cancel">Cancel</button>
+        <span class="small muted fp-where"></span></div>
+      <div class="fq-list"></div>`
     : `<div class="notice warn">${ico('cloud-off')}<div>${who}</div></div>`}</div>`;
+}
+// Google Drive folders the app knows for one Drive (and, for repository items, only that repository's folders).
+async function loadFolderTree(rtype, ownerId, repoId) {
+  const conn = driveFor(rtype, ownerId); if (!conn?.id) return [];
+  S.folderSynced = S.folderSynced || {};
+  let rows = [];
+  try { rows = await must(S.sb.from('drive_folders').select('*').eq('connection_id', conn.id).limit(3000)); } catch { return []; }
+  if (!rows.length && !S.folderSynced[conn.id]) {
+    S.folderSynced[conn.id] = true;
+    await driveCall('sync_folders', { connection: rtype === 'personal' ? 'personal' : 'team', owner_id: ownerId || '' }).catch(() => {});
+    rows = await must(S.sb.from('drive_folders').select('*').eq('connection_id', conn.id).limit(3000)).catch(() => []);
+  }
+  rows = rows.filter((r) => (rtype === 'repo' ? r.repository_id === repoId : rtype === 'team' ? !r.repository_id : true));
+  const ids = new Set(rows.map((r) => r.drive_folder_id));
+  const kids = new Map(); rows.forEach((r) => { const k = r.parent_drive_id && ids.has(r.parent_drive_id) ? r.parent_drive_id : '__top'; if (!kids.has(k)) kids.set(k, []); kids.get(k).push(r); });
+  const out = [];
+  const walk = (k, depth, trail) => (kids.get(k) || []).sort((a, b) => (b.is_root - a.is_root) || a.name.localeCompare(b.name)).forEach((r) => {
+    const path = [...trail, r.name]; out.push({ ...r, depth, path: path.join(' › ') }); walk(r.drive_folder_id, depth + 1, path);
+  });
+  walk('__top', 0, []);
+  return out;
+}
+function bindFolderPicker(el) {
+  const row = $('[data-fp]', el); if (!row) return { value: () => null };
+  const sel = $('.fp-select', row); const box = $('.fp-newbox', el);
+  const rtype = row.dataset.rtype; const owner = row.dataset.owner || null; const repoId = row.dataset.rid || null;
+  let tree = [];
+  const fill = async (selectId = null) => {
+    tree = await loadFolderTree(rtype, owner, repoId);
+    const keep = selectId || sel.value;
+    sel.innerHTML = `<option value="">Automatic (suggested folder)</option>` + tree.map((f) => `<option value="${f.id}" title="${esc(f.path)}">${'\u00A0\u00A0\u00A0'.repeat(f.depth)}${esc(f.name)}</option>`).join('');
+    if (keep && tree.some((f) => f.id === keep)) sel.value = keep;
+  };
+  fill();
+  $('.fp-new', row).addEventListener('click', () => {
+    box.hidden = !box.hidden;
+    const parent = tree.find((f) => f.id === sel.value) || (rtype === 'repo' ? null : tree.find((f) => f.is_root));
+    $('.fp-where', box).textContent = parent ? `inside ${parent.path}` : rtype === 'repo' ? 'inside this repository’s folder' : 'inside the main folder';
+    if (!box.hidden) $('.fp-name', box).focus();
+  });
+  $('.fp-cancel', box).addEventListener('click', () => { box.hidden = true; });
+  const create = (btn) => busy(btn, async () => {
+    const name = $('.fp-name', box).value.trim(); if (!name) { toast('Enter a folder name', 'error'); return; }
+    const parent = tree.find((f) => f.id === sel.value) || null;
+    try {
+      const r = await driveCall('create_folder', { connection: rtype === 'personal' ? 'personal' : 'team', parent_id: parent?.id || '', name,
+        repository_id: rtype === 'repo' ? repoId : '', owner_id: rtype === 'personal' ? (owner || '') : '' });
+      $('.fp-name', box).value = ''; box.hidden = true;
+      await fill(r.folder.id); toast(`Folder “${r.folder.name}” ready`);
+    } catch (e) { toast(errMsg(e), 'error', 7000); }
+  });
+  $('.fp-create', box).addEventListener('click', (e) => create(e.currentTarget));
+  $('.fp-name', box).addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); create($('.fp-create', box)); } });
+  return { value: () => sel.value || null, reset: () => { sel.value = ''; }, row };
 }
 function bindFileQueue(el) {
   const files = [];
   const list = $('.fq-list', el); const input = $('input[type=file]', el); const dz = $('.dropzone', el);
   if (!dz) return { files, setStatus() {} };
+  const folder = bindFolderPicker(el);
   const render = () => {
     list.innerHTML = files.map((f, i) => `<div class="queue-item" data-i="${i}">${ico(fileIcon(f.file.type))}<span class="nm">${esc(f.file.name)}</span>
       <span class="small muted">${fmtBytes(f.file.size)}</span><span class="qs small">${f.status === 'uploading' ? ico('loader-circle', 'class="spin"') + ' Uploading' : f.status === 'done' ? `<span class="badge green">Uploaded</span>` : f.status === 'error' ? `<span class="badge red" title="${esc(f.error)}">Failed</span>` : ''}</span>
@@ -1878,12 +2102,13 @@ function bindFileQueue(el) {
       for (const f of files) {
         if (f.status === 'done') continue;
         f.status = 'uploading'; render();
-        try { await driveUpload(f.file, target); f.status = 'done'; }
+        try { await driveUpload(f.file, { ...target, folder_id: folder.value() }); f.status = 'done'; }
         catch (e) { f.status = 'error'; f.error = errMsg(e); failed++; }
         render();
       }
       return failed;
     },
+    folder,
   };
 }
 
@@ -1908,11 +2133,12 @@ async function openAssetModal(assetId = null, scope = 'team', defaults = {}) {
   const projects = S.websites.filter((w) => !w.is_archived || w.id === a?.website_id);
   const cats = S.categories.filter((c) => (!c.is_archived || c.id === a?.category_id) && (scope !== 'personal' ? !c.owner_id : (!c.owner_id || c.owner_id === me())));
   const repoChoices = S.repos.filter((r) => !r.is_archived || r.id === repoId);
-  const v = a || { name: '', description: '', website_id: defaults.website_id || '', category_id: '', resource_type: 'link', tags: [], notes: '', visibility: scope === 'team' ? 'team' : 'private', is_locked: false };
+  const v = a || { name: '', description: '', website_id: defaults.website_id || '', category_id: '', resource_type: 'link', tags: [], notes: '', visibility: scope === 'team' ? 'team' : 'private', is_locked: false,
+    status_id: (S.statuses || []).find((x) => x.is_default && !x.is_archived)?.id || '' };
   if (!urls.length && !a) urls = [{ label: 'Website', url: '', environment: 'production' }];
   const urlRow = (u = {}, i) => `<div class="url-row" data-id="${u.id || ''}">
     <input class="input" data-k="label" placeholder="Label, e.g. QA website" value="${esc(u.label || '')}" maxlength="120" aria-label="Link label">
-    <select class="select" data-k="environment" aria-label="Environment">${ENVIRONMENTS.map((e) => `<option value="${e[0]}" ${u.environment === e[0] ? 'selected' : ''}>${e[1]}</option>`).join('')}</select>
+    <select class="select" data-k="environment" aria-label="Environment">${listOptions(ENVIRONMENTS, u.environment)}</select>
     <input class="input u" data-k="url" placeholder="https://" value="${esc(u.url || '')}" maxlength="2048" inputmode="url" aria-label="URL">
     <button type="button" class="btn btn-ghost btn-icon" data-rmurl aria-label="Remove link">${ico('trash-2')}</button></div>`;
   const m = openModal({
@@ -1924,8 +2150,9 @@ async function openAssetModal(assetId = null, scope = 'team', defaults = {}) {
         <div class="grid-3">
           <div class="field"><label for="af-proj">Website / project</label><select class="select" id="af-proj"><option value="">No project</option>${projects.map((w) => `<option value="${w.id}" ${v.website_id === w.id ? 'selected' : ''}>${esc(w.name)}</option>`).join('')}</select></div>
           <div class="field"><label for="af-cat">Resource category</label><select class="select" id="af-cat"><option value="">None</option>${cats.map((c) => `<option value="${c.id}" ${v.category_id === c.id ? 'selected' : ''}>${esc(c.name)}${c.owner_id ? ' (personal)' : ''}</option>`).join('')}</select></div>
-          <div class="field"><label for="af-type">Resource type</label><select class="select" id="af-type">${RESOURCE_TYPES.map((t) => `<option value="${t[0]}" ${v.resource_type === t[0] ? 'selected' : ''}>${t[1]}</option>`).join('')}</select></div>
+          <div class="field"><label for="af-type">Resource type</label><select class="select" id="af-type">${listOptions(RESOURCE_TYPES, v.resource_type)}</select></div>
         </div>
+        ${(S.statuses || []).length ? `<div class="field" style="max-width:320px"><label for="af-status">Status</label><select class="select" id="af-status">${statusOptions(v.status_id)}</select>${isAdmin() ? '<span class="hint">Add or change statuses, types and their icons in Settings → Lists & icons.</span>' : ''}</div>` : ''}
         <div class="field"><label>Tags</label>${chipInput('af-tags', v.tags, 'Add a tag and press Enter')}</div>
       </div>
       <div class="form-section"><h3>${ico('link')} Links</h3>
@@ -1933,7 +2160,7 @@ async function openAssetModal(assetId = null, scope = 'team', defaults = {}) {
         <button type="button" class="btn btn-sm" id="af-addurl">${ico('plus')} Add another link</button>
         <p class="hint small muted" style="margin-top:8px">Group every environment of one website here: production, QA, admin panel, design file and documentation.</p>
       </div>
-      <div class="form-section"><h3>${ico('paperclip')} Attachments</h3>${fileQueueWidget('af-files', repoType, a?.owner_id)}</div>
+      <div class="form-section"><h3>${ico('paperclip')} Attachments</h3>${fileQueueWidget('af-files', repoType, a?.owner_id, repoId)}</div>
       <div class="form-section stack">
         <div class="field"><label for="af-notes">Notes</label><textarea class="textarea" id="af-notes" maxlength="10000" rows="3" placeholder="Anything the team should know: access process, owners, caveats. Do not store passwords here.">${esc(v.notes || '')}</textarea></div>
         ${scope === 'personal' ? `<div class="field"><label>Visibility</label><div class="seg" id="af-vis"><button type="button" data-vis="private" class="${v.visibility === 'private' ? 'on' : ''}">${ico('lock')} Only me</button><button type="button" data-vis="team" class="${v.visibility === 'team' ? 'on' : ''}">${ico('users')} Share with team</button></div><span class="hint">Shared personal assets appear in the Team Repository but stay editable only by you.</span></div>`
@@ -1950,6 +2177,8 @@ async function openAssetModal(assetId = null, scope = 'team', defaults = {}) {
   const el = m.el;
   const tags = bindChipInput($('#af-tags', el), { lower: true });
   $('#af-repo', el)?.addEventListener('change', (e) => {
+    fq.folder?.reset?.();
+    const fpRow = $('#af-files [data-fp]', el); if (fpRow) fpRow.hidden = (e.target.value || null) !== (repoId || null);
     const r = repoById(e.target.value);
     $('#af-where', el).innerHTML = r ? `${ico('folder-lock')} Visible only to administrators and people with access to ${esc(r.name)}.` : `${ico('users')} Visible to everyone on the team.`;
     refreshIcons();
@@ -1976,6 +2205,7 @@ async function openAssetModal(assetId = null, scope = 'team', defaults = {}) {
     const payload = {
       name, description: $('#af-desc', el).value.trim() || null, website_id: $('#af-proj', el).value || null,
       category_id: $('#af-cat', el).value || null, resource_type: $('#af-type', el).value, tags: tags.get(),
+      ...($('#af-status', el) ? { status_id: $('#af-status', el).value || null } : {}),
       notes: $('#af-notes', el).value.trim() || null, last_change_note: changeNote,
     };
     if (scope === 'personal') payload.visibility = vis;
@@ -2022,7 +2252,8 @@ async function openAssetDrawer(id) {
   try {
     [a, urls, files, versions] = await Promise.all([
       must(S.sb.from('assets').select('*').eq('id', id).maybeSingle()),
-      must(S.sb.from('asset_urls').select('*').eq('asset_id', id).order('sort_order').order('created_at')),
+      S.sb.from('asset_urls').select('*, link_stats(open_count,last_opened_at)').eq('asset_id', id).order('sort_order').order('created_at')
+        .then((r) => (r.error ? must(S.sb.from('asset_urls').select('*').eq('asset_id', id).order('sort_order').order('created_at')) : r.data)),
       must(S.sb.from('asset_attachments').select('*').eq('asset_id', id).order('created_at', { ascending: false })),
       must(S.sb.from('asset_versions').select('*').eq('asset_id', id).order('created_at', { ascending: false }).limit(50)),
     ]);
@@ -2057,12 +2288,14 @@ async function openAssetDrawer(id) {
         <div id="dr-urls">${urls.length ? urls.map((u) => linkRow(u, editable && !a.is_archived)).join('') : `<p class="small muted">No links yet.</p>`}</div></div>
       <div class="dsec"><div class="dsec-head"><h3>${ico('paperclip')} Files <span class="n">${files.length}</span></h3></div>
         ${files.length ? files.map((f) => fileRow(f, editable)).join('') : `<p class="small muted" style="margin-bottom:10px">No files attached.</p>`}
-        ${editable && !a.is_archived ? `<div style="margin-top:10px">${fileQueueWidget('dr-files', repoType, a.owner_id)}<div class="row wrap" style="margin-top:8px"><button class="btn btn-sm btn-primary" id="dr-upload" style="display:none">${ico('upload')} Upload attachment</button>${canLinkDrive(a) ? `<button class="btn btn-sm gd-btn" id="dr-gdrive" title="Pick files or folders that are already in Google Drive">${gdLogo()} Add from Google Drive</button>` : ''}</div></div>` : ''}</div>
+        ${editable && !a.is_archived ? `<div style="margin-top:10px">${fileQueueWidget('dr-files', repoType, a.owner_id, a.repository_id)}<div class="row wrap" style="margin-top:8px"><button class="btn btn-sm btn-primary" id="dr-upload" style="display:none">${ico('upload')} Upload attachment</button>${canLinkDrive(a) ? `<button class="btn btn-sm gd-btn" id="dr-gdrive" title="Pick files or folders that are already in Google Drive">${gdLogo()} Add from Google Drive</button>` : ''}</div></div>` : ''}</div>
       ${a.tags?.length ? `<div class="dsec"><div class="dsec-head"><h3>${ico('tags')} Tags</h3></div><div class="tags">${a.tags.map((x) => `<span class="tag">#${esc(x)}</span>`).join('')}</div></div>` : ''}
       ${a.notes ? `<div class="dsec"><div class="dsec-head"><h3>${ico('sticky-note')} Notes</h3></div><p class="prose" style="white-space:pre-wrap">${esc(a.notes)}</p></div>` : ''}
       <div class="dsec"><div class="dsec-head"><h3>${ico('info')} Details</h3></div><dl class="kv">
         <dt>Created by</dt><dd>${esc(personName(a.created_by))}</dd><dt>Created</dt><dd>${fmtDateTime(a.created_at)}</dd>
         <dt>Last updated by</dt><dd>${esc(personName(a.updated_by || a.created_by))}</dd><dt>Last updated</dt><dd>${fmtDateTime(a.updated_at)}</dd>
+        ${a.status_id && statusById(a.status_id) ? `<dt>Status</dt><dd>${statusBadge(a.status_id)}</dd>` : ''}
+        <dt>Opened</dt><dd><span id="dr-opens">…</span>${isAdmin() ? ` <button class="link-btn" id="dr-who">See who</button>` : ''}</dd>
         <dt>Visibility</dt><dd>${a.repository_id ? `Repository “${esc(R?.name || 'unknown')}”: administrators and people given access` : a.visibility === 'team' ? (a.is_personal ? 'Shared with team from a personal workspace' : 'Team') : 'Private (only you)'}</dd>
         ${a.is_archived ? `<dt>Archived</dt><dd>${fmtDateTime(a.archived_at)} by ${esc(personName(a.archived_by))}</dd>` : ''}
       </dl></div>
@@ -2071,6 +2304,11 @@ async function openAssetDrawer(id) {
     </div>`;
   refreshIcons();
   $('#dr-x', d).onclick = () => closeDrawer();
+  S.sb.from('asset_stats').select('*').eq('asset_id', id).maybeSingle().then(({ data: st }) => {
+    const box = $('#dr-opens', d); if (!box) return;
+    box.textContent = st ? `${(st.link_open_count || 0).toLocaleString()} link open${st.link_open_count === 1 ? '' : 's'} · ${(st.view_count || 0).toLocaleString()} detail view${st.view_count === 1 ? '' : 's'}${st.last_opened_at ? ' · last ' + timeAgo(st.last_opened_at) : ''}` : 'Not opened yet';
+  });
+  $('#dr-who', d)?.addEventListener('click', () => openWhoOpened({ assetId: id, title: a.name }));
   $('#dr-repo', d)?.addEventListener('click', () => { closeDrawer(); go('repo/' + a.repository_id); });
   $('#dr-edit', d)?.addEventListener('click', () => { closeDrawer(); openAssetModal(id); });
   $('#dr-fav', d)?.addEventListener('click', async () => { await toggleFavorite(id); openAssetDrawer(id); });
@@ -2089,7 +2327,8 @@ async function openAssetDrawer(id) {
   bindFileRows(d, files, () => openAssetDrawer(id));
   const gdBtn = $('#dr-gdrive', d);
   if (gdBtn) {
-    prepareDrivePicker().catch(() => { /* reported on click */ });
+    // Load Google's picker as soon as the pointer comes near, so the click can open Google's sign-in straight away.
+    ['pointerenter', 'focus', 'touchstart'].forEach((ev) => gdBtn.addEventListener(ev, () => prepareDrivePicker().catch(() => {}), { once: true, passive: true }));
     gdBtn.addEventListener('click', () => busy(gdBtn, async () => {
       try {
         const docs = await pickFromDrive();
@@ -2117,16 +2356,18 @@ async function openAssetDrawer(id) {
 }
 
 function linkRow(u, editable) {
-  const href = safeUrl(u.url);
-  return `<div class="link-row" data-url-id="${u.id}"><span class="env ${esc(u.environment)}">${esc(envLabel(u.environment))}</span>
-    <div class="txt"><div class="lbl">${esc(u.label)}${u.version ? ` <span class="ver-chip" title="Version ${u.version}">v${u.version}</span>` : ''}</div><div class="url" title="${esc(u.url)}">${esc(u.url)}</div></div>
+  const href = safeUrl(u.url); const opens = one(u.link_stats)?.open_count || 0;
+  return `<div class="link-row" data-url-id="${u.id}">${envBadge(u.environment)}
+    <div class="txt"><div class="lbl">${href ? `<a class="lbl-a" href="${esc(href)}" target="_blank" rel="noopener noreferrer" data-track="${u.id}" data-src="drawer" title="Opens in a new tab">${esc(u.label)}${ico('external-link', 'class="nt"')}</a>` : esc(u.label)}${u.version ? ` <span class="ver-chip" title="Version ${u.version}">v${u.version}</span>` : ''}
+      <button class="open-chip" ${isAdmin() ? `data-who-url="${u.id}" title="See who opened it"` : 'disabled title="Times opened"'}>${ico('mouse-pointer-click')}${opens.toLocaleString()}</button></div><div class="url" title="${esc(u.url)}">${esc(u.url)}</div></div>
     <div class="acts"><button class="btn btn-ghost btn-sm btn-icon" data-copy="${esc(u.url)}" title="Copy URL" aria-label="Copy URL">${ico('copy')}</button>
-      ${href ? `<a class="btn btn-ghost btn-sm btn-icon" href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="Open URL" aria-label="Open URL">${ico('external-link')}</a>` : ''}
+      ${href ? `<a class="btn btn-ghost btn-sm btn-icon" href="${esc(href)}" target="_blank" rel="noopener noreferrer" data-track="${u.id}" data-src="drawer" title="Open in a new tab" aria-label="Open in a new tab">${ico('external-link')}</a>` : ''}
       ${editable ? `<button class="btn btn-ghost btn-sm btn-icon" data-editurl="${u.id}" title="Update URL" aria-label="Update URL">${ico('pencil')}</button>
       <button class="btn btn-ghost btn-sm btn-icon" data-delurl="${u.id}" title="Remove link" aria-label="Remove link">${ico('trash-2')}</button>` : ''}</div></div>`;
 }
 function bindLinkRows(d, a, urls) {
   $$('[data-copy]', d).forEach((b) => b.addEventListener('click', () => copyText(b.dataset.copy)));
+  $$('[data-who-url]', d).forEach((b) => b.addEventListener('click', () => { const u = urls.find((x) => x.id === b.dataset.whoUrl); openWhoOpened({ urlId: u.id, title: u.label }); }));
   $$('[data-editurl]', d).forEach((b) => b.addEventListener('click', () => editLinkInline(d, a, urls.find((u) => u.id === b.dataset.editurl))));
   $$('[data-delurl]', d).forEach((b) => b.addEventListener('click', async () => {
     const u = urls.find((x) => x.id === b.dataset.delurl);
@@ -2139,7 +2380,7 @@ function editLinkInline(d, a, u) {
   const form = document.createElement('div');
   form.className = 'link-row'; form.style.flexDirection = 'column'; form.style.alignItems = 'stretch'; form.style.background = '#FAFBFC';
   form.innerHTML = `<div class="grid-2"><input class="input sm" data-k="label" placeholder="Label" value="${esc(u?.label || '')}" maxlength="120" aria-label="Label">
-      <select class="select sm" data-k="environment" aria-label="Environment">${ENVIRONMENTS.map((e) => `<option value="${e[0]}" ${(u?.environment || 'other') === e[0] ? 'selected' : ''}>${e[1]}</option>`).join('')}</select></div>
+      <select class="select sm" data-k="environment" aria-label="Environment">${listOptions(ENVIRONMENTS, u?.environment || 'other')}</select></div>
     <input class="input sm" data-k="url" placeholder="https://" value="${esc(u?.url || '')}" maxlength="2048" aria-label="URL">
     <input class="input sm" data-k="note" placeholder="What changed? (optional, kept in history)" maxlength="500" aria-label="Change note">
     <div class="err-text" data-k="err"></div>
@@ -2299,7 +2540,8 @@ async function renderMeetings(scope = 'all') {
   $('#mn-scope')?.addEventListener('change', (e) => set('scope', e.target.value));
   $('#mn-add')?.addEventListener('click', () => openNoteModal(null, { personal: scope === 'personal' }));
   $('#mn-add2')?.addEventListener('click', () => openNoteModal(null, { personal: scope === 'personal' }));
-  $$('[data-note]', view).forEach((b) => b.addEventListener('click', () => openNoteDrawer(b.dataset.note)));
+  $$('[data-note]', view).forEach((b) => b.addEventListener('click', (e) => { if (e.target.closest('[data-ntrash]')) return; openNoteDrawer(b.dataset.note); }));
+  $$('[data-ntrash]', view).forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); const n = data.find((x) => x.id === b.dataset.ntrash); if (n) archiveNote(n, true); }));
   bindPager(view, (p) => { f.page = p; renderMeetings(scope); });
   bindWorkspaceTabs(view);
   refreshIcons();
@@ -2315,7 +2557,8 @@ function meetingRow(n) {
         ${n.participants?.length ? `<span class="hide-sm">${ico('users', 'style="width:calc(13px * var(--fz));height:calc(13px * var(--fz));vertical-align:-2px"')} ${n.participants.length}</span>` : ''}
         ${items.length ? `<span>${ico('list-todo', 'style="width:calc(13px * var(--fz));height:calc(13px * var(--fz));vertical-align:-2px"')} ${done}/${items.length} done</span>` : ''}
         <span class="hide-sm">${esc(personName(n.created_by))}</span></div></div>
-    <div class="end">${n.visibility === 'private' ? `<span class="badge" title="Only you can see this">${ico('lock')}</span>` : ''}${n.is_demo ? '<span class="badge demo">Demo</span>' : ''}${syncBadge(n)}</div></div>`;
+    <div class="end">${n.visibility === 'private' ? `<span class="badge" title="Only you can see this">${ico('lock')}</span>` : ''}${n.is_demo ? '<span class="badge demo">Demo</span>' : ''}${syncBadge(n)}
+      ${!n.is_archived && canEditNote(n) && perm('trash_access') ? `<button class="icon-btn row-del" data-ntrash="${n.id}" title="Delete (move to Trash)" aria-label="Delete ${esc(n.title)}">${ico('trash-2')}</button>` : ''}</div></div>`;
 }
 
 /* ============================ Meeting editor ============================== */
@@ -2657,7 +2900,7 @@ async function renderTrash() {
 
 /* ============================ Settings ==================================== */
 const SETTINGS_TABS = [['profile', 'Profile', 'user-cog'], ['drive', 'Google Drive', 'hard-drive'], ['projects', 'Projects & websites', 'globe'],
-  ['categories', 'Categories', 'tags'], ['types', 'Meeting types', 'list'], ['users', 'Users & roles', 'users'],
+  ['categories', 'Lists & icons', 'tags'], ['types', 'Meeting types', 'list'], ['users', 'Users & roles', 'users'],
   ['permissions', 'Roles & permissions', 'shield-check'], ['data', 'Data & usage', 'gauge']];
 const ADMIN_TABS = ['types', 'users', 'permissions'];
 async function renderSettings() {
@@ -2719,24 +2962,30 @@ function driveCardHtml(type) {
 }
 function setDrive(body) {
   body.innerHTML = `${driveCardHtml('team')}
+    ${S.drive.team?.status === 'connected' ? `<div class="set-card" id="mf-card"><h2>${ico('folder-root')} Main folder</h2>
+      <p class="lead">Everything uploaded to the team Drive is stored inside this one folder. People can pick a sub-folder, or create a new one, when they upload.</p>
+      <div id="mf-body">${loadingBlock()}</div></div>` : ''}
     ${isAdmin() && S.drive.team?.status === 'connected' ? `<div class="set-card"><h2>Share the team folder</h2>
-      <p class="lead">Files open through this app for everyone with access. To also open them directly in Google Drive, share the <b>Centralized Asset Hub</b> folder with each person's Google account. Sharing is never automatic.</p>
+      <p class="lead">Files open through this app for everyone with access. To also open them directly in Google Drive, share the <b>main folder</b> with each person's Google account. Sharing is never automatic.</p>
       <div class="row wrap"><input class="input" id="sf-email" type="email" placeholder="colleague@gmail.com" style="max-width:280px"><select class="select" id="sf-role" style="width:calc(150px * var(--fz))"><option value="reader">Can view</option><option value="writer">Can edit</option></select>
       <button class="btn" id="sf-go" data-busy="Sharing">${ico('share-2')} Share folder</button></div>
       <p class="hint small muted" style="margin-top:8px">Use "Can view" for most people. Editors can change or delete files directly in Drive, outside the app's history.</p></div>` : ''}
     ${driveCardHtml('personal')}
     <div class="set-card"><h2>How files are organised</h2><p class="lead">The app only sees files and folders it created (Google's <i>drive.file</i> permission). It cannot read anything else in these accounts.</p>
-      <div class="grid-2 small" style="color:var(--text-2)"><pre style="margin:0;font-family:inherit;white-space:pre-wrap;background:var(--surface-2);padding:12px;border-radius:8px">Centralized Asset Hub/
+      <div class="grid-2 small" style="color:var(--text-2)"><pre style="margin:0;font-family:inherit;white-space:pre-wrap;background:var(--surface-2);padding:12px;border-radius:8px">Main folder/
   Team Repository/
     ${S.websites.filter((w) => !w.is_archived).map((w) => esc(w.name) + '/').join('\n    ')}
   Meeting Notes/
     ${new Date().getFullYear()}/
-      ${new Date().toLocaleString('en', { month: 'long' })}/</pre>
+      ${new Date().toLocaleString('en', { month: 'long' })}/
+  Repositories/
+  <i>…plus any folders people create when uploading</i></pre>
       <pre style="margin:0;font-family:inherit;white-space:pre-wrap;background:var(--surface-2);padding:12px;border-radius:8px">Centralized Asset Hub/
   Personal Repository/
     Assets/
     Documents/
     Meeting Notes/</pre></div></div>`;
+  if ($('#mf-body', body)) loadMainFolder(body);
   $$('[data-dconnect]', body).forEach((b) => b.addEventListener('click', () => busy(b, async () => {
     try { const r = await driveCall('auth_url', { connection_type: b.dataset.dconnect, redirect_to: location.origin + location.pathname }); location.assign(r.url); }
     catch (e) { toast(errMsg(e), 'error', 7000); }
@@ -2757,6 +3006,41 @@ function setDrive(body) {
   }));
 }
 
+async function loadMainFolder(body, data = null) {
+  const box = $('#mf-body', body); if (!box) return;
+  let r = data;
+  if (!r) { try { r = await driveCall('main_folder'); } catch (e) { box.innerHTML = `<div class="err-text">${esc(errMsg(e))}</div>`; return; } }
+  box.innerHTML = `<div class="row wrap" style="gap:10px;align-items:center"><span class="list-ico" style="--ic:#1A73E8">${ico('folder')}</span>
+      <div style="min-width:0"><div style="font-weight:600">${esc(r.folder.name)}</div><div class="small muted">In ${esc(r.account || 'the team account')}’s Google Drive</div></div>
+      <a class="btn btn-sm" href="${esc(r.folder.url)}" target="_blank" rel="noopener noreferrer">${ico('external-link')} Open in Drive</a></div>
+    ${isAdmin() ? `<div class="mf-actions">
+      <div class="row wrap"><input class="input sm" id="mf-name" maxlength="120" value="${esc(r.folder.name)}" aria-label="Main folder name" style="max-width:260px"><button class="btn btn-sm" id="mf-rename" data-busy="Renaming">${ico('pencil')} Rename</button></div>
+      <details><summary class="small">Use a different folder</summary>
+        <div class="stack" style="gap:8px;margin-top:8px">
+          <div class="row wrap"><input class="input sm" id="mf-new" maxlength="120" placeholder="New folder name, e.g. Agency Hub" style="max-width:260px"><button class="btn btn-sm" id="mf-create" data-busy="Creating">${ico('folder-plus')} Create as main folder</button></div>
+          <div class="row wrap"><input class="input sm" id="mf-link" placeholder="Paste a Google Drive folder link" style="max-width:340px"><button class="btn btn-sm" id="mf-use" data-busy="Checking">${ico('link')} Use this folder</button>
+            <button class="btn btn-sm gd-btn" id="mf-pick">${gdLogo()} Pick with Google</button></div>
+          <p class="hint small muted" style="margin:0">Google only lets the app use a folder it created, or one picked with “Pick with Google” while signed in as the team account (${esc(r.account || '')}). New uploads go to the new folder; files already uploaded stay where they are.</p>
+        </div></details></div>` : ''}`;
+  refreshIcons();
+  const act = (btn, payload, msg) => busy(btn, async () => {
+    try { const res = await driveCall('main_folder', payload); toast(msg); loadMainFolder(body, res); } catch (e) { toast(errMsg(e), 'error', 9000); }
+  });
+  $('#mf-rename', box)?.addEventListener('click', (e) => act(e.currentTarget, { op: 'rename', name: $('#mf-name', box).value.trim() }, 'Main folder renamed'));
+  $('#mf-create', box)?.addEventListener('click', (e) => { const n = $('#mf-new', box).value.trim(); if (!n) { toast('Enter a folder name', 'error'); return; } act(e.currentTarget, { op: 'create', name: n }, 'New main folder ready'); });
+  $('#mf-use', box)?.addEventListener('click', (e) => { const v = $('#mf-link', box).value.trim(); if (!v) { toast('Paste a folder link first', 'error'); return; } act(e.currentTarget, { op: 'use', folder: v }, 'Main folder changed'); });
+  const pickBtn = $('#mf-pick', box);
+  if (pickBtn) {
+    ['pointerenter', 'focus', 'touchstart'].forEach((ev) => pickBtn.addEventListener(ev, () => prepareDrivePicker().catch(() => {}), { once: true, passive: true }));
+    pickBtn.addEventListener('click', () => busy(pickBtn, async () => {
+      try {
+        const docs = await pickFromDrive({ foldersOnly: true });
+        const f = docs.find((d) => d.mimeType === GD_FOLDER) || docs[0]; if (!f) return;
+        const res = await driveCall('main_folder', { op: 'use', folder: f.id }); toast('Main folder changed'); loadMainFolder(body, res);
+      } catch (e) { toast(errMsg(e), 'error', 9000); }
+    }));
+  }
+}
 function logoHtml(w, size = 40) {
   const ok = w.logo_url && /^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(w.logo_url);
   return `<span class="logo-box" style="--pc:${esc(w.color)};width:calc(${size}px * var(--fz));height:calc(${size}px * var(--fz))">${ok ? `<img src="${w.logo_url}" alt="">` : esc(initials(w.name))}</span>`;
@@ -2825,16 +3109,93 @@ function openProjectModal(id = null) {
   }));
 }
 
+// Statuses, resource types and link types: administrators add, rename, recolour, re-icon, archive or delete them.
+const LIST_KINDS = {
+  status: { table: 'statuses', title: 'Statuses', icon: 'circle-check', lead: 'Shown on every asset card, for example Active, In progress or Deprecated. New assets get the default status.', rows: () => S.statuses || [], label: (r) => r.name, key: 'id' },
+  type: { table: 'resource_types', title: 'Resource types', icon: 'shapes', lead: 'What kind of thing an asset is (Website, Document, Design…).', rows: () => S.typesRaw || [], label: (r) => r.label, key: 'key' },
+  env: { table: 'link_environments', title: 'Link types', icon: 'link', lead: 'The label on each link (Production, QA, Admin, Docs…). Shown as a coloured chip.', rows: () => S.envsRaw || [], label: (r) => r.label, key: 'key' },
+};
+function listSectionHtml(kind) {
+  const K = LIST_KINDS[kind]; const rows = K.rows();
+  return `<div class="set-card"><div class="row" style="margin-bottom:4px"><h2>${ico(K.icon)} ${K.title}</h2><div class="spacer"></div>${isAdmin() ? `<button class="btn btn-primary" data-ladd="${kind}">${ico('plus')} Add</button>` : ''}</div>
+    <p class="lead">${K.lead}${isAdmin() ? '' : ' Only administrators can change this list.'}</p>
+    <div class="list" style="margin:0 -20px -18px">${rows.map((r) => `<div class="li" style="cursor:default"><span class="list-ico" style="--ic:${esc(r.color)}">${ico(r.icon)}</span>
+      <div class="main-col"><div class="title">${esc(K.label(r))} ${r.is_default ? '<span class="badge green">Default</span>' : ''}${r.is_archived ? '<span class="badge red">Archived</span>' : ''}</div>${kind !== 'status' ? `<div class="sub"><span class="mono small">${esc(r.key)}</span></div>` : ''}</div>
+      ${isAdmin() ? `<div class="row"><button class="btn btn-sm btn-icon" data-ledit="${kind}:${esc(r[K.key])}" aria-label="Edit ${esc(K.label(r))}">${ico('pencil')}</button>
+        <button class="btn btn-sm" data-larch="${kind}:${esc(r[K.key])}">${r.is_archived ? 'Restore' : 'Archive'}</button>
+        <button class="btn btn-sm btn-icon btn-ghost" data-ldel="${kind}:${esc(r[K.key])}" aria-label="Delete ${esc(K.label(r))}" title="Delete">${ico('trash-2')}</button></div>` : ''}</div>`).join('')
+      || '<div class="panel-body small muted" style="padding:14px 20px">Nothing here yet.</div>'}</div></div>`;
+}
+const slugify = (t) => t.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'item';
+function openListModal(kind, row = null) {
+  const K = LIST_KINDS[kind];
+  const r = row || { name: '', label: '', icon: kind === 'status' ? 'circle' : kind === 'env' ? 'link' : 'box', color: '#2457D6', sort_order: (K.rows().length + 1) * 10, is_default: false };
+  const m = openModal({
+    title: `${row ? 'Edit' : 'Add'} ${kind === 'status' ? 'status' : kind === 'type' ? 'resource type' : 'link type'}`,
+    body: `<div class="stack">
+      <div class="field"><label class="req" for="lm-name">Name</label><input class="input" id="lm-name" maxlength="60" value="${esc(K.label(r))}" placeholder="${kind === 'status' ? 'e.g. Under review' : kind === 'type' ? 'e.g. Figma file' : 'e.g. UAT'}"></div>
+      <div class="grid-2"><div class="field"><label for="lm-color">Colour</label><input type="color" class="color-input" id="lm-color" value="${esc(r.color)}"></div>
+        <div class="field"><label for="lm-order">Order in lists</label><input type="number" class="input" id="lm-order" value="${Number(r.sort_order) || 0}" style="max-width:140px"></div></div>
+      <div class="field"><label>Icon</label>${iconPickerHtml('lm-icon', r.icon)}</div>
+      ${kind === 'status' ? `<label class="checkbox"><input type="checkbox" id="lm-default" ${r.is_default ? 'checked' : ''}> Default for new assets</label>` : ''}
+      <div class="field"><label>Preview</label><div id="lm-prev"></div></div>
+      <div id="lm-err" class="err-text"></div></div>`,
+    foot: `<button class="btn" data-close>Cancel</button><button class="btn btn-primary" id="lm-save" data-busy="Saving">Save</button>`,
+  });
+  const el = m.el; const getIcon = bindIconPicker($('#lm-icon', el));
+  const prev = () => {
+    if (!$('#lm-name', el) || !$('#lm-prev', el)) return;   // modal already closed
+    const name = $('#lm-name', el).value.trim() || 'Preview'; const color = $('#lm-color', el).value; const icon = getIcon();
+    $('#lm-prev', el).innerHTML = kind === 'env' ? `<span class="env" style="--ec:${esc(color)}">${ico(icon)}${esc(name)}</span>` : kind === 'status' ? `<span class="badge status-badge" style="--sc:${esc(color)}">${ico(icon)}${esc(name)}</span>` : `<span class="it-prev" style="color:${esc(color)}">${ico(icon)} <span style="color:var(--text)">${esc(name)}</span></span>`;
+    refreshIcons();
+  };
+  prev(); ['input', 'change', 'click'].forEach((ev) => el.addEventListener(ev, () => setTimeout(prev, 0)));
+  $('#lm-save', el).addEventListener('click', (e) => busy(e.currentTarget, async () => {
+    const name = $('#lm-name', el).value.trim(); if (!name) { $('#lm-err', el).textContent = 'Enter a name.'; return; }
+    const base = { icon: getIcon(), color: $('#lm-color', el).value, sort_order: Number($('#lm-order', el).value) || 0 };
+    try {
+      if (kind === 'status') {
+        const payload = { ...base, name, is_default: $('#lm-default', el).checked };
+        if (row) await must(S.sb.from('statuses').update(payload).eq('id', row.id)); else await must(S.sb.from('statuses').insert(payload));
+      } else if (row) {
+        await must(S.sb.from(K.table).update({ ...base, label: name }).eq('key', row.key));
+      } else {
+        let key = slugify(name); const used = new Set(K.rows().map((x) => x.key)); let i = 2; while (used.has(key)) key = `${slugify(name).slice(0, 36)}-${i++}`;
+        await must(S.sb.from(K.table).insert({ ...base, key, label: name }));
+      }
+      await loadLists(); m.close(); toast('Saved'); if (S.route === 'settings') renderSettings();
+    } catch (ex) { $('#lm-err', el).textContent = /duplicate|unique|already exists/i.test(errMsg(ex)) ? 'That name is already in the list.' : errMsg(ex); }
+  }));
+}
+function bindListSections(body) {
+  const find = (v) => { const [kind, k] = v.split(':'); const K = LIST_KINDS[kind]; return { kind, K, row: K.rows().find((r) => String(r[K.key]) === k) }; };
+  $$('[data-ladd]', body).forEach((b) => b.addEventListener('click', () => openListModal(b.dataset.ladd)));
+  $$('[data-ledit]', body).forEach((b) => b.addEventListener('click', () => { const x = find(b.dataset.ledit); openListModal(x.kind, x.row); }));
+  $$('[data-larch]', body).forEach((b) => b.addEventListener('click', async () => {
+    const { K, row } = find(b.dataset.larch);
+    try { await must(S.sb.from(K.table).update({ is_archived: !row.is_archived, ...(K.table === 'statuses' && !row.is_archived ? { is_default: false } : {}) }).eq(K.key, row[K.key])); await loadLists(); toast(row.is_archived ? 'Restored' : 'Archived: hidden from choices, existing items keep it'); renderSettings(); }
+    catch (e) { toast(errMsg(e), 'error'); }
+  }));
+  $$('[data-ldel]', body).forEach((b) => b.addEventListener('click', async () => {
+    const { kind, K, row } = find(b.dataset.ldel);
+    if (!(await confirmDialog({ title: `Delete “${esc(K.label(row))}”?`, message: kind === 'status' ? 'Assets with this status will have no status. Archiving keeps it on existing assets instead.' : 'This only works when nothing uses it. Archiving hides it from choices but keeps it on existing items.', confirmText: 'Delete', danger: true }))) return;
+    try { await must(S.sb.from(K.table).delete().eq(K.key, row[K.key])); await loadLists(); toast('Deleted'); renderSettings(); }
+    catch (e) { toast(/foreign key|violates|still in use/i.test(errMsg(e)) ? 'It is still used by some assets or links. Archive it instead, or change those items first.' : errMsg(e), 'error', 8000); }
+  }));
+}
 function setCategories(body) {
   const team = S.categories.filter((c) => !c.owner_id); const mine = S.categories.filter((c) => c.owner_id === me());
   const row = (c, can) => `<div class="li" style="cursor:default"><span class="file-ico" style="color:${esc(c.color)}">${ico(c.icon || 'folder')}</span><div class="main-col"><div class="title">${esc(c.name)} ${c.is_archived ? '<span class="badge red">Archived</span>' : ''}</div></div>
     ${can ? `<div class="row"><button class="btn btn-sm btn-icon" data-cedit="${c.id}" aria-label="Edit">${ico('pencil')}</button><button class="btn btn-sm" data-carch="${c.id}">${c.is_archived ? 'Restore' : 'Archive'}</button></div>` : ''}</div>`;
-  body.innerHTML = `<div class="set-card"><div class="row" style="margin-bottom:4px"><h2>Team categories</h2><div class="spacer"></div>${isAdmin() ? `<button class="btn btn-primary" data-cadd="team">${ico('plus')} Add category</button>` : ''}</div>
+  const lists = S.listsMissing ? `<div class="notice warn" style="margin-bottom:16px">${ico('database')}<div>Statuses, resource types and link types need the latest database update: run <b>database/01_schema.sql</b> again in the Supabase SQL Editor.</div></div>`
+    : ['status', 'type', 'env'].map(listSectionHtml).join('');
+  body.innerHTML = `${lists}<div class="set-card"><div class="row" style="margin-bottom:4px"><h2>${ico('tags')} Team categories</h2><div class="spacer"></div>${isAdmin() ? `<button class="btn btn-primary" data-cadd="team">${ico('plus')} Add category</button>` : ''}</div>
       <p class="lead">Resource categories used across the Team Repository. ${isAdmin() ? '' : 'Only administrators can change them.'}</p>
       <div class="list" style="margin:0 -20px -18px">${team.map((c) => row(c, isAdmin())).join('')}</div></div>
     <div class="set-card"><div class="row" style="margin-bottom:4px"><h2>My categories</h2><div class="spacer"></div><button class="btn" data-cadd="personal">${ico('plus')} Add personal category</button></div>
       <p class="lead">Only visible to you, for organising your personal workspace.</p>
       <div class="list" style="margin:0 -20px -18px">${mine.map((c) => row(c, true)).join('') || '<div class="panel-body small muted" style="padding:14px 20px">No personal categories yet.</div>'}</div></div>`;
+  bindListSections(body);
   $$('[data-cadd]', body).forEach((b) => b.addEventListener('click', () => openCategoryModal(null, b.dataset.cadd)));
   $$('[data-cedit]', body).forEach((b) => b.addEventListener('click', () => openCategoryModal(b.dataset.cedit)));
   $$('[data-carch]', body).forEach((b) => b.addEventListener('click', async () => {
@@ -2846,19 +3207,19 @@ function setCategories(body) {
 function openCategoryModal(id = null, scope = 'team') {
   const c = id ? cat(id) : { name: '', icon: 'folder', color: '#55607A' };
   if (id) scope = c.owner_id ? 'personal' : 'team';
-  let icon = c.icon;
+  const icon = c.icon;
   const m = openModal({
     title: id ? 'Edit category' : scope === 'team' ? 'Add team category' : 'Add personal category',
     body: `<div class="stack"><div class="field"><label class="req" for="cm-name">Name</label><input class="input" id="cm-name" maxlength="80" value="${esc(c.name)}"></div>
-      <div class="field"><label>Icon</label><div class="row wrap" id="cm-icons">${CATEGORY_ICONS.map((i) => `<button type="button" class="btn btn-icon ${i === icon ? 'btn-primary' : ''}" data-icon="${i}" aria-label="${i}">${ico(i)}</button>`).join('')}</div></div>
+      <div class="field"><label>Icon</label>${iconPickerHtml('cm-icon', icon)}</div>
       <div class="field"><label for="cm-color">Colour</label><input type="color" class="color-input" id="cm-color" value="${esc(c.color)}"></div><div id="cm-err" class="err-text"></div></div>`,
     foot: `<button class="btn" data-close>Cancel</button><button class="btn btn-primary" id="cm-save" data-busy="Saving">Save category</button>`,
   });
   const el = m.el;
-  $$('[data-icon]', el).forEach((b) => b.addEventListener('click', () => { icon = b.dataset.icon; $$('[data-icon]', el).forEach((x) => x.classList.toggle('btn-primary', x === b)); }));
+  const getIcon = bindIconPicker($('#cm-icon', el));
   $('#cm-save', el).addEventListener('click', (e) => busy(e.currentTarget, async () => {
     const name = $('#cm-name', el).value.trim(); if (!name) { $('#cm-err', el).textContent = 'Enter a name.'; return; }
-    const payload = { name, icon, color: $('#cm-color', el).value };
+    const payload = { name, icon: getIcon(), color: $('#cm-color', el).value };
     try {
       if (id) await must(S.sb.from('categories').update(payload).eq('id', id));
       else await must(S.sb.from('categories').insert({ ...payload, owner_id: scope === 'personal' ? me() : null }));
@@ -3026,7 +3387,7 @@ function renderGuide() {
         `Narrow down with the filters: ${isGuest() ? 'repository' : 'where it lives (Team Repository, My Workspace or a repository)'}, project, who created it, when it was added or updated, and the environment chips (Production, QA, Admin…).`,
         `Switch between ${b('Cards')} and ${b('Table')} with the buttons on the right. Sort by last updated, newest, name or version.`,
         `Click a card or row to open the link in a new tab. Use the copy button to copy the address, or the panel button to see the asset with its full version history.`])}
-      <p class="small muted">The <span class="ver-chip">v2</span> chip is the link’s version: it goes up by one every time someone changes the address, name or environment.</p>`];
+      <p class="small muted">The <span class="ver-chip">v2</span> chip is the link’s version: it goes up by one every time someone changes the address, name or environment. The <span class="open-chip">${ico('mouse-pointer-click')}12</span> chip shows how many times it was opened; sort by ${b('Most opened')} to see the popular ones. Links with the ${ico('external-link', 'class="nt"')} icon open in a new tab.</p>`];
   const reposSec = ['repos', 'Repositories', 'folder-lock', isAdmin() ? `
       <p>A ${b('repository')} is a separate space shared only with the people you choose, for example one per client. Team members do not see it unless you add them.</p>
       ${step([`Click ${b('+')} next to ${b('Repositories')} in the sidebar (or Quick add → Repository). Give it a name, description and colour.`,
@@ -3070,6 +3431,8 @@ function renderGuide() {
       ${perm('team_assets_add') ? step([`Click ${b('Add asset')} (or ${b('Quick add → Team asset')}).`, 'Give it a name, choose the project, category and type, and add one row per link. Use Add another link for each environment.', 'Add tags and notes, attach files if needed, and click Create asset.']) : '<p class="small muted">Your role cannot add team assets.</p>'}
       <p><b>Changing a link:</b> open the asset, click the pencil next to the link, enter the new address and an optional note, then ${b('Update URL')}. Every change is kept in ${b('Version history')}${perm('team_assets_edit') || perm('team_assets_add') ? `, and ${b('Restore this URL')} brings an old address back` : ''}.</p>
       <p><b>Files:</b> ${perm('files_upload') ? `drop files into the Files area of an asset and click ${b('Upload attachment')}. They are saved in the team Google Drive, up to ${CONFIG.MAX_UPLOAD_MB} MB each.` : 'you can download files from any asset you can see.'} Use the download icon to get a copy. Never store passwords in notes or files.</p>
+      <p><b>Choosing a folder:</b> under the drop zone, ${b('Save in')} lets you pick any folder inside the main Drive folder, or click ${b('New folder')} to create one on the spot (it is created inside the folder you picked). Leave it on ${b('Automatic')} to use the project’s folder.</p>
+      <p><b>Status and delete:</b> every asset has a status (Active, In progress…) shown on its card. The ${b('⋯')} button on a card opens a menu with Edit, Copy all links and ${b('Delete')}, which moves the item to Trash where it can be restored.</p>
       <p><b>Files already in Google Drive:</b> open an asset and click ${b('Add from Google Drive')}, or click ${b('Import from Drive')} at the top of a repository to turn several Drive files or folders into assets at once. Google asks you to sign in to your own Google account and shows its file picker. Only a link is saved: nothing is copied or moved, removing it never deletes the file, and people need access to the file in Google Drive to open it.</p>`],
     ['notes', 'Meeting notes and action items', 'notebook-pen', `
       ${perm('meeting_notes_view') ? '' : '<p class="small muted">Your role cannot see team meeting notes. You can still keep private notes in My Workspace if allowed.</p>'}
@@ -3092,7 +3455,9 @@ function renderGuide() {
       ${step([`${b('Approve new people:')} Settings → Users & roles → pick their role (Team member, Read-only or Repository only), then Approve. Disable leavers there too.`,
         `${b('Decide what each role can do:')} Settings → Roles & permissions. Tick or untick features for Team members and Read-only users, then Save. People see the change after reloading.`,
         `${b('Manage meeting types:')} Settings → Meeting types. Add, rename, reorder or remove, then Save.`,
-        `${b('Projects and categories:')} Settings → Projects & websites and Categories. No code changes are needed.`,
+        `${b('Projects, categories, statuses, types and icons:')} Settings → Projects & websites, and Settings → Lists & icons. Add, rename, recolour, change the icon, archive or delete; no code changes are needed.`,
+        `${b('Main Drive folder:')} Settings → Google Drive → Main folder. Rename it, start a new one or use an existing folder. People can create sub-folders when they upload.`,
+        `${b('Who opened what:')} open an asset and click the open count on a link, or ${b('See who')} under Details. Only administrators see names.`,
         `${b('See private items:')} My Workspace → choose “All users’ items”. Private notes: Meeting Notes → “Private notes (all users)”.`,
         `${b('Team Google Drive:')} Settings → Google Drive. Connect the team account and share its folder with anyone who needs to open files directly in Drive.`,
         `${b('Housekeeping:')} Settings → Data & usage for exports, the retention period, database size and clearing old notifications.`])}`]] : []),
@@ -3117,6 +3482,43 @@ function handleDriveReturn() {
   else toast(`Google Drive was not connected: ${p.get('message') || 'unknown error'}`, 'error', 9000);
   history.replaceState(null, '', location.pathname + '#/settings');
   S.settingsTab = 'drive';
+}
+
+/* ============================ Icon picker ================================= */
+function iconPickerHtml(id, current) {
+  return `<div class="icon-picker" id="${id}" data-value="${esc(current || 'circle')}">
+    <div class="row"><span class="ip-current" title="Selected icon">${ico(current || 'circle')}</span><input class="input sm ip-search" placeholder="Search icons, e.g. rocket, file, user" aria-label="Search icons"></div>
+    <div class="ip-grid" role="listbox" aria-label="Icons">${ICON_SET.map((i) => `<button type="button" class="ip-btn ${i === current ? 'on' : ''}" data-ip="${i}" title="${i}" aria-label="${i}" role="option" aria-selected="${i === current}">${ico(i)}</button>`).join('')}</div></div>`;
+}
+function bindIconPicker(el) {
+  const box = el; if (!box) return () => 'circle';
+  $('.ip-search', box).addEventListener('input', (e) => { const q = e.target.value.trim().toLowerCase(); $$('[data-ip]', box).forEach((b) => { b.hidden = !!q && !b.dataset.ip.includes(q); }); });
+  $$('[data-ip]', box).forEach((b) => b.addEventListener('click', () => {
+    box.dataset.value = b.dataset.ip; $$('[data-ip]', box).forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', String(x === b)); });
+    $('.ip-current', box).innerHTML = ico(b.dataset.ip); refreshIcons();
+  }));
+  return () => box.dataset.value;
+}
+
+/* ============================ Who opened (administrators) ================= */
+async function openWhoOpened({ assetId = null, urlId = null, title = '' }) {
+  if (!isAdmin()) return;
+  const m = openModal({ title: `Who opened ${title}`, size: 'wide', body: `<div id="wo-body">${loadingBlock()}</div>`, foot: `<button class="btn btn-primary" data-close>Done</button>` });
+  let q = S.sb.from('link_opens').select('kind,source,opened_at,user_id,asset_url_id,asset_urls(label)').order('opened_at', { ascending: false }).limit(300);
+  q = urlId ? q.eq('asset_url_id', urlId) : q.eq('asset_id', assetId);
+  try {
+    const rows = await must(q);
+    const per = new Map(); rows.forEach((r) => per.set(r.user_id, (per.get(r.user_id) || 0) + 1));
+    const top = [...per.entries()].sort((a, b) => b[1] - a[1]);
+    $('#wo-body', m.el).innerHTML = !rows.length ? emptyState('mouse-pointer-click', 'Not opened yet', 'Opens are counted from now on, each time someone clicks a link or opens the details.') : `
+      <div class="row wrap" style="gap:6px;margin-bottom:12px">${top.slice(0, 12).map(([u, n]) => `<span class="badge">${esc(personName(u))} · ${n}</span>`).join('')}</div>
+      <div class="table-wrap" style="box-shadow:none"><table class="tbl"><thead><tr><th>Person</th><th>What</th><th class="hide-sm">Where</th><th>When</th></tr></thead><tbody>
+      ${rows.map((r) => `<tr><td><div class="row">${avatar(r.user_id)}<span>${esc(personName(r.user_id))}</span></div></td><td>${r.kind === 'asset' ? 'Viewed details' : `Opened ${esc(one(r.asset_urls)?.label || 'a link')}`}</td>
+        <td class="hide-sm small muted">${esc({ links: 'Links page', drawer: 'Asset details', details: 'Asset details', card: 'Card', overview: 'Overview', search: 'Search' }[r.source] || r.source || '')}</td>
+        <td title="${esc(fmtDateTime(r.opened_at))}">${timeAgo(r.opened_at)}</td></tr>`).join('')}</tbody></table></div>
+      <p class="small muted" style="margin-top:8px">Showing the latest ${rows.length}. Only administrators can see names; everyone else sees totals. Each person is counted at most once every 30 seconds per item.</p>`;
+    refreshIcons();
+  } catch (e) { $('#wo-body', m.el).innerHTML = `<div class="err-text">${esc(errMsg(e))}</div>`; }
 }
 
 /* ============================ Google Drive picker ========================= */
@@ -3166,17 +3568,19 @@ function googleToken() {
     client.requestAccessToken({ prompt: gToken ? '' : 'select_account' });
   });
 }
-async function pickFromDrive({ folders = true } = {}) {
+async function pickFromDrive({ folders = true, foldersOnly = false } = {}) {
   await prepareDrivePicker();
   const token = await googleToken();
   const P = window.google.picker;
   return new Promise((resolve) => {
-    const view = (fn) => fn(new P.DocsView(P.ViewId.DOCS).setIncludeFolders(true).setSelectFolderEnabled(folders));
+    const view = (fn) => fn(new P.DocsView(foldersOnly ? P.ViewId.FOLDERS : P.ViewId.DOCS).setIncludeFolders(true).setSelectFolderEnabled(folders || foldersOnly));
     const b = new P.PickerBuilder()
-      .setTitle('Choose files or folders from Google Drive')
+      .setTitle(foldersOnly ? 'Choose the main folder (sign in as the team account)' : 'Choose files or folders from Google Drive')
       .setOAuthToken(token).setDeveloperKey(gPickerCfg.api_key).setOrigin(location.protocol + '//' + location.host)
-      .enableFeature(P.Feature.MULTISELECT_ENABLED).enableFeature(P.Feature.SUPPORT_DRIVES)
-      .addView(view((v) => v.setOwnedByMe(true))).addView(view((v) => v.setOwnedByMe(false))).addView(view((v) => v.setEnableDrives(true)))
+      .enableFeature(foldersOnly ? P.Feature.NAV_HIDDEN : P.Feature.MULTISELECT_ENABLED).enableFeature(P.Feature.SUPPORT_DRIVES)
+      .addView(view((v) => v.setOwnedByMe(true)));
+    if (!foldersOnly) b.addView(view((v) => v.setOwnedByMe(false))).addView(view((v) => v.setEnableDrives(true)));
+    b
       .setCallback((data) => {
         if (data.action === P.Action.PICKED) {
           resolve((data.docs || []).map((d) => ({ id: d.id, name: d.name, mimeType: d.mimeType || '', url: d.url || '', sizeBytes: d.sizeBytes ?? null })));
@@ -3267,12 +3671,13 @@ function openDriveImportModal({ where = '', website_id = '' } = {}) {
 
 /* ============================ Links ======================================= */
 // Every link the person can open, one by one, with search, filters, cards and a table.
-const LINK_SELECT = 'id,label,url,environment,version,created_at,updated_at,created_by,updated_by,asset_id,assets!inner(id,name,website_id,repository_id,is_personal,visibility,owner_id,is_archived,resource_type,created_by)';
+const LINK_SELECT = 'id,label,url,environment,version,created_at,updated_at,created_by,updated_by,asset_id,link_stats(open_count,last_opened_at),assets!inner(id,name,website_id,repository_id,is_personal,visibility,owner_id,is_archived,is_locked,resource_type,created_by)';
+const linkOpens = (l) => one(l.link_stats)?.open_count || 0;
 const LINK_LIMIT = 5000;
 const LINK_PERIODS = [['', 'Any time'], ['c7', 'Added in the last 7 days'], ['c30', 'Added in the last 30 days'], ['c90', 'Added in the last 90 days'],
   ['u7', 'Updated in the last 7 days'], ['u30', 'Updated in the last 30 days']];
 const LINK_SORTS = [['updated.desc', 'Last updated'], ['created.desc', 'Newest first'], ['created.asc', 'Oldest first'], ['label.asc', 'Name A–Z'],
-  ['asset.asc', 'Asset A–Z'], ['version.desc', 'Most changed (version)']];
+  ['asset.asc', 'Asset A–Z'], ['opens.desc', 'Most opened'], ['version.desc', 'Most changed (version)']];
 // Links saved before creators were recorded fall back to the asset's creator.
 const linkCreator = (l) => l.created_by || l.assets?.created_by || null;
 const linkUpdater = (l) => l.updated_by || linkCreator(l);
@@ -3319,7 +3724,7 @@ function linkFilter(f, { ignoreEnv = false } = {}) {
 }
 function sortLinks(list, sort) {
   const [k, dir] = sort.split('.'); const m = dir === 'asc' ? 1 : -1;
-  const val = { updated: (l) => l.updated_at, created: (l) => l.created_at, label: (l) => (l.label || '').toLowerCase(), asset: (l) => (l.assets?.name || '').toLowerCase(), version: (l) => l.version || 1 }[k];
+  const val = { updated: (l) => l.updated_at, created: (l) => l.created_at, label: (l) => (l.label || '').toLowerCase(), asset: (l) => (l.assets?.name || '').toLowerCase(), version: (l) => l.version || 1, opens: linkOpens }[k];
   return list.slice().sort((x, y) => { const a = val(x), b = val(y); return (a < b ? -1 : a > b ? 1 : 0) * m || (y.updated_at > x.updated_at ? 1 : -1); });
 }
 async function renderLinks() {
@@ -3368,7 +3773,7 @@ function drawLinkResults() {
   const envEl = $('#lk-envs');
   if (envEl) {
     envEl.innerHTML = `<button class="proj-pill ${!f.env ? 'on' : ''}" data-env="" style="--pc:var(--text)">All <span class="pill-n">${base.length}</span></button>`
-      + ENVIRONMENTS.filter(([k]) => counts[k] || f.env === k).map(([k, label]) => `<button class="proj-pill env-pill ${f.env === k ? 'on' : ''}" data-env="${k}"><span class="env ${k}">${esc(label)}</span><span class="pill-n">${counts[k] || 0}</span></button>`).join('');
+      + ENVIRONMENTS.filter(([k]) => counts[k] || f.env === k).map(([k]) => `<button class="proj-pill env-pill ${f.env === k ? 'on' : ''}" data-env="${k}">${envBadge(k)}<span class="pill-n">${counts[k] || 0}</span></button>`).join('');
     $$('[data-env]', envEl).forEach((b) => b.addEventListener('click', () => { f.env = b.dataset.env; f.limit = 60; drawLinkResults(); }));
   }
   const list = sortLinks(base.filter(linkFilter(f)), f.sort);
@@ -3394,12 +3799,13 @@ function urlParts(u) { try { const x = new URL(u); return { host: x.host.replace
 function linkCard(l) {
   const a = l.assets; const w = site(a.website_id); const href = safeUrl(l.url); const parts = urlParts(l.url);
   const changed = l.updated_at && new Date(l.updated_at) - new Date(l.created_at) > 60000;
-  return `<article class="asset-card link-card" ${href ? `data-href="${esc(href)}" tabindex="0" role="link" aria-label="Open ${esc(l.label)}"` : ''} style="--pc:${esc(w?.color || repoById(a.repository_id)?.color || '#CBD2DC')}">
-    <div class="lc-top"><span class="env ${esc(l.environment)}">${esc(envLabel(l.environment))}</span><span class="ver-chip" title="Version ${l.version || 1}: changed ${Math.max(0, (l.version || 1) - 1)} time${(l.version || 1) === 2 ? '' : 's'}">v${l.version || 1}</span>
+  return `<article class="asset-card link-card" ${href ? `data-href="${esc(href)}" data-lid="${l.id}" tabindex="0" role="link" aria-label="Open ${esc(l.label)} in a new tab"` : ''} style="--pc:${esc(w?.color || repoById(a.repository_id)?.color || '#CBD2DC')}">
+    <div class="lc-top">${envBadge(l.environment)}<span class="ver-chip" title="Version ${l.version || 1}: changed ${Math.max(0, (l.version || 1) - 1)} time${(l.version || 1) === 2 ? '' : 's'}">v${l.version || 1}</span>
+      <span class="open-chip" title="Opened ${linkOpens(l).toLocaleString()} time${linkOpens(l) === 1 ? '' : 's'}">${ico('mouse-pointer-click')}${linkOpens(l).toLocaleString()}</span>
       <div class="spacer"></div>
       <button class="btn btn-ghost btn-sm btn-icon" data-lcopy="${esc(l.url)}" title="Copy URL" aria-label="Copy URL">${ico('copy')}</button>
-      <button class="btn btn-ghost btn-sm btn-icon" data-lasset="${a.id}" title="Open asset details" aria-label="Open asset details">${ico('panel-right-open')}</button></div>
-    <div class="lc-title">${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="lc-a">${esc(l.label)}</a>` : esc(l.label)}${ico('arrow-up-right', 'class="lc-go"')}</div>
+      <button class="btn btn-ghost btn-sm btn-icon" data-lmenu="${l.id}" title="More actions" aria-label="More actions">${ico('ellipsis')}</button></div>
+    <div class="lc-title">${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="lc-a" data-track="${l.id}" data-src="links" title="Opens in a new tab">${esc(l.label)}</a>` : esc(l.label)}<span class="lc-go" title="Opens in a new tab">${ico('external-link')}</span></div>
     <div class="lc-url" title="${esc(l.url)}"><span class="lc-fav">${esc((parts.host[0] || '?').toUpperCase())}</span><span class="lc-host">${esc(parts.host)}</span><span class="lc-path">${esc(parts.rest)}</span></div>
     <button class="lc-asset" data-lasset="${a.id}" title="Open asset"><span class="dot"></span><span class="lc-asset-name">${esc(a.name)}</span><span class="muted">· ${esc(w?.name || linkSource(l))}</span></button>
     <div class="lc-meta">
@@ -3410,33 +3816,76 @@ function linkCard(l) {
   </article>`;
 }
 function linkTable(rows) {
-  return `<div class="table-wrap"><table class="tbl lk-tbl"><thead><tr><th>Name</th><th>URL</th><th>Environment</th><th class="hide-sm">Asset · project</th><th>Version</th><th class="hide-sm">Created</th><th class="hide-sm">Created by</th><th>Last updated</th><th></th></tr></thead><tbody>
-    ${rows.map((l) => { const a = l.assets; const w = site(a.website_id); const href = safeUrl(l.url); return `<tr class="click" ${href ? `data-href="${esc(href)}"` : ''} style="--pc:${esc(w?.color || '#CBD2DC')}">
+  return `<div class="table-wrap"><table class="tbl lk-tbl"><thead><tr><th>Name</th><th>URL</th><th>Environment</th><th class="hide-sm">Asset · project</th><th>Version</th><th title="Times opened">Opens</th><th class="hide-sm">Created</th><th class="hide-sm">Created by</th><th>Last updated</th><th></th></tr></thead><tbody>
+    ${rows.map((l) => { const a = l.assets; const w = site(a.website_id); const href = safeUrl(l.url); return `<tr class="click" ${href ? `data-href="${esc(href)}" data-lid="${l.id}" title="Opens in a new tab"` : ''} style="--pc:${esc(w?.color || '#CBD2DC')}">
       <td><div class="name-cell"><span class="rail" style="height:calc(22px * var(--fz))"></span><span style="font-weight:550">${esc(l.label)}</span></div></td>
-      <td class="lk-url-cell">${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="${esc(l.url)}">${esc(l.url)}</a>` : esc(l.url)}</td>
-      <td><span class="env ${esc(l.environment)}">${esc(envLabel(l.environment))}</span></td>
+      <td class="lk-url-cell">${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="${esc(l.url)} (opens in a new tab)" data-track="${l.id}" data-src="links">${esc(l.url)}${ico('external-link', 'class="nt"')}</a>` : esc(l.url)}</td>
+      <td>${envBadge(l.environment)}</td>
       <td class="hide-sm lk-asset"><button class="link-btn" data-lasset="${a.id}" title="${esc(a.name)}">${esc(a.name)}</button><div class="small muted" title="${esc([w?.name, a.repository_id || !w ? linkSource(l) : ''].filter(Boolean).join(' · '))}">${esc([w?.name, a.repository_id || !w ? linkSource(l) : ''].filter(Boolean).join(' · '))}</div></td>
       <td><span class="ver-chip">v${l.version || 1}</span></td>
+      <td class="nowrap">${linkOpens(l).toLocaleString()}</td>
       <td class="hide-sm nowrap" title="${esc(fmtDateTime(l.created_at))}">${fmtDate(l.created_at)}</td>
       <td class="hide-sm nowrap">${esc(personName(linkCreator(l)))}</td>
       <td class="nowrap" title="${esc(fmtDateTime(l.updated_at))}">${timeAgo(l.updated_at)}<div class="small muted">${esc(personName(linkUpdater(l)))}</div></td>
-      <td><div class="row" style="gap:2px;flex-wrap:nowrap"><button class="btn btn-ghost btn-sm btn-icon" data-lcopy="${esc(l.url)}" title="Copy URL" aria-label="Copy URL">${ico('copy')}</button><button class="btn btn-ghost btn-sm btn-icon" data-lasset="${a.id}" title="Open asset details" aria-label="Open asset details">${ico('panel-right-open')}</button></div></td></tr>`; }).join('')}
+      <td><div class="row" style="gap:2px;flex-wrap:nowrap"><button class="btn btn-ghost btn-sm btn-icon" data-lcopy="${esc(l.url)}" title="Copy URL" aria-label="Copy URL">${ico('copy')}</button><button class="btn btn-ghost btn-sm btn-icon" data-lmenu="${l.id}" title="More actions" aria-label="More actions">${ico('ellipsis')}</button></div></td></tr>`; }).join('')}
   </tbody></table></div>`;
 }
 function bindLinkItems(root) {
-  const open = (href) => { if (href) window.open(href, '_blank', 'noopener,noreferrer'); };
+  const open = (el) => { if (el.dataset.href) { window.open(el.dataset.href, '_blank', 'noopener,noreferrer'); trackLink(el.dataset.lid, 'links'); } };
   $$('[data-href]', root).forEach((el) => {
-    el.addEventListener('click', (e) => { if (e.target.closest('a,button')) return; open(el.dataset.href); });
-    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === el) open(el.dataset.href); });
+    el.addEventListener('click', (e) => { if (e.target.closest('a,button')) return; open(el); });
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === el) open(el); });
   });
+  $$('[data-lmenu]', root).forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); openLinkMenu(b, (S.linksAll || []).find((x) => x.id === b.dataset.lmenu)); }));
   $$('[data-lcopy]', root).forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); copyText(b.dataset.lcopy); }));
   $$('[data-lasset]', root).forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); openAssetDrawer(b.dataset.lasset); }));
+}
+function openLinkMenu(btn, l) {
+  if (!l) return;
+  const edit = canEditAsset(l.assets);
+  const p = openPopover(btn, `
+    <button class="pop-item" data-lm="asset">${ico('panel-right-open')} Open asset details</button>
+    ${isAdmin() ? `<button class="pop-item" data-lm="who">${ico('users')} Who opened it</button>` : ''}
+    ${edit ? `<button class="pop-item" data-lm="edit">${ico('pencil')} Edit link</button><div class="pop-sep"></div><button class="pop-item danger" data-lm="delete">${ico('trash-2')} Delete link</button>` : ''}`);
+  $$('[data-lm]', p).forEach((b) => b.addEventListener('click', async () => {
+    closePopover();
+    const k = b.dataset.lm;
+    if (k === 'asset') openAssetDrawer(l.assets.id);
+    else if (k === 'who') openWhoOpened({ urlId: l.id, title: l.label });
+    else if (k === 'edit') openLinkEditModal(l);
+    else if (k === 'delete') {
+      if (!(await confirmDialog({ title: 'Delete this link?', message: `<b>${esc(l.label)}</b> is removed from ${esc(l.assets.name)}. The old address stays in the asset's version history and can be restored there.`, confirmText: 'Delete link', danger: true }))) return;
+      try { await must(S.sb.from('asset_urls').delete().eq('id', l.id)); toast('Link deleted'); renderLinks(); } catch (e) { toast(errMsg(e), 'error'); }
+    }
+  }));
+}
+function openLinkEditModal(l) {
+  const m = openModal({
+    title: 'Edit link',
+    body: `<div class="stack">
+      <div class="field"><label class="req" for="le-label">Name</label><input class="input" id="le-label" maxlength="120" value="${esc(l.label)}"></div>
+      <div class="field"><label class="req" for="le-url">URL</label><input class="input" id="le-url" maxlength="2048" value="${esc(l.url)}"></div>
+      <div class="field"><label for="le-env">Link type</label><select class="select" id="le-env">${listOptions(ENVIRONMENTS, l.environment)}</select></div>
+      <div class="field"><label for="le-note">What changed? <span class="muted">(optional)</span></label><input class="input" id="le-note" maxlength="500" placeholder="e.g. QA moved to a new server"></div>
+      <p class="small muted" style="margin:0">Changing the URL, name or type saves the old value in the asset's version history and raises the link's version.</p>
+      <div id="le-err" class="err-text"></div></div>`,
+    foot: `<button class="btn" data-close>Cancel</button><button class="btn btn-primary" id="le-save" data-busy="Saving">Save link</button>`,
+  });
+  $('#le-save', m.el).addEventListener('click', (e) => busy(e.currentTarget, async () => {
+    const label = $('#le-label', m.el).value.trim(); const url = $('#le-url', m.el).value.trim();
+    if (!label) { $('#le-err', m.el).textContent = 'Enter a name.'; return; }
+    if (!/^https?:\/\/\S+$/i.test(url)) { $('#le-err', m.el).textContent = 'Enter a full address starting with https://'; return; }
+    try {
+      await must(S.sb.from('asset_urls').update({ label, url, environment: $('#le-env', m.el).value, last_change_note: $('#le-note', m.el).value.trim() || null }).eq('id', l.id));
+      m.close(); toast('Link saved'); if (S.route === 'links') renderLinks(); else refreshCurrent();
+    } catch (ex) { $('#le-err', m.el).textContent = errMsg(ex); }
+  }));
 }
 function exportLinks() {
   const f = S.lk; const list = sortLinks((S.linksAll || []).filter(linkFilter(f)), f.sort);
   const csv = toCSV(list, [['label', 'Name'], ['url', 'URL'], [(l) => envLabel(l.environment), 'Environment'], [(l) => l.version || 1, 'Version'],
     [(l) => l.assets?.name || '', 'Asset'], [(l) => site(l.assets?.website_id)?.name || '', 'Project'], [(l) => linkSource(l), 'Where'],
-    ['created_at', 'Created (UTC)'], [(l) => personName(linkCreator(l)), 'Created by'], ['updated_at', 'Last updated (UTC)'], [(l) => personName(linkUpdater(l)), 'Last updated by']]);
+    [(l) => linkOpens(l), 'Opens'], ['created_at', 'Created (UTC)'], [(l) => personName(linkCreator(l)), 'Created by'], ['updated_at', 'Last updated (UTC)'], [(l) => personName(linkUpdater(l)), 'Last updated by']]);
   downloadBlob(`links-${isoDate(new Date())}.csv`, new Blob([csv], { type: 'text/csv;charset=utf-8' }));
 }
 
@@ -3507,6 +3956,7 @@ function openRepoModal(id = null) {
       <div class="field"><label class="req" for="rm-name">Name</label><input class="input" id="rm-name" maxlength="120" value="${esc(r.name)}" placeholder="e.g. Acme Foods (client)"></div>
       <div class="field"><label for="rm-desc">Description</label><textarea class="textarea" id="rm-desc" maxlength="2000" rows="2" placeholder="What is shared here and with whom?">${esc(r.description || '')}</textarea></div>
       <div class="field"><label for="rm-color">Colour</label><div class="row wrap"><input type="color" class="color-input" id="rm-color" value="${esc(r.color)}">${REPO_COLORS.map((c) => `<button type="button" class="swatch" data-sw="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('')}</div></div>
+      <div class="field"><label>Icon</label>${iconPickerHtml('rm-icon', r.icon || 'folder-lock')}</div>
       ${id ? `<div class="notice info">${ico('info')}<div>${r.is_archived ? 'This repository is archived: only administrators can see it.' : 'Archiving hides the repository and everything in it from everyone except administrators. You can restore it later.'}</div></div>` : `<p class="small muted">Next you choose who can open it. Until then only administrators can see it.</p>`}
       <div id="rm-err" class="err-text"></div></div>`,
     foot: `${id ? `<button class="btn btn-danger" id="rm-del" style="margin-right:auto">${ico('trash-2')} Delete</button><button class="btn" id="rm-arch">${ico(r.is_archived ? 'rotate-ccw' : 'archive')} ${r.is_archived ? 'Restore' : 'Archive'}</button>` : ''}
@@ -3514,16 +3964,17 @@ function openRepoModal(id = null) {
   });
   const el = m.el;
   $$('[data-sw]', el).forEach((b) => b.addEventListener('click', () => { $('#rm-color', el).value = b.dataset.sw; }));
+  const getRepoIcon = bindIconPicker($('#rm-icon', el));
   $('#rm-save', el).addEventListener('click', (e) => busy(e.currentTarget, async () => {
     const name = $('#rm-name', el).value.trim(); if (!name) { $('#rm-err', el).textContent = 'Enter a name.'; return; }
-    const payload = { name, description: $('#rm-desc', el).value.trim() || null, color: $('#rm-color', el).value };
+    const payload = { name, description: $('#rm-desc', el).value.trim() || null, color: $('#rm-color', el).value, icon: getRepoIcon() };
     try {
       let rid = id;
       if (id) await must(S.sb.from('repositories').update(payload).eq('id', id));
       else rid = (await must(S.sb.from('repositories').insert(payload).select('id').single())).id;
       await reloadRepos(); m.close(); toast(id ? 'Repository saved' : 'Repository created');
       if (!id) { go('repo/' + rid); setTimeout(() => openRepoAccessModal(rid), 250); } else refreshCurrent();
-    } catch (ex) { $('#rm-err', el).textContent = /duplicate|unique/i.test(errMsg(ex)) ? 'A repository with this name already exists.' : errMsg(ex); }
+    } catch (ex) { $('#rm-err', el).textContent = /duplicate|unique|already exists/i.test(errMsg(ex)) ? 'A repository with this name already exists.' : errMsg(ex); }
   }));
   $('#rm-arch', el)?.addEventListener('click', (e) => busy(e.currentTarget, async () => {
     try { await must(S.sb.from('repositories').update({ is_archived: !r.is_archived }).eq('id', id)); await reloadRepos(); m.close(); toast(r.is_archived ? 'Repository restored' : 'Repository archived'); if (S.route === 'repo' && r.is_archived === false) go('repos'); else refreshCurrent(); }
@@ -3532,7 +3983,7 @@ function openRepoModal(id = null) {
   $('#rm-del', el)?.addEventListener('click', async () => {
     if (!(await confirmDialog({ title: 'Delete this repository?', message: `<b>${esc(r.name)}</b> and everyone’s access to it are removed. This only works when the repository is empty: move or delete its items first. Archiving is usually the better choice.`, confirmText: 'Delete repository', danger: true }))) return;
     try { await must(S.sb.from('repositories').delete().eq('id', id)); await reloadRepos(); m.close(); toast('Repository deleted'); go('repos', true); }
-    catch (ex) { $('#rm-err', el).textContent = /foreign key|violates/i.test(errMsg(ex)) ? 'This repository still has items. Move them to another repository or delete them first, or archive the repository instead.' : errMsg(ex); }
+    catch (ex) { $('#rm-err', el).textContent = /foreign key|violates|still in use/i.test(errMsg(ex)) ? 'This repository still has items. Move them to another repository or delete them first, or archive the repository instead.' : errMsg(ex); }
   });
 }
 async function openRepoAccessModal(repoId) {
@@ -3799,7 +4250,7 @@ async function openQuickUpload() {
     const a = assets.find((x) => x.id === $('#qu-asset', el).value);
     if (!a) { $('#qu-files-wrap', el).innerHTML = '<p class="small muted">Choose an asset first.</p>'; $('#qu-go', el).disabled = true; return; }
     const repo = a.is_personal ? 'personal' : a.repository_id ? 'repo' : 'team';
-    $('#qu-files-wrap', el).innerHTML = fileQueueWidget('qu-files', repo, a.owner_id); refreshIcons();
+    $('#qu-files-wrap', el).innerHTML = fileQueueWidget('qu-files', repo, a.owner_id, a.repository_id); refreshIcons();
     fq = bindFileQueue($('#qu-files', el)); $('#qu-go', el).disabled = !canUpload(repo, a.owner_id);
   });
   $('#qu-go', el).addEventListener('click', (e) => busy(e.currentTarget, async () => {
