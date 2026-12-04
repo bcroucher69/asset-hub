@@ -2558,18 +2558,26 @@ function bindFileRows(root, files, after) {
   }));
 }
 const VERSION_LABELS = { asset_created: 'Asset created', asset_updated: 'Details updated', url_added: 'Link added', url_updated: 'URL changed', url_removed: 'Link removed',
-  url_restored: 'URL restored', archived: 'Archived', restored: 'Restored from archive', shared_with_team: 'Shared with the team' };
-const FIELD_LABELS = { name: 'Name', description: 'Description', website_id: 'Project', category_id: 'Category', resource_type: 'Type', tags: 'Tags', notes: 'Notes', visibility: 'Visibility', is_locked: 'Locked', label: 'Label', environment: 'Environment' };
+  url_restored: 'URL restored', archived: 'Archived', restored: 'Restored from archive', shared_with_team: 'Shared with the team',
+  file_added: 'File uploaded', file_linked: 'File added from Google Drive', file_removed: 'File removed', file_renamed: 'File renamed in Drive',
+  file_deleted_in_drive: 'File deleted in Google Drive', file_restored_in_drive: 'File restored in Google Drive' };
+const FIELD_LABELS = { name: 'Name', description: 'Description', website_id: 'Project', category_id: 'Category', resource_type: 'Type', tags: 'Tags', notes: 'Notes', visibility: 'Visibility', is_locked: 'Locked', label: 'Label', environment: 'Environment',
+  status_id: 'Status', team_id: 'Team', shared_with_all: 'Visible to every team', repository_id: 'Repository', file_name: 'File name' };
 function fieldValue(k, v) {
   if (v == null || v === '') return '—';
+  if (typeof v === 'boolean') return v ? 'Yes' : 'No';
   if (k === 'website_id') return site(v)?.name || 'Removed project';
   if (k === 'category_id') return cat(v)?.name || 'Removed category';
+  if (k === 'status_id') return statusById(v)?.name || 'Removed status';
+  if (k === 'team_id') return teamById(v)?.name || 'Another team';
+  if (k === 'repository_id') return repoById(v)?.name || 'A repository';
+  if (k === 'resource_type') return typeInfo(v)[1] || String(v);
   if (Array.isArray(v)) return v.join(', ') || '—';
   return String(v);
 }
 function versionItem(v, editable) {
-  const isUrl = v.action_type.startsWith('url_');
-  const cls = isUrl ? 'url' : (v.action_type === 'archived' ? 'arch' : '');
+  const isUrl = v.action_type.startsWith('url_'); const isFile = v.action_type.startsWith('file_');
+  const cls = isUrl ? 'url' : isFile ? (/deleted|removed/.test(v.action_type) ? 'arch' : 'url') : (v.action_type === 'archived' ? 'arch' : '');
   const changes = Object.entries(v.changes || {}).filter(([k, x]) => x && typeof x === 'object' && 'from' in x && k !== 'description' && JSON.stringify(x.from) !== JSON.stringify(x.to));
   return `<div class="tl-item ${cls}">
     <div class="tl-title">${esc(VERSION_LABELS[v.action_type] || v.action_type)}${v.url_label ? ` · ${esc(v.url_label)}` : ''}</div>
