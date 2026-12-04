@@ -652,6 +652,20 @@ body{background:
 .search-trigger > span:not(.kbd){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
 .kbd{white-space:nowrap;flex:none}
 .proj-pill{flex-shrink:0}
+.team-badge{border-color:color-mix(in srgb,var(--tc) 35%,transparent);background:color-mix(in srgb,var(--tc) 10%,white);color:color-mix(in srgb,var(--tc) 70%,#14213D)}
+.team-badge svg.lucide{color:var(--tc)}
+.team-pill svg.lucide{width:calc(14px * var(--fz));height:calc(14px * var(--fz));color:var(--pc)}
+.pill-n{display:inline-flex;align-items:center;color:var(--muted)}
+.pill-n svg.lucide{width:calc(12px * var(--fz));height:calc(12px * var(--fz));color:var(--muted)}
+.team-strip{margin-bottom:6px}
+.team-card{display:flex;gap:14px;align-items:flex-start;padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);margin-bottom:10px}
+.team-card .t-ico{flex-shrink:0;width:calc(40px * var(--fz));height:calc(40px * var(--fz));border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--tc) 14%,white);color:var(--tc)}
+.team-card .t-body{flex:1;min-width:0}
+.team-card .t-name{font-weight:650;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.team-card .t-acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.lvl-chip{display:inline-flex;align-items:center;gap:4px;font-size:calc(11.5px * var(--fz));padding:2px 8px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);white-space:nowrap}
+.lvl-chip svg.lucide{width:calc(12px * var(--fz));height:calc(12px * var(--fz))}
+.team-chips{display:flex;gap:4px;flex-wrap:wrap}
 #profile-btn .avatar{background:linear-gradient(135deg,#4A7BF2,#1F44B8);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 10px -4px rgba(36,87,214,.6)}
 .notif-count{top:2px;right:2px}
 @media (max-width:560px){.topbar{gap:4px}}
@@ -694,8 +708,22 @@ body{background:
 .lk-tbl td.lk-asset > *{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
 .lk-tbl td.nowrap{white-space:nowrap}
 .lk-toolbar .select{max-width:calc(210px * var(--fz))}
-.lk-tbl .lk-url-cell a{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--accent);text-decoration:none}
-.lk-tbl .lk-url-cell a:hover{text-decoration:underline}
+.url-a{display:flex;align-items:center;gap:5px;min-width:0;max-width:100%;color:var(--accent);text-decoration:none}
+.url-a .url-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.url-a:hover .url-txt{text-decoration:underline}
+.url-a .nt{margin-left:0;opacity:.8;flex:none}
+.lc-url .lc-ext{display:grid;place-items:center;margin-left:auto;flex:none;color:var(--muted);padding:2px;border-radius:5px}
+.lc-url .lc-ext:hover{color:var(--accent);background:rgba(47,111,237,.08)}
+.lc-url .lc-ext svg.lucide{width:calc(14px * var(--fz));height:calc(14px * var(--fz))}
+.link-row .url-a{font-size:calc(12.5px * var(--fz));color:var(--muted)}
+.link-row .url-a:hover{color:var(--accent)}
+.file-chip{display:inline-flex;align-items:center;gap:4px;font-size:calc(11.5px * var(--fz));font-weight:600;padding:2px 8px;border-radius:10px;background:#EEF2FF;color:#3730A3;border:1px solid #C7D2FE;white-space:nowrap}
+.file-chip svg.lucide{width:calc(12px * var(--fz));height:calc(12px * var(--fz))}
+.lc-fav.file{background:linear-gradient(135deg,#6366F1,#3730A3)}
+.lc-fav.file svg.lucide{width:calc(12px * var(--fz));height:calc(12px * var(--fz))}
+.badge.gone{background:#FDECEA;color:#9B2C1C;border-color:#F5C2BA}
+.file-row.gone .fname{text-decoration:line-through;color:var(--muted)}
+.sync-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:calc(12.5px * var(--fz));color:var(--muted)}
 .repo-ico{display:inline-grid;place-items:center;width:calc(34px * var(--fz));height:calc(34px * var(--fz));border-radius:10px;color:#fff;flex:none;
   background:linear-gradient(135deg,color-mix(in srgb,var(--pc,#2457D6) 80%,#fff),var(--pc,#2457D6));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px -8px var(--pc,#2457D6)}
 .repo-ico svg.lucide{width:calc(18px * var(--fz));height:calc(18px * var(--fz))}
@@ -809,14 +837,14 @@ const S = {
   websites: [], categories: [], people: new Map(), favs: new Map(),
   drive: { team: null, personal: null, all: [] }, retentionDays: 30, perms: null, meetingTypes: [],
   unread: 0, channel: null, route: 'overview', routeParam: '',
-  repo: { page: 1, view: 'grid', sort: 'updated_at.desc', q: '', website: '', category: '', type: '', tag: '', creator: '' },
+  repo: { page: 1, view: 'grid', sort: 'updated_at.desc', q: '', website: '', category: '', type: '', tag: '', creator: '', team: '' },
   ws:   { page: 1, view: 'grid', sort: 'updated_at.desc', q: '', website: '', category: '', type: '', tag: '', creator: '', tab: 'assets', owner: 'me' },
-  meet: { page: 1, range: 'all', from: '', to: '', website: '', type: '', creator: '', scope: 'all' },
+  meet: { page: 1, range: 'all', from: '', to: '', website: '', type: '', creator: '', scope: 'all', team: '' },
   act:  { page: 1, action: '', rtype: '', user: '', from: '', to: '' },
   trash: { tab: 'assets' }, recent: { tab: 'recent' }, settingsTab: 'profile',
   rp:   { page: 1, view: 'grid', sort: 'updated_at.desc', q: '', website: '', category: '', type: '', tag: '', creator: '', id: '' },
   lk:   { q: '', source: '', website: '', env: '', creator: '', period: '', sort: 'updated.desc', view: 'grid', limit: 60 },
-  repos: [], myRepoAccess: new Map(), reposMissing: false,
+  repos: [], myRepoAccess: new Map(), reposMissing: false, teams: [], myTeams: new Map(),
 };
 // [key, label, icon, colour, archived]. Administrators edit these lists in Settings → Lists & icons;
 // the values below are only used until the lists load (or if the database is not updated yet).
@@ -841,10 +869,11 @@ const ICON_SET = ['folder', 'folder-open', 'folder-lock', 'archive', 'box', 'pac
   'newspaper', 'tag', 'tags', 'hash', 'at-sign', 'share-2', 'download', 'upload', 'send', 'youtube', 'instagram', 'facebook', 'linkedin', 'twitter',
   'slack', 'chrome', 'trello', 'coffee', 'utensils', 'leaf', 'sun', 'moon', 'puzzle'];
 const MEETING_TYPES = ['Internal','Planning','Weekly sync','Stand-up','Client','Review','Retrospective','Training','Other'];
-/* Feature permissions an administrator can switch on or off for Team members and Read-only users.
-   The database enforces every one of these except "Export data" (see its description). */
+/* Feature switches a super admin sets per level (Team admin, Write, Read).
+   The database enforces every one of these except "Export data" (see its description).
+   Read never adds, edits, uploads, creates notes or uses the trash. */
 const PERMISSIONS = [
-  ['team_assets_add', 'Add team assets', 'Create assets in the Team Repository. People can always edit the assets they added themselves.'],
+  ['team_assets_add', 'Add team assets', 'Create assets in their team. People can always edit the assets they added themselves.'],
   ['team_assets_edit', 'Edit any team asset', 'Change details, links and tags of assets other people added (locked assets stay admin-only).'],
   ['files_upload', 'Upload and remove team files', 'Attach files to team assets and team meeting notes in the team Google Drive.'],
   ['meeting_notes_view', 'View team meeting notes', 'See the Meeting Notes section and every team note.'],
@@ -855,12 +884,22 @@ const PERMISSIONS = [
   ['export_data', 'Export data', 'Download CSV and JSON exports. This only hides the buttons: anything a person can see, they could still copy.'],
   ['personal_workspace', 'Use My Workspace', 'Keep private assets and notes and connect their own Google Drive.'],
 ];
+const WRITE_PERMS = ['team_assets_add', 'team_assets_edit', 'files_upload', 'meeting_notes_create', 'trash_access'];
+const LEVELS = [['team_admin', 'Team admin'], ['write', 'Write'], ['read', 'Read']];
+const LEVEL_LABEL = { team_admin: 'Team admin', write: 'Write', read: 'Read' };
 const DEFAULT_PERMS = {
+  team_admin: { team_assets_add: true, team_assets_edit: true, files_upload: true, meeting_notes_view: true, meeting_notes_create: true, action_items_update: true, activity_view: true, export_data: true, personal_workspace: true, trash_access: true },
+  write: { team_assets_add: true, team_assets_edit: true, files_upload: true, meeting_notes_view: true, meeting_notes_create: true, action_items_update: true, activity_view: true, export_data: true, personal_workspace: true, trash_access: false },
+  read: { team_assets_add: false, team_assets_edit: false, files_upload: false, meeting_notes_view: true, meeting_notes_create: false, action_items_update: true, activity_view: true, export_data: true, personal_workspace: true, trash_access: false },
   member: { team_assets_add: true, team_assets_edit: true, files_upload: true, meeting_notes_view: true, meeting_notes_create: true, action_items_update: true, activity_view: true, export_data: true, personal_workspace: true, trash_access: false },
   viewer: { team_assets_add: false, team_assets_edit: false, files_upload: false, meeting_notes_view: true, meeting_notes_create: false, action_items_update: false, activity_view: true, export_data: true, personal_workspace: true, trash_access: false },
 };
-const mergePerms = (v) => ({ member: { ...DEFAULT_PERMS.member, ...(v?.member || {}) }, viewer: { ...DEFAULT_PERMS.viewer, ...(v?.viewer || {}) } });
-const ROLE_LABEL = { admin: 'Administrator', member: 'Team member', viewer: 'Read-only', guest: 'Repository only' };
+const mergePerms = (v) => {
+  const out = {};
+  ['team_admin', 'write', 'read', 'member', 'viewer'].forEach((k) => { out[k] = { ...DEFAULT_PERMS[k], ...((v && v[k]) || (k === 'write' && v?.member) || (k === 'read' && v?.viewer) || {}) }; });
+  return out;
+};
+const ROLE_LABEL = { admin: 'Super admin', member: 'Member', viewer: 'Member (old read-only)', guest: 'Repository only' };
 const PRIORITIES = [['low','Low'],['medium','Medium'],['high','High'],['urgent','Urgent']];
 const STATUSES = [['pending','Pending'],['in_progress','In progress'],['completed','Completed']];
 const ACTION_LABELS = {
@@ -875,6 +914,8 @@ const ACTION_LABELS = {
   repository_created:'Created repository', repository_updated:'Edited repository', repository_deleted:'Deleted repository',
   drive_folder_created:'Created Drive folder', drive_main_folder:'Changed the main Drive folder', file_linked:'Linked Drive files',
   repo_access_granted:'Gave access to', repo_access_changed:'Changed access to', repo_access_removed:'Removed access to',
+  team_created:'Created team', team_updated:'Edited team', team_deleted:'Deleted team', team_member_added:'Added to team',
+  team_member_changed:'Changed team access in', team_member_removed:'Removed from team', drive_synced:'Synced Google Drive',
 };
 const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
@@ -894,12 +935,32 @@ const isGuest = () => S.role === 'guest';
 const repoById = (id) => S.repos.find((r) => r.id === id);
 // 'editor', 'viewer' or null. Administrators can edit every repository. The database enforces the same rule.
 const repoAccess = (id) => (!id ? null : isAdmin() ? 'editor' : (S.myRepoAccess.get(id) || null));
-// Administrators always have every permission. Others get what Settings -> Roles & permissions allows.
-const perm = (p) => isAdmin() || !!((S.perms || mergePerms(null))[S.role]?.[p]);
+// Teams: super admins can do everything; in each team people are Team admin, Write or Read.
+// The database applies exactly the same rules (team_level / has_team_perm), so this only decides what to show.
+const teamById = (id) => (S.teams || []).find((t) => t.id === id);
+function teamLevel(id) {
+  if (!id || isGuest()) return null;
+  if (isAdmin()) return 'team_admin';
+  const t = teamById(id); if (!t || t.is_archived) return null;
+  const m = S.myTeams?.get(id); if (m) return m.is_team_admin ? 'team_admin' : m.level;
+  return t.everyone_can_view ? 'read' : null;
+}
+const levelPerm = (level, p) => !!level && !(level === 'read' && WRITE_PERMS.includes(p)) && !!(S.perms || mergePerms(null))[level]?.[p];
+const teamPerm = (id, p) => isAdmin() || levelPerm(teamLevel(id), p);
+const isTeamAdminOf = (id) => teamLevel(id) === 'team_admin';
+const isAnyTeamAdmin = () => isAdmin() || [...(S.myTeams?.values() || [])].some((m) => m.is_team_admin);
+const visibleTeams = () => (S.teams || []).filter((t) => !t.is_archived && teamLevel(t.id));
+const writableTeams = (p = 'team_assets_add') => (S.teams || []).filter((t) => !t.is_archived && teamPerm(t.id, p));
+const defaultTeamId = (p = 'team_assets_add') => { const w = writableTeams(p); return (w.find((t) => !t.is_default) || w[0])?.id || ''; };
+// Global switch: true when any of the person's teams allows it (everyone has at least Read).
+const perm = (p) => isAdmin() || (!isGuest() && (levelPerm('read', p) || [...(S.myTeams?.values() || [])].some((m) => levelPerm(m.is_team_admin ? 'team_admin' : m.level, p))));
 const canEditAsset = (a) => !!a && (isAdmin() || (a.is_personal ? a.owner_id === me()
   : a.repository_id ? (repoAccess(a.repository_id) === 'editor' && (!a.is_locked || a.created_by === me()))
-  : ((perm('team_assets_edit') || (a.created_by === me() && perm('team_assets_add'))) && (!a.is_locked || a.created_by === me()))));
-const canEditNote = (n) => !!n && (isAdmin() || (n.is_personal ? n.owner_id === me() : perm('meeting_notes_create')));
+  : isTeamAdminOf(a.team_id) || ((teamPerm(a.team_id, 'team_assets_edit') || (a.created_by === me() && teamPerm(a.team_id, 'team_assets_add'))) && (!a.is_locked || a.created_by === me()))));
+const canEditNote = (n) => !!n && (isAdmin() || (n.is_personal ? n.owner_id === me() : teamPerm(n.team_id, 'meeting_notes_create')));
+const canTrash = (x) => (x.is_personal || x.repository_id ? perm('trash_access') : teamPerm(x.team_id, 'trash_access'));
+const teamBadge = (id) => { const t = teamById(id); return t ? `<span class="badge team-badge" style="--tc:${esc(t.color)}" title="Team">${ico(t.icon || 'users')}${esc(t.name)}</span>` : ''; };
+const teamOptions = (list, current, blank = '') => (blank ? `<option value="">${blank}</option>` : '') + list.map((t) => `<option value="${t.id}" ${t.id === current ? 'selected' : ''}>${esc(t.name)}</option>`).join('');
 const site = (id) => S.websites.find((w) => w.id === id);
 const cat = (id) => S.categories.find((c) => c.id === id);
 const person = (id) => S.people.get(id);
@@ -1001,15 +1062,47 @@ setFontScale(getFontScale());
 
 /* ============================ Click ripple & motion helpers ================ */
 // Counts link opens (database function record_open). Anchors carry data-track="<link id>".
-function trackLink(id, source) {
+// Files carry data-track-file="<attachment id>". Every place that shows a count updates right after the click.
+function trackLink(id, source, kind = 'link') {
   if (!id || !S.user) return;
-  S.sb.rpc('record_open', { p_kind: 'link', p_id: id, p_source: source || 'app' }).then(() => {}, () => {});
+  S.sb.rpc('record_open', { p_kind: kind, p_id: id, p_source: source || 'app' }).then(() => refreshOpenCounts(kind, id), () => {});
 }
+const trackFile = (id, source) => trackLink(id, source, 'file');
 ['click', 'auxclick'].forEach((ev) => document.addEventListener(ev, (e) => {
   if (ev === 'auxclick' && e.button !== 1) return;
-  const a = e.target.closest && e.target.closest('a[data-track]');
-  if (a) trackLink(a.dataset.track, a.dataset.src);
+  const a = e.target.closest && e.target.closest('a[data-track],a[data-track-file]');
+  if (!a) return;
+  if (a.dataset.track) trackLink(a.dataset.track, a.dataset.src); else trackFile(a.dataset.trackFile, a.dataset.src);
 }, true));
+// Re-reads the counters of one link / file and its asset and writes them into whatever is on screen.
+async function refreshOpenCounts(kind, id, assetId = null) {
+  try {
+    if (kind === 'link') {
+      const r = await S.sb.from('link_stats').select('open_count,asset_id').eq('asset_url_id', id).maybeSingle();
+      if (r.data) {
+        assetId = r.data.asset_id; const n = r.data.open_count || 0;
+        $$(`[data-url-id="${id}"] .open-chip, [data-lid="${id}"] .open-chip`).forEach((el) => { el.lastChild.textContent = n.toLocaleString(); });
+        $$(`[data-lid="${id}"] [data-lopens]`).forEach((el) => { el.textContent = n.toLocaleString(); });
+        const l = (S.linksAll || []).find((x) => x.id === id); if (l) l.link_stats = { ...(one(l.link_stats) || {}), open_count: n };
+      }
+    } else if (kind === 'file') {
+      const r = await S.sb.from('file_stats').select('open_count,asset_id').eq('attachment_id', id).maybeSingle();
+      if (r.data) {
+        assetId = r.data.asset_id; const n = r.data.open_count || 0;
+        $$(`[data-lid="f:${id}"] .open-chip`).forEach((el) => { el.lastChild.textContent = n.toLocaleString(); });
+        $$(`[data-lid="f:${id}"] [data-lopens], [data-fopens="${id}"]`).forEach((el) => { el.textContent = n.toLocaleString(); });
+        const l = (S.linksAll || []).find((x) => x.id === 'f:' + id); if (l) l.link_stats = { ...(one(l.link_stats) || {}), open_count: n };
+      }
+    }
+    if (!assetId) return;
+    const { data: st } = await S.sb.from('asset_stats').select('*').eq('asset_id', assetId).maybeSingle();
+    if (!st) return;
+    const total = (st.link_open_count || 0) + (st.view_count || 0);
+    $$(`[data-oc="${assetId}"]`).forEach((el) => { el.lastChild.textContent = total.toLocaleString(); el.title = openTitle({ asset_stats: st }); });
+    const cached = cardAssets.get(assetId); if (cached) cached.asset_stats = st;
+    const box = $(`#dr-opens[data-aid="${assetId}"]`); if (box) box.textContent = openStatsText(st);
+  } catch { /* counters are informational */ }
+}
 const reducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const RIPPLE_TARGETS = '.btn,.icon-btn,.nav-item,.nav-proj,.proj-pill,.range-chip,.pop-item,.seg button,.settings-nav button,.stat,.li,.mtg,.drive-status,.fz-presets button';
 document.addEventListener('pointerdown', (e) => {
@@ -1217,7 +1310,7 @@ function driveFor(repository, ownerId) {
   return o === me() ? S.drive.personal : (S.drive.all.find((d) => d.connection_type === 'personal' && d.user_id === o) || null);
 }
 const driveOk = (repository, ownerId) => driveFor(repository, ownerId)?.status === 'connected';
-const canUpload = (repository, ownerId) => (repository !== 'team' || perm('files_upload')) && driveOk(repository, ownerId);
+const canUpload = (repository, ownerId, teamId = null) => (repository !== 'team' || (teamId ? teamPerm(teamId, 'files_upload') : perm('files_upload'))) && driveOk(repository, ownerId);
 
 /* ============================ Setup & auth screens ========================= */
 function renderSetup() {
@@ -1348,7 +1441,7 @@ function renderAccountGate(status) {
   $('#root').innerHTML = `<div class="auth-wrap" style="grid-template-columns:1fr"><div class="auth-main"><div class="auth-card" style="max-width:440px">
     <div class="row" style="margin-bottom:22px"><span class="brand-mark">${ico('layers')}</span><span class="brand-name">Centralized Asset Hub</span></div>
     <h2>${pending ? 'Waiting for approval' : 'Account disabled'}</h2>
-    <p class="sub">${pending ? `Your account (${esc(S.user.email)}) is registered. An administrator needs to approve it before you can see team resources. Let your administrator know you have signed up; they approve accounts in Settings → Users & roles.` : 'An administrator has disabled this account. Contact your administrator to restore access.'}</p>
+    <p class="sub">${pending ? `Your account (${esc(S.user.email)}) is registered. A super admin or the admin of your team needs to approve it and add you to a team. Let them know you have signed up; they approve accounts in Settings → Users & roles or Settings → Teams.` : 'An administrator has disabled this account. Contact your administrator to restore access.'}</p>
     <div class="row"><button class="btn btn-primary" id="gate-refresh">${ico('refresh-cw')} Check again</button><button class="btn" id="gate-out">Sign out</button></div>
   </div></div></div>`;
   refreshIcons();
@@ -1415,6 +1508,7 @@ async function bootApp(fromLogin = false) {
     handleDriveReturn();
     route();
     subscribeRealtime();
+    startDriveAutoSync();
     S.sb.rpc('generate_deadline_notifications').then(() => loadUnread());
     loadUnread();
   } catch (e) {
@@ -1448,6 +1542,17 @@ async function loadReference() {
   S.meetingTypes = Array.isArray(mt) && mt.length ? mt : MEETING_TYPES.slice();
   await loadRepos();
   await loadLists();
+  await loadTeams();
+}
+async function loadTeams() {
+  if (isGuest()) { S.teams = []; S.myTeams = new Map(); return; }
+  try {
+    const [teams, mine] = await Promise.all([
+      must(S.sb.from('teams').select('*').order('is_default', { ascending: false }).order('name')),
+      must(S.sb.from('team_members').select('team_id, level, is_team_admin').eq('user_id', me())),
+    ]);
+    S.teams = teams; S.myTeams = new Map(mine.map((m) => [m.team_id, m])); S.teamsMissing = false;
+  } catch { S.teams = []; S.myTeams = new Map(); S.teamsMissing = true; }
 }
 // Statuses, resource types and link types (Settings → Lists & icons).
 async function loadLists() {
@@ -1514,6 +1619,9 @@ function renderShell() {
         ${['overview', 'repository', 'links', 'workspace', 'meetings'].filter(navAllowed).map((k) => navItem(navByKey(k))).join('')}
         <div class="nav-sep"></div>
         ${['activity', 'favorites', 'recent', 'trash'].filter(navAllowed).map((k) => navItem(navByKey(k))).join('')}
+        ${isGuest() ? '' : `<div id="nav-teams-wrap"><div class="nav-sep"></div>
+          <div class="nav-heading"><span>Teams</span>${isAdmin() ? `<button class="btn btn-ghost btn-sm btn-icon" id="nav-add-team" title="New team" aria-label="New team">${ico('plus')}</button>` : ''}</div>
+          <div id="nav-teams"></div></div>`}
         <div id="nav-repos-wrap"><div class="nav-sep"></div>
           <div class="nav-heading"><button class="link-btn nav-heading-link" id="nav-repos-all" title="All repositories">Repositories</button>${isAdmin() ? `<button class="btn btn-ghost btn-sm btn-icon" id="nav-add-repo" title="New repository" aria-label="New repository">${ico('plus')}</button>` : ''}</div>
           <div id="nav-repos"></div></div>
@@ -1543,12 +1651,14 @@ function renderShell() {
       <main class="view" id="view"></main>
     </div></div>`;
   renderSidebarProjects();
+  renderSidebarTeams();
   renderSidebarRepos();
   renderDriveStatus();
   refreshIcons();
   $$('.nav-item').forEach((b) => b.addEventListener('click', () => { go(b.dataset.route); closeSidebar(); }));
   $('#nav-add-proj')?.addEventListener('click', () => openProjectModal());
   $('#nav-add-repo')?.addEventListener('click', () => openRepoModal());
+  $('#nav-add-team')?.addEventListener('click', () => openTeamModal());
   $('#nav-repos-all')?.addEventListener('click', () => { go('repos'); closeSidebar(); });
   $('#logout').addEventListener('click', signOut);
   $('#menu-btn').addEventListener('click', () => { $('#sidebar').classList.add('open'); $('#scrim').classList.add('on'); });
@@ -1567,6 +1677,15 @@ function renderSidebarRepos() {
   el.innerHTML = list.map((r) => `<button class="nav-proj nav-repo ${S.route === 'repo' && S.routeParam === r.id ? 'active' : ''}" data-rid="${r.id}" style="--pc:${esc(r.color)}">${ico(r.icon || 'folder-lock')}<span>${esc(r.name)}</span>${!isAdmin() && repoAccess(r.id) === 'viewer' ? `<span class="nav-ro" title="View only">${ico('eye')}</span>` : ''}</button>`).join('')
     || `<div class="small muted" style="padding:2px 10px">${S.reposMissing && isAdmin() ? 'Run the latest 01_schema.sql to enable' : 'No repositories yet'}</div>`;
   $$('[data-rid]', el).forEach((b) => b.addEventListener('click', () => { go('repo/' + b.dataset.rid); closeSidebar(); }));
+  refreshIcons();
+}
+const syncTeamNav = () => $$('[data-tid]').forEach((b) => b.classList.toggle('active', S.route === 'repository' && S.repo.team === b.dataset.tid));
+function renderSidebarTeams() {
+  const el = $('#nav-teams'); if (!el) return;
+  const list = visibleTeams();
+  el.innerHTML = list.map((t) => `<button class="nav-proj nav-repo ${S.route === 'repository' && S.repo.team === t.id ? 'active' : ''}" data-tid="${t.id}" style="--pc:${esc(t.color)}">${ico(t.icon || 'users')}<span>${esc(t.name)}</span>${teamLevel(t.id) === 'read' ? `<span class="nav-ro" title="Read only">${ico('eye')}</span>` : ''}</button>`).join('')
+    || `<div class="small muted" style="padding:2px 10px">${S.teamsMissing ? 'Run the latest 01_schema.sql to enable' : 'You are not in a team yet'}</div>`;
+  $$('[data-tid]', el).forEach((b) => b.addEventListener('click', () => { Object.assign(S.repo, { team: b.dataset.tid, page: 1 }); go('repository', true); closeSidebar(); }));
   refreshIcons();
 }
 function navItem([r, label, icon]) { return `<button class="nav-item" data-route="${r}">${ico(icon)}<span>${label}</span></button>`; }
@@ -1623,6 +1742,7 @@ function route() {
   S.routeParam = param || '';
   $$('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.route === S.route));
   $$('.nav-repo').forEach((b) => b.classList.toggle('active', S.route === 'repo' && b.dataset.rid === S.routeParam));
+  syncTeamNav();
   closePopover();
   const view = $('#view'); if (!view) return;
   view.innerHTML = loadingBlock();
@@ -1637,10 +1757,11 @@ function route() {
 function refreshCurrent() { if (!modalStack.length) route(); }
 
 /* ============================ Overview ==================================== */
-const ASSET_SELECT = 'id,name,description,website_id,category_id,repository_id,resource_type,tags,owner_id,is_personal,visibility,is_locked,is_demo,is_archived,archived_at,archived_by,created_by,updated_by,created_at,updated_at,status_id,asset_urls(count),asset_attachments(count),asset_stats(view_count,link_open_count)';
+const ASSET_SELECT = 'id,name,description,website_id,category_id,repository_id,resource_type,tags,owner_id,is_personal,visibility,is_locked,is_demo,is_archived,archived_at,archived_by,created_by,updated_by,created_at,updated_at,status_id,team_id,shared_with_all,asset_urls(count),asset_attachments(count),asset_stats(view_count,link_open_count)';
 const cnt = (x) => (Array.isArray(x) ? x[0]?.count : x?.count) || 0;
 const one = (x) => (Array.isArray(x) ? x[0] : x) || null;
 const opensOf = (a) => { const st = one(a.asset_stats); return st ? (st.link_open_count || 0) + (st.view_count || 0) : 0; };
+const openStatsText = (st) => (st ? `${(st.link_open_count || 0).toLocaleString()} link and file open${st.link_open_count === 1 ? '' : 's'} · ${(st.view_count || 0).toLocaleString()} detail view${st.view_count === 1 ? '' : 's'}${st.last_opened_at ? ' · last ' + timeAgo(st.last_opened_at) : ''}` : 'Not opened yet');
 const openTitle = (a) => { const st = one(a.asset_stats) || {}; return `Opened ${(st.link_open_count || 0).toLocaleString()} time${st.link_open_count === 1 ? '' : 's'} via its links, details viewed ${(st.view_count || 0).toLocaleString()} time${st.view_count === 1 ? '' : 's'}`; };
 
 async function renderOverview() {
@@ -1741,6 +1862,7 @@ function activityLine(l) {
 function openResource(type, id) {
   if (!id) return;
   if (type === 'repository') { go('repo/' + id); return; }
+  if (type === 'team') { if (teamById(id) && teamLevel(id)) { S.repo.team = id; S.repo.page = 1; go('repository', true); } return; }
   if (type === 'asset') openAssetDrawer(id);
   else if (type === 'meeting_note') openNoteDrawer(id);
 }
@@ -1748,6 +1870,8 @@ function openResource(type, id) {
 /* ============================ Asset cards ================================= */
 function assetBadges(a) {
   const b = [];
+  if (a.team_id && !(S.route === 'repository' && S.repo.team === a.team_id) && (visibleTeams().length > 1 || !teamById(a.team_id)?.is_default)) b.push(teamBadge(a.team_id));
+  if (a.shared_with_all) b.push(`<span class="badge" title="Visible to every team">${ico('globe')} Everyone</span>`);
   if (a.status_id && statusById(a.status_id)) b.push(statusBadge(a.status_id));
   if (a.repository_id && !(S.route === 'repo' && S.routeParam === a.repository_id)) {
     const r = repoById(a.repository_id);
@@ -1776,7 +1900,7 @@ function assetCard(a) {
     ${assetBadges(a) ? `<div class="row wrap" style="gap:5px">${assetBadges(a)}</div>` : ''}
     <div class="foot"><span class="it it-type" title="${esc(c?.name ? `${c.name} · ${t[1]}` : t[1])}" style="--tc:${esc(t[3] || '#55607A')}">${ico(t[2])}<span class="it-txt">${esc(c?.name || t[1])}</span></span>
       <span class="it" title="Links">${ico('link')}${links}</span><span class="it" title="Files">${ico('paperclip')}${files}</span>
-      <span class="it" title="${esc(openTitle(a))}">${ico('mouse-pointer-click')}${opensOf(a).toLocaleString()}</span>
+      <span class="it" data-oc="${a.id}" title="${esc(openTitle(a))}">${ico('mouse-pointer-click')}<span>${opensOf(a).toLocaleString()}</span></span>
       <span class="it" style="margin-left:auto" title="Updated ${esc(fmtDateTime(a.updated_at))}">${timeAgo(a.updated_at)}</span></div>
   </article>`;
 }
@@ -1796,7 +1920,7 @@ function bindAssetCards(root) {
 }
 function openCardMenu(btn, a) {
   if (!a) return;
-  const edit = canEditAsset(a); const trash = edit && perm('trash_access');
+  const edit = canEditAsset(a); const trash = edit && canTrash(a);
   const p = openPopover(btn, `
     <button class="pop-item" data-cm="open">${ico('panel-right-open')} Open details</button>
     ${edit ? `<button class="pop-item" data-cm="edit">${ico('pencil')} Edit</button>` : ''}
@@ -1845,7 +1969,7 @@ function bindWorkspaceTabs(root) { $$('[data-wstab]', root).forEach((b) => b.add
 
 function assetQuery(scope, f, { select = ASSET_SELECT, count = true } = {}) {
   let q = S.sb.from('assets').select(select, count ? { count: 'exact' } : undefined).eq('is_archived', false);
-  if (scope === 'team') q = q.eq('visibility', 'team').is('repository_id', null);
+  if (scope === 'team') { q = q.eq('visibility', 'team').is('repository_id', null); if (f.team) q = q.eq('team_id', f.team); }
   else if (scope === 'repo') q = q.eq('repository_id', f.id);
   else if (isAdmin() && f.owner === 'all') q = q.eq('is_personal', true);   // administrators: every user's personal items
   else q = q.eq('is_personal', true).eq('owner_id', me());
@@ -1874,17 +1998,21 @@ async function renderAssetBrowser(scope) {
   const allPrivate = scope === 'personal' && isAdmin() && f.owner === 'all';
   const activeProj = site(f.website);
   const creators = [...S.people.values()].filter((p) => p.status === 'active').sort((a, b) => (a.full_name || a.email).localeCompare(b.full_name || b.email));
-  const canAdd = scope === 'personal' ? perm('personal_workspace') : scope === 'repo' ? repoAccess(f.id) === 'editor' : perm('team_assets_add');
+  if (scope === 'team' && f.team && !teamLevel(f.team)) f.team = '';
+  if (scope === 'team') syncTeamNav();
+  const activeTeam = scope === 'team' ? teamById(f.team) : null;
+  const canAdd = scope === 'personal' ? perm('personal_workspace') : scope === 'repo' ? repoAccess(f.id) === 'editor' : (f.team ? teamPerm(f.team, 'team_assets_add') : writableTeams().length > 0);
   const access = scope === 'repo' ? repoAccess(f.id) : null;
-  const heading = scope === 'repo' ? esc(R?.name || 'Repository') : scope === 'team' ? (activeProj ? esc(activeProj.name) : 'Team Repository') : allPrivate ? 'All users’ personal items' : 'My Workspace';
+  const heading = scope === 'repo' ? esc(R?.name || 'Repository') : scope === 'team' ? (activeProj ? esc(activeProj.name) + (activeTeam ? ` <span class="muted" style="font-weight:500">· ${esc(activeTeam.name)}</span>` : '') : activeTeam ? esc(activeTeam.name) : 'Team Repository') : allPrivate ? 'All users’ personal items' : 'My Workspace';
   const lead = scope === 'repo' ? (R?.description ? esc(R.description) : 'Shared only with the people an administrator gave access to.')
-    : scope === 'team' ? (activeProj?.description ? esc(activeProj.description) : 'Shared websites, links, documents and design files for the whole team.')
+    : scope === 'team' ? (activeProj?.description ? esc(activeProj.description) : activeTeam ? (esc(activeTeam.description || '') || `Items of the ${esc(activeTeam.name)} team.`) + ` <span class="badge ${teamLevel(activeTeam.id) === 'read' ? '' : 'green'}">${esc(LEVEL_LABEL[teamLevel(activeTeam.id)] || '')}</span>` : 'Websites, links, documents and design files of the teams you belong to.')
     : allPrivate ? 'Administrator view: every user’s personal assets, private and shared.' : 'Private to you (administrators can also see it). Share any single asset with the team when it is ready.';
   view.innerHTML = `
     ${scope === 'personal' ? workspaceTabs('assets') : ''}
     <div class="page-head"><div><h1 ${scope === 'repo' ? `style="display:flex;align-items:center;gap:10px"` : ''}>${scope === 'repo' ? `<span class="repo-ico" style="--pc:${esc(R?.color || '#2457D6')}">${ico('folder-lock')}</span>` : ''}${heading}</h1>
       <p>${lead}${scope === 'repo' ? ` <span class="badge ${access === 'editor' ? 'green' : ''}" style="margin-left:4px">${ico(access === 'editor' ? 'pencil' : 'eye')} ${isAdmin() ? 'Administrator' : access === 'editor' ? 'You can edit' : 'View only'}</span>` : ''}</p></div>
       <div class="row">${scope === 'repo' && isAdmin() ? `<button class="btn" id="ab-access">${ico('user-plus')} Manage access</button><button class="btn" id="ab-editrepo">${ico('pencil')} Edit</button>` : ''}${perm('export_data') ? `<button class="btn" id="ab-export">${ico('file-down')} Export CSV</button>` : ''}${canAdd && (scope !== 'team' || perm('files_upload')) ? `<button class="btn gd-btn" id="ab-gdrive" title="Turn files or folders from Google Drive into ${scope === 'repo' ? 'items' : 'assets'}">${gdLogo()} Import from Drive</button>` : ''}${canAdd ? `<button class="btn btn-primary" id="ab-add">${ico('plus')} ${scope === 'team' ? 'Add asset' : scope === 'repo' ? 'Add item' : 'Add personal asset'}</button>` : ''}</div></div>
+    ${scope === 'team' && visibleTeams().length > 1 ? `<div class="proj-strip team-strip"><button class="proj-pill ${!f.team ? 'on' : ''}" data-team="" style="--pc:var(--text)">${ico('layers')} All my teams</button>${visibleTeams().map((t) => `<button class="proj-pill team-pill ${f.team === t.id ? 'on' : ''}" data-team="${t.id}" style="--pc:${esc(t.color)}">${ico(t.icon || 'users')}${esc(t.name)}${teamLevel(t.id) === 'read' ? `<span class="pill-n" title="Read only">${ico('eye')}</span>` : teamLevel(t.id) === 'team_admin' && !isAdmin() ? `<span class="pill-n" title="You are a team admin">${ico('shield')}</span>` : ''}</button>`).join('')}</div>` : ''}
     ${scope === 'team' ? `<div class="proj-strip"><button class="proj-pill ${!f.website ? 'on' : ''}" data-proj="" style="--pc:var(--text)">All projects</button>${projects.map((w) => `<button class="proj-pill ${f.website === w.id ? 'on' : ''}" data-proj="${w.id}" style="--pc:${esc(w.color)}"><span class="dot"></span>${esc(w.name)}</button>`).join('')}</div>` : ''}
     <div class="toolbar">
       <div class="search">${ico('search')}<input class="input" id="ab-q" placeholder="Filter by name, description or notes" value="${esc(f.q)}" aria-label="Filter assets"></div>
@@ -1916,8 +2044,9 @@ async function renderAssetBrowser(scope) {
   $('#ab-proj')?.addEventListener('change', (e) => set('website', e.target.value));
   $('#ab-owner')?.addEventListener('change', (e) => set('owner', e.target.value));
   $$('[data-proj]', view).forEach((b) => b.addEventListener('click', () => set('website', b.dataset.proj)));
+  $$('[data-team]', view).forEach((b) => b.addEventListener('click', () => set('team', b.dataset.team)));
   $$('[data-v]', view).forEach((b) => b.addEventListener('click', () => { f.view = b.dataset.v; renderAssetBrowser(scope); }));
-  $('#ab-add')?.addEventListener('click', () => openAssetModal(null, scope, { website_id: f.website && f.website !== 'none' ? f.website : '', repository_id: scope === 'repo' ? f.id : null }));
+  $('#ab-add')?.addEventListener('click', () => openAssetModal(null, scope, { website_id: f.website && f.website !== 'none' ? f.website : '', repository_id: scope === 'repo' ? f.id : null, team_id: scope === 'team' ? f.team : '' }));
   $('#ab-add2')?.addEventListener('click', () => openAssetModal(null, scope, { repository_id: scope === 'repo' ? f.id : null }));
   $('#ab-access')?.addEventListener('click', () => openRepoAccessModal(f.id));
   $('#ab-gdrive')?.addEventListener('click', () => openDriveImportModal({ where: scope === 'repo' ? 'repo:' + f.id : scope, website_id: f.website && f.website !== 'none' ? f.website : '' }));
@@ -1935,7 +2064,7 @@ function assetTable(rows) {
     ${rows.map((a) => { const w = site(a.website_id); return `<tr class="click" data-asset="${a.id}" style="--pc:${esc(w?.color || '#CBD2DC')}">
       <td><div class="name-cell"><span class="rail" style="height:calc(22px * var(--fz))"></span><span>${esc(a.name)}</span>${assetBadges(a)}</div></td>
       <td><span class="proj"><span class="dot"></span><span>${esc(w?.name || '—')}</span></span></td>
-      <td>${esc(cat(a.category_id)?.name || typeInfo(a.resource_type)[1])}</td><td class="hide-sm">${cnt(a.asset_urls)}</td><td class="hide-sm">${cnt(a.asset_attachments)}</td><td class="hide-sm" title="${esc(openTitle(a))}">${opensOf(a).toLocaleString()}</td>
+      <td>${esc(cat(a.category_id)?.name || typeInfo(a.resource_type)[1])}</td><td class="hide-sm">${cnt(a.asset_urls)}</td><td class="hide-sm">${cnt(a.asset_attachments)}</td><td class="hide-sm" data-oc="${a.id}" title="${esc(openTitle(a))}"><span>${opensOf(a).toLocaleString()}</span></td>
       <td class="hide-sm">${esc(personName(a.created_by))}</td><td title="${esc(fmtDateTime(a.updated_at))}">${timeAgo(a.updated_at)}</td><td><div class="row" style="gap:2px;flex-wrap:nowrap">${favButton(a.id)}${cardMenuButton(a)}</div></td></tr>`; }).join('')}
   </tbody></table></div>`;
 }
@@ -1993,9 +2122,9 @@ function bindChipInput(el, { lower = false, max = 30 } = {}) {
   return { get: () => { if (input.value.trim()) add(input.value); return [...values]; } };
 }
 
-function fileQueueWidget(id, repository, ownerId, repositoryId = null) {
-  if (repository === 'team' && !perm('files_upload')) {
-    return `<div id="${id}"><div class="notice info">${ico('lock')}<div>Your role cannot upload files to team items. Ask an administrator if you need this.</div></div></div>`;
+function fileQueueWidget(id, repository, ownerId, repositoryId = null, teamId = null) {
+  if (repository === 'team' && !(teamId ? teamPerm(teamId, 'files_upload') : perm('files_upload'))) {
+    return `<div id="${id}"><div class="notice info">${ico('lock')}<div>Your access to this team does not include uploading files. Ask a team admin if you need it.</div></div></div>`;
   }
   const other = repository === 'personal' && ownerId && ownerId !== me();
   const ok = driveOk(repository, ownerId);
@@ -2125,7 +2254,7 @@ async function openAssetModal(assetId = null, scope = 'team', defaults = {}) {
     scope = a.repository_id ? 'repo' : a.is_personal ? 'personal' : 'team';
     if (!canEditAsset(a)) { toast('You do not have permission to edit this asset', 'error'); return; }
   } else if (scope === 'repo' && repoAccess(defaults.repository_id) !== 'editor') { toast('You can view this repository but not add to it.', 'error'); return; }
-  else if (scope === 'team' && !perm('team_assets_add')) { scope = 'personal'; }
+  else if (scope === 'team' && !writableTeams().length) { scope = 'personal'; }
   if (!a && scope === 'personal' && !perm('personal_workspace')) { toast('Your role cannot add assets. Ask an administrator.', 'error'); return; }
   const repoId = a?.repository_id || (scope === 'repo' ? defaults.repository_id : null) || null;
   const R = repoById(repoId);
@@ -2133,6 +2262,8 @@ async function openAssetModal(assetId = null, scope = 'team', defaults = {}) {
   const projects = S.websites.filter((w) => !w.is_archived || w.id === a?.website_id);
   const cats = S.categories.filter((c) => (!c.is_archived || c.id === a?.category_id) && (scope !== 'personal' ? !c.owner_id : (!c.owner_id || c.owner_id === me())));
   const repoChoices = S.repos.filter((r) => !r.is_archived || r.id === repoId);
+  const teamChoices = (S.teams || []).filter((t) => (!t.is_archived && teamPerm(t.id, 'team_assets_add')) || t.id === a?.team_id);
+  const curTeam = a?.team_id || (teamChoices.some((t) => t.id === defaults.team_id) ? defaults.team_id : '') || defaultTeamId();
   const v = a || { name: '', description: '', website_id: defaults.website_id || '', category_id: '', resource_type: 'link', tags: [], notes: '', visibility: scope === 'team' ? 'team' : 'private', is_locked: false,
     status_id: (S.statuses || []).find((x) => x.is_default && !x.is_archived)?.id || '' };
   if (!urls.length && !a) urls = [{ label: 'Website', url: '', environment: 'production' }];
@@ -2160,13 +2291,15 @@ async function openAssetModal(assetId = null, scope = 'team', defaults = {}) {
         <button type="button" class="btn btn-sm" id="af-addurl">${ico('plus')} Add another link</button>
         <p class="hint small muted" style="margin-top:8px">Group every environment of one website here: production, QA, admin panel, design file and documentation.</p>
       </div>
-      <div class="form-section"><h3>${ico('paperclip')} Attachments</h3>${fileQueueWidget('af-files', repoType, a?.owner_id, repoId)}</div>
+      <div class="form-section"><h3>${ico('paperclip')} Attachments</h3>${fileQueueWidget('af-files', repoType, a?.owner_id, repoId, curTeam)}</div>
       <div class="form-section stack">
         <div class="field"><label for="af-notes">Notes</label><textarea class="textarea" id="af-notes" maxlength="10000" rows="3" placeholder="Anything the team should know: access process, owners, caveats. Do not store passwords here.">${esc(v.notes || '')}</textarea></div>
         ${scope === 'personal' ? `<div class="field"><label>Visibility</label><div class="seg" id="af-vis"><button type="button" data-vis="private" class="${v.visibility === 'private' ? 'on' : ''}">${ico('lock')} Only me</button><button type="button" data-vis="team" class="${v.visibility === 'team' ? 'on' : ''}">${ico('users')} Share with team</button></div><span class="hint">Shared personal assets appear in the Team Repository but stay editable only by you.</span></div>`
-          : `<div class="field"><label${isAdmin() ? ' for="af-repo"' : ''}>Where it lives</label>
-              ${isAdmin() && !S.reposMissing ? `<select class="select" id="af-repo"><option value="">Team Repository (everyone on the team)</option>${repoChoices.map((r) => `<option value="${r.id}" ${repoId === r.id ? 'selected' : ''}>${esc(r.name)} (only people with access)</option>`).join('')}</select>` : ''}
-              <div class="row small muted" id="af-where" style="margin-top:6px">${scope === 'repo' ? `${ico('folder-lock')} Visible only to administrators and people with access to ${esc(R?.name || 'this repository')}.` : `${ico('users')} Visible to everyone on the team.`}</div>
+          : `<div class="field"><label for="${scope === 'repo' && !isAdmin() ? '' : 'af-team'}">Where it lives</label>
+              ${scope !== 'repo' || isAdmin() ? `<div id="af-team-wrap" ${scope === 'repo' ? 'hidden' : ''}><div class="row wrap" style="gap:8px"><select class="select" id="af-team" style="max-width:260px" aria-label="Team">${teamOptions(teamChoices, curTeam)}</select>
+                <label class="checkbox"><input type="checkbox" id="af-shared" ${v.shared_with_all ? 'checked' : ''}> Also visible to every team</label></div></div>` : ''}
+              ${isAdmin() && !S.reposMissing ? `<select class="select" id="af-repo" style="margin-top:8px"><option value="">Not in a client repository</option>${repoChoices.map((r) => `<option value="${r.id}" ${repoId === r.id ? 'selected' : ''}>${esc(r.name)} (only people with access)</option>`).join('')}</select>` : ''}
+              <div class="row small muted" id="af-where" style="margin-top:6px">${scope === 'repo' ? `${ico('folder-lock')} Visible only to administrators and people with access to ${esc(R?.name || 'this repository')}.` : `${ico('users')} Visible to the members of the chosen team${teamById(curTeam)?.everyone_can_view ? ' (this team is open to everyone)' : ''}.`}</div>
               ${isAdmin() ? `<label class="checkbox" style="margin-top:6px"><input type="checkbox" id="af-lock" ${v.is_locked ? 'checked' : ''}> Lock: only administrators and the creator can edit</label>` : ''}</div>`}
         ${a ? `<div class="field"><label for="af-change">What changed?</label><input class="input" id="af-change" maxlength="500" placeholder="Optional. Saved in the version history."></div>` : ''}
       </div>
@@ -2176,7 +2309,12 @@ async function openAssetModal(assetId = null, scope = 'team', defaults = {}) {
   });
   const el = m.el;
   const tags = bindChipInput($('#af-tags', el), { lower: true });
+  $('#af-team', el)?.addEventListener('change', (e) => {
+    const t = teamById(e.target.value);
+    $('#af-where', el).innerHTML = `${ico('users')} Visible to the members of ${esc(t?.name || 'the team')}${t?.everyone_can_view ? ' (open to everyone)' : ''}.`; refreshIcons();
+  });
   $('#af-repo', el)?.addEventListener('change', (e) => {
+    if ($('#af-team-wrap', el)) $('#af-team-wrap', el).hidden = !!e.target.value;
     fq.folder?.reset?.();
     const fpRow = $('#af-files [data-fp]', el); if (fpRow) fpRow.hidden = (e.target.value || null) !== (repoId || null);
     const r = repoById(e.target.value);
@@ -2211,6 +2349,7 @@ async function openAssetModal(assetId = null, scope = 'team', defaults = {}) {
     if (scope === 'personal') payload.visibility = vis;
     if (scope !== 'personal' && isAdmin() && $('#af-lock', el)) payload.is_locked = $('#af-lock', el).checked;
     if (scope !== 'personal') payload.repository_id = isAdmin() && $('#af-repo', el) ? ($('#af-repo', el).value || null) : repoId;
+    if (scope !== 'personal' && !payload.repository_id && $('#af-team', el)) { payload.team_id = $('#af-team', el).value || null; payload.shared_with_all = $('#af-shared', el).checked; }
     try {
       let id = a?.id;
       if (!a) {
@@ -2254,7 +2393,7 @@ async function openAssetDrawer(id) {
       must(S.sb.from('assets').select('*').eq('id', id).maybeSingle()),
       S.sb.from('asset_urls').select('*, link_stats(open_count,last_opened_at)').eq('asset_id', id).order('sort_order').order('created_at')
         .then((r) => (r.error ? must(S.sb.from('asset_urls').select('*').eq('asset_id', id).order('sort_order').order('created_at')) : r.data)),
-      must(S.sb.from('asset_attachments').select('*').eq('asset_id', id).order('created_at', { ascending: false })),
+      must(S.sb.from('asset_attachments').select('*, file_stats(open_count)').eq('asset_id', id).order('created_at', { ascending: false })),
       must(S.sb.from('asset_versions').select('*').eq('asset_id', id).order('created_at', { ascending: false }).limit(50)),
     ]);
   } catch (e) { d.innerHTML = `<div class="drawer-body">${emptyState('circle-alert', 'Could not open this asset', errMsg(e))}</div>`; refreshIcons(); return; }
@@ -2288,15 +2427,16 @@ async function openAssetDrawer(id) {
         <div id="dr-urls">${urls.length ? urls.map((u) => linkRow(u, editable && !a.is_archived)).join('') : `<p class="small muted">No links yet.</p>`}</div></div>
       <div class="dsec"><div class="dsec-head"><h3>${ico('paperclip')} Files <span class="n">${files.length}</span></h3></div>
         ${files.length ? files.map((f) => fileRow(f, editable)).join('') : `<p class="small muted" style="margin-bottom:10px">No files attached.</p>`}
-        ${editable && !a.is_archived ? `<div style="margin-top:10px">${fileQueueWidget('dr-files', repoType, a.owner_id, a.repository_id)}<div class="row wrap" style="margin-top:8px"><button class="btn btn-sm btn-primary" id="dr-upload" style="display:none">${ico('upload')} Upload attachment</button>${canLinkDrive(a) ? `<button class="btn btn-sm gd-btn" id="dr-gdrive" title="Pick files or folders that are already in Google Drive">${gdLogo()} Add from Google Drive</button>` : ''}</div></div>` : ''}</div>
+        ${editable && !a.is_archived ? `<div style="margin-top:10px">${fileQueueWidget('dr-files', repoType, a.owner_id, a.repository_id, a.team_id)}<div class="row wrap" style="margin-top:8px"><button class="btn btn-sm btn-primary" id="dr-upload" style="display:none">${ico('upload')} Upload attachment</button>${canLinkDrive(a) ? `<button class="btn btn-sm gd-btn" id="dr-gdrive" title="Pick files or folders that are already in Google Drive">${gdLogo()} Add from Google Drive</button>` : ''}</div></div>` : ''}</div>
       ${a.tags?.length ? `<div class="dsec"><div class="dsec-head"><h3>${ico('tags')} Tags</h3></div><div class="tags">${a.tags.map((x) => `<span class="tag">#${esc(x)}</span>`).join('')}</div></div>` : ''}
       ${a.notes ? `<div class="dsec"><div class="dsec-head"><h3>${ico('sticky-note')} Notes</h3></div><p class="prose" style="white-space:pre-wrap">${esc(a.notes)}</p></div>` : ''}
       <div class="dsec"><div class="dsec-head"><h3>${ico('info')} Details</h3></div><dl class="kv">
         <dt>Created by</dt><dd>${esc(personName(a.created_by))}</dd><dt>Created</dt><dd>${fmtDateTime(a.created_at)}</dd>
         <dt>Last updated by</dt><dd>${esc(personName(a.updated_by || a.created_by))}</dd><dt>Last updated</dt><dd>${fmtDateTime(a.updated_at)}</dd>
+        ${a.team_id ? `<dt>Team</dt><dd>${teamBadge(a.team_id) || '—'}${a.shared_with_all ? ' · visible to every team' : ''}</dd>` : ''}
         ${a.status_id && statusById(a.status_id) ? `<dt>Status</dt><dd>${statusBadge(a.status_id)}</dd>` : ''}
-        <dt>Opened</dt><dd><span id="dr-opens">…</span>${isAdmin() ? ` <button class="link-btn" id="dr-who">See who</button>` : ''}</dd>
-        <dt>Visibility</dt><dd>${a.repository_id ? `Repository “${esc(R?.name || 'unknown')}”: administrators and people given access` : a.visibility === 'team' ? (a.is_personal ? 'Shared with team from a personal workspace' : 'Team') : 'Private (only you)'}</dd>
+        <dt>Opened</dt><dd><span id="dr-opens" data-aid="${a.id}">…</span>${isAdmin() ? ` <button class="link-btn" id="dr-who">See who</button>` : ''}</dd>
+        <dt>Visibility</dt><dd>${a.repository_id ? `Repository “${esc(R?.name || 'unknown')}”: administrators and people given access` : a.visibility === 'team' ? (a.is_personal ? 'Shared from a personal workspace' : a.shared_with_all ? 'Every team' : `Members of ${esc(teamById(a.team_id)?.name || 'the team')}`) : 'Private (only you)'}</dd>
         ${a.is_archived ? `<dt>Archived</dt><dd>${fmtDateTime(a.archived_at)} by ${esc(personName(a.archived_by))}</dd>` : ''}
       </dl></div>
       <div class="dsec"><div class="dsec-head"><h3>${ico('history')} Version history <span class="n">${versions.length}${versions.length === 50 ? '+' : ''}</span></h3></div>
@@ -2306,7 +2446,7 @@ async function openAssetDrawer(id) {
   $('#dr-x', d).onclick = () => closeDrawer();
   S.sb.from('asset_stats').select('*').eq('asset_id', id).maybeSingle().then(({ data: st }) => {
     const box = $('#dr-opens', d); if (!box) return;
-    box.textContent = st ? `${(st.link_open_count || 0).toLocaleString()} link open${st.link_open_count === 1 ? '' : 's'} · ${(st.view_count || 0).toLocaleString()} detail view${st.view_count === 1 ? '' : 's'}${st.last_opened_at ? ' · last ' + timeAgo(st.last_opened_at) : ''}` : 'Not opened yet';
+    box.textContent = openStatsText(st);
   });
   $('#dr-who', d)?.addEventListener('click', () => openWhoOpened({ assetId: id, title: a.name }));
   $('#dr-repo', d)?.addEventListener('click', () => { closeDrawer(); go('repo/' + a.repository_id); });
@@ -2359,7 +2499,7 @@ function linkRow(u, editable) {
   const href = safeUrl(u.url); const opens = one(u.link_stats)?.open_count || 0;
   return `<div class="link-row" data-url-id="${u.id}">${envBadge(u.environment)}
     <div class="txt"><div class="lbl">${href ? `<a class="lbl-a" href="${esc(href)}" target="_blank" rel="noopener noreferrer" data-track="${u.id}" data-src="drawer" title="Opens in a new tab">${esc(u.label)}${ico('external-link', 'class="nt"')}</a>` : esc(u.label)}${u.version ? ` <span class="ver-chip" title="Version ${u.version}">v${u.version}</span>` : ''}
-      <button class="open-chip" ${isAdmin() ? `data-who-url="${u.id}" title="See who opened it"` : 'disabled title="Times opened"'}>${ico('mouse-pointer-click')}${opens.toLocaleString()}</button></div><div class="url" title="${esc(u.url)}">${esc(u.url)}</div></div>
+      <button class="open-chip" ${isAdmin() ? `data-who-url="${u.id}" title="See who opened it"` : 'disabled title="Times opened"'}>${ico('mouse-pointer-click')}<span>${opens.toLocaleString()}</span></button></div><div class="url" title="${esc(u.url)}">${href ? `<a class="url-a" href="${esc(href)}" target="_blank" rel="noopener noreferrer" data-track="${u.id}" data-src="drawer"><span class="url-txt">${esc(u.url)}</span>${ico('external-link', 'class="nt"')}</a>` : esc(u.url)}</div></div>
     <div class="acts"><button class="btn btn-ghost btn-sm btn-icon" data-copy="${esc(u.url)}" title="Copy URL" aria-label="Copy URL">${ico('copy')}</button>
       ${href ? `<a class="btn btn-ghost btn-sm btn-icon" href="${esc(href)}" target="_blank" rel="noopener noreferrer" data-track="${u.id}" data-src="drawer" title="Open in a new tab" aria-label="Open in a new tab">${ico('external-link')}</a>` : ''}
       ${editable ? `<button class="btn btn-ghost btn-sm btn-icon" data-editurl="${u.id}" title="Update URL" aria-label="Update URL">${ico('pencil')}</button>
@@ -2401,15 +2541,15 @@ function editLinkInline(d, a, u) {
   });
 }
 function fileRow(f, editable) {
-  const linked = f.source === 'drive_link';
-  return `<div class="file-row ${linked ? 'linked' : ''}"><span class="file-ico">${ico(fileIcon(f.mime_type || ''))}</span><div class="txt"><div class="fname" title="${esc(f.file_name)}">${esc(f.file_name)}</div>
-    <div class="fmeta">${f.file_size ? fmtBytes(f.file_size) + ' · ' : ''}${esc(personName(f.uploaded_by))} · ${fmtDate(f.created_at)} · ${linked ? `<span class="gd-tag">${ico('link-2')} Linked from Google Drive</span>` : f.repository === 'team' ? 'Team Drive' : 'Personal Drive'}${f.sync_status === 'failed' ? ` · <span class="err-text">${esc(f.sync_error || 'Sync failed')}</span>` : ''}</div></div>
-    ${linked ? '' : `<button class="btn btn-ghost btn-sm btn-icon" data-dl="${f.id}" title="Download" aria-label="Download">${ico('download')}</button>`}
-    ${f.drive_url && safeUrl(f.drive_url) ? `<a class="btn btn-ghost btn-sm btn-icon" href="${esc(safeUrl(f.drive_url))}" target="_blank" rel="noopener noreferrer" title="Open in Google Drive (needs access to the file in Drive)" aria-label="Open in Google Drive">${ico('external-link')}</a>` : ''}
+  const linked = f.source === 'drive_link'; const gone = !!f.drive_deleted_at; const opens = one(f.file_stats)?.open_count || 0;
+  return `<div class="file-row ${linked ? 'linked' : ''} ${gone ? 'gone' : ''}"><span class="file-ico">${ico(fileIcon(f.mime_type || ''))}</span><div class="txt"><div class="fname" title="${esc(f.file_name)}">${esc(f.file_name)}</div>
+    <div class="fmeta">${gone ? `<span class="badge gone" title="Found missing or in the trash during the last Google Drive sync on ${esc(fmtDateTime(f.drive_deleted_at))}">${ico('cloud-off')} Deleted in Drive</span> · ` : ''}${f.file_size ? fmtBytes(f.file_size) + ' · ' : ''}${esc(personName(f.uploaded_by))} · ${fmtDate(f.created_at)} · ${linked ? `<span class="gd-tag">${ico('link-2')} Linked from Google Drive</span>` : f.repository === 'team' ? 'Team Drive' : 'Personal Drive'}${f.sync_status === 'failed' ? ` · <span class="err-text">${esc(f.sync_error || 'Sync failed')}</span>` : ''} · <span title="Times opened">${ico('mouse-pointer-click', 'style="width:calc(11px * var(--fz));height:calc(11px * var(--fz));vertical-align:-1px"')} <span data-fopens="${f.id}">${opens.toLocaleString()}</span></span></div></div>
+    ${linked || gone ? '' : `<button class="btn btn-ghost btn-sm btn-icon" data-dl="${f.id}" title="Download" aria-label="Download">${ico('download')}</button>`}
+    ${f.drive_url && safeUrl(f.drive_url) && !gone ? `<a class="btn btn-ghost btn-sm btn-icon" href="${esc(safeUrl(f.drive_url))}" target="_blank" rel="noopener noreferrer" data-track-file="${f.id}" data-src="drawer" title="Open in Google Drive (needs access to the file in Drive)" aria-label="Open in Google Drive">${ico('external-link')}</a>` : ''}
     ${editable ? `<button class="btn btn-ghost btn-sm btn-icon" data-rmfile="${f.id}" title="Remove file" aria-label="Remove file">${ico('trash-2')}</button>` : ''}</div>`;
 }
 function bindFileRows(root, files, after) {
-  $$('[data-dl]', root).forEach((b) => b.addEventListener('click', () => downloadAttachment(files.find((f) => f.id === b.dataset.dl), b)));
+  $$('[data-dl]', root).forEach((b) => b.addEventListener('click', () => { downloadAttachment(files.find((f) => f.id === b.dataset.dl), b); trackFile(b.dataset.dl, 'download'); }));
   $$('[data-rmfile]', root).forEach((b) => b.addEventListener('click', async () => {
     const f = files.find((x) => x.id === b.dataset.rmfile);
     const linked = f.source === 'drive_link';
@@ -2499,7 +2639,8 @@ function rangeDates(range) {
 async function renderMeetings(scope = 'all') {
   const f = S.meet; const view = $('#view');
   const size = 20;
-  let q = S.sb.from('meeting_notes').select('id,title,meeting_date,meeting_time,meeting_type,website_id,participants,visibility,is_personal,owner_id,sync_status,sync_error,last_synced_at,created_by,is_demo,meeting_action_items(status)', { count: 'exact' }).eq('is_archived', false);
+  let q = S.sb.from('meeting_notes').select('id,title,meeting_date,meeting_time,meeting_type,website_id,participants,visibility,is_personal,owner_id,sync_status,sync_error,last_synced_at,created_by,is_demo,team_id,meeting_action_items(status)', { count: 'exact' }).eq('is_archived', false);
+  if (scope !== 'personal' && f.team) q = q.eq('team_id', f.team);
   if (scope === 'personal') q = q.eq('is_personal', true).eq('owner_id', me());
   else if (f.scope === 'team') q = q.eq('visibility', 'team');
   else if (f.scope === 'private') q = q.eq('visibility', 'private');
@@ -2513,7 +2654,7 @@ async function renderMeetings(scope = 'all') {
   const { data, count } = await mustCount(q);
   const pages = Math.max(1, Math.ceil(count / size));
   const people = [...S.people.values()].filter((p) => p.status === 'active');
-  const canCreate = scope === 'personal' ? perm('personal_workspace') : (perm('meeting_notes_create') || perm('personal_workspace'));
+  const canCreate = scope === 'personal' ? perm('personal_workspace') : (writableTeams('meeting_notes_create').length > 0 || perm('personal_workspace'));
   view.innerHTML = `
     ${scope === 'personal' ? workspaceTabs('notes') : ''}
     <div class="page-head"><div><h1>${scope === 'personal' ? 'My personal notes' : 'Meeting Notes'}</h1><p>${scope === 'personal' ? 'Notes that belong to your personal workspace. Private unless you share one. Saved to your own Google Drive when connected.' : 'Agendas, discussions, decisions and action items, newest first. Each note is saved as a Google Doc.'}</p></div>
@@ -2523,6 +2664,7 @@ async function renderMeetings(scope = 'all') {
       ${f.range === 'custom' ? `<input type="date" class="input" id="mn-from" value="${esc(f.from)}" aria-label="From date" style="width:calc(150px * var(--fz))"><span class="muted">to</span><input type="date" class="input" id="mn-to" value="${esc(f.to)}" aria-label="To date" style="width:calc(150px * var(--fz))">` : ''}
     </div>
     <div class="toolbar">
+      ${scope !== 'personal' && visibleTeams().length > 1 ? `<select class="select" id="mn-team" aria-label="Team">${teamOptions(visibleTeams(), f.team, 'All teams')}</select>` : ''}
       <select class="select" id="mn-proj" aria-label="Project"><option value="">All projects</option>${S.websites.filter((w) => !w.is_archived).map((w) => `<option value="${w.id}" ${f.website === w.id ? 'selected' : ''}>${esc(w.name)}</option>`).join('')}</select>
       <select class="select" id="mn-type" aria-label="Meeting type"><option value="">All meeting types</option>${S.meetingTypes.map((t) => `<option ${f.type === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>
       <select class="select" id="mn-creator" aria-label="Created by"><option value="">Created by anyone</option>${people.map((p) => `<option value="${p.id}" ${f.creator === p.id ? 'selected' : ''}>${esc(p.full_name || p.email)}</option>`).join('')}</select>
@@ -2535,6 +2677,7 @@ async function renderMeetings(scope = 'all') {
   $('#mn-from')?.addEventListener('change', (e) => set('from', e.target.value));
   $('#mn-to')?.addEventListener('change', (e) => set('to', e.target.value));
   $('#mn-proj').addEventListener('change', (e) => set('website', e.target.value));
+  $('#mn-team')?.addEventListener('change', (e) => set('team', e.target.value));
   $('#mn-type').addEventListener('change', (e) => set('type', e.target.value));
   $('#mn-creator').addEventListener('change', (e) => set('creator', e.target.value));
   $('#mn-scope')?.addEventListener('change', (e) => set('scope', e.target.value));
@@ -2552,13 +2695,13 @@ function meetingRow(n) {
   return `<div class="mtg" data-note="${n.id}" tabindex="0">
     <div class="date-leaf" style="--pc:${esc(w?.color || 'var(--accent)')}"><div class="m">${MONTHS_SHORT[d.getMonth()]}</div><div class="d">${d.getDate()}</div></div>
     <div class="body"><div class="t">${esc(n.title)}</div>
-      <div class="s"><span>${d.toLocaleDateString(undefined, { weekday: 'short' })}${n.meeting_time ? ' ' + esc(n.meeting_time.slice(0, 5)) : ''}</span><span class="badge">${esc(n.meeting_type)}</span>
+      <div class="s"><span>${d.toLocaleDateString(undefined, { weekday: 'short' })}${n.meeting_time ? ' ' + esc(n.meeting_time.slice(0, 5)) : ''}</span><span class="badge">${esc(n.meeting_type)}</span>${n.team_id && visibleTeams().length > 1 ? teamBadge(n.team_id) : ''}
         ${w ? `<span class="proj" style="--pc:${esc(w.color)}"><span class="dot"></span><span>${esc(w.name)}</span></span>` : ''}
         ${n.participants?.length ? `<span class="hide-sm">${ico('users', 'style="width:calc(13px * var(--fz));height:calc(13px * var(--fz));vertical-align:-2px"')} ${n.participants.length}</span>` : ''}
         ${items.length ? `<span>${ico('list-todo', 'style="width:calc(13px * var(--fz));height:calc(13px * var(--fz));vertical-align:-2px"')} ${done}/${items.length} done</span>` : ''}
         <span class="hide-sm">${esc(personName(n.created_by))}</span></div></div>
     <div class="end">${n.visibility === 'private' ? `<span class="badge" title="Only you can see this">${ico('lock')}</span>` : ''}${n.is_demo ? '<span class="badge demo">Demo</span>' : ''}${syncBadge(n)}
-      ${!n.is_archived && canEditNote(n) && perm('trash_access') ? `<button class="icon-btn row-del" data-ntrash="${n.id}" title="Delete (move to Trash)" aria-label="Delete ${esc(n.title)}">${ico('trash-2')}</button>` : ''}</div></div>`;
+      ${!n.is_archived && canEditNote(n) && canTrash(n) ? `<button class="icon-btn row-del" data-ntrash="${n.id}" title="Delete (move to Trash)" aria-label="Delete ${esc(n.title)}">${ico('trash-2')}</button>` : ''}</div></div>`;
 }
 
 /* ============================ Meeting editor ============================== */
@@ -2575,10 +2718,12 @@ async function openNoteModal(noteId = null, { personal = false } = {}) {
     } catch (e) { toast(errMsg(e), 'error'); return; }
     if (!canEditNote(n)) { toast('You do not have permission to edit this note', 'error'); return; }
   }
-  if (!n && !perm('meeting_notes_create')) {
-    if (!perm('personal_workspace')) { toast('Your role cannot create meeting notes. Ask an administrator.', 'error'); return; }
+  const noteTeams = (S.teams || []).filter((t) => (!t.is_archived && teamPerm(t.id, 'meeting_notes_create')) || t.id === n?.team_id);
+  if (!n && !personal && !noteTeams.length) {
+    if (!perm('personal_workspace')) { toast('Your access cannot create meeting notes. Ask a team admin.', 'error'); return; }
     personal = true;
   }
+  const noteTeam = n?.team_id || (noteTeams.some((t) => t.id === S.meet?.team) ? S.meet.team : '') || defaultTeamId('meeting_notes_create');
   const isPersonal = n ? n.is_personal : personal;
   const v = n || { title: '', meeting_type: S.meetingTypes[0] || 'Internal', agenda: '', discussion_points: '' };
   const types = [...S.meetingTypes]; if (v.meeting_type && !types.includes(v.meeting_type)) types.push(v.meeting_type);
@@ -2597,9 +2742,10 @@ async function openNoteModal(noteId = null, { personal = false } = {}) {
         <div class="field"><label class="req" for="nf-title">Title</label><input class="input" id="nf-title" maxlength="200" value="${esc(v.title)}" placeholder="e.g. Plum POS weekly sync"></div>
         <div class="field"><label for="nf-desc">Description</label><textarea class="textarea" id="nf-desc" rows="2" maxlength="5000" placeholder="One or two lines: what this meeting was about">${esc(htmlToText(v.agenda))}</textarea></div>
         <div class="field"><label for="nf-body">Meeting notes</label><textarea class="textarea" id="nf-body" rows="14" maxlength="100000" style="min-height:260px" placeholder="Paste or type the meeting notes here. Line breaks are kept.">${esc(htmlToText(v.discussion_points))}</textarea></div>
+        ${!isPersonal ? `<div class="field" style="max-width:320px"><label for="nf-team">Team</label><select class="select" id="nf-team">${teamOptions(noteTeams, noteTeam)}</select><span class="hint">Only members of this team (and super admins) can see the note.</span></div>` : ''}
         <div class="field" style="max-width:320px"><label for="nf-type">Meeting type</label><select class="select" id="nf-type">${types.map((t) => `<option ${t === v.meeting_type ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>${isAdmin() ? '<span class="hint">Change this list in Settings → Meeting types.</span>' : ''}</div>
       </div>
-      <div class="form-section"><h3>${ico('paperclip')} Attachments</h3>${fileQueueWidget('nf-files', repoType, n?.owner_id)}</div>
+      <div class="form-section"><h3>${ico('paperclip')} Attachments</h3>${fileQueueWidget('nf-files', repoType, n?.owner_id, null, noteTeam)}</div>
       <div class="form-section"><h3>${ico('list-todo')} Action items</h3>
         <div class="ai-row ai-head"><span>Task</span><span>Assigned to</span><span>Due date</span><span>Priority</span><span>Status</span><span></span></div>
         <div id="nf-items">${items.map(aiRow).join('')}</div>
@@ -2622,7 +2768,8 @@ async function openNoteModal(noteId = null, { personal = false } = {}) {
       due_date: $('[data-k=due_date]', r).value || null, priority: $('[data-k=priority]', r).value, status: $('[data-k=status]', r).value, sort_order: i + 1 })).filter((r) => r.description || r.id);
     if (rows.some((r) => !r.description)) { err.textContent = 'Every action item needs a description, or remove the empty row.'; return; }
     const payload = { title, meeting_type: $('#nf-type', el).value.trim() || 'Internal',
-      agenda: textToHtml($('#nf-desc', el).value), discussion_points: textToHtml($('#nf-body', el).value) };
+      agenda: textToHtml($('#nf-desc', el).value), discussion_points: textToHtml($('#nf-body', el).value),
+      ...($('#nf-team', el) ? { team_id: $('#nf-team', el).value || null } : {}) };
     try {
       let id = n?.id;
       if (!n) {
@@ -2672,7 +2819,7 @@ async function openNoteDrawer(id) {
     [n, items, files, history] = await Promise.all([
       must(S.sb.from('meeting_notes').select('*').eq('id', id).maybeSingle()),
       must(S.sb.from('meeting_action_items').select('*').eq('meeting_note_id', id).order('sort_order').order('created_at')),
-      must(S.sb.from('asset_attachments').select('*').eq('meeting_note_id', id).order('created_at', { ascending: false })),
+      must(S.sb.from('asset_attachments').select('*, file_stats(open_count)').eq('meeting_note_id', id).order('created_at', { ascending: false })),
       must(S.sb.from('activity_logs').select('*').or(`resource_id.eq.${id},new_value->>meeting_note_id.eq.${id}`).order('created_at', { ascending: false }).limit(40)),
     ]);
   } catch (e) { d.innerHTML = `<div class="drawer-body">${emptyState('circle-alert', 'Could not open this note', errMsg(e))}</div>`; refreshIcons(); return; }
@@ -2708,7 +2855,7 @@ async function openNoteDrawer(id) {
       ${section('Additional notes', 'sticky-note', n.additional_notes)}
       <div class="dsec"><div class="dsec-head"><h3>${ico('paperclip')} Attachments <span class="n">${files.length}</span></h3></div>
         ${files.length ? files.map((f) => fileRow(f, editable)).join('') : '<p class="small muted" style="margin-bottom:10px">No attachments.</p>'}
-        ${editable && !n.is_archived ? `<div style="margin-top:10px">${fileQueueWidget('nd-files', n.is_personal ? 'personal' : 'team', n.owner_id)}<button class="btn btn-sm btn-primary" id="nd-upload" style="margin-top:8px;display:none">${ico('upload')} Upload attachment</button></div>` : ''}</div>
+        ${editable && !n.is_archived ? `<div style="margin-top:10px">${fileQueueWidget('nd-files', n.is_personal ? 'personal' : 'team', n.owner_id, null, n.team_id)}<button class="btn btn-sm btn-primary" id="nd-upload" style="margin-top:8px;display:none">${ico('upload')} Upload attachment</button></div>` : ''}</div>
       <div class="dsec"><div class="dsec-head"><h3>${ico('info')} Details</h3></div><dl class="kv">
         <dt>Created by</dt><dd>${esc(personName(n.created_by))}</dd><dt>Created</dt><dd>${fmtDateTime(n.created_at)}</dd>
         <dt>Updated by</dt><dd>${esc(personName(n.updated_by || n.created_by))}</dd><dt>Updated</dt><dd>${fmtDateTime(n.updated_at)}</dd>
@@ -2900,19 +3047,19 @@ async function renderTrash() {
 
 /* ============================ Settings ==================================== */
 const SETTINGS_TABS = [['profile', 'Profile', 'user-cog'], ['drive', 'Google Drive', 'hard-drive'], ['projects', 'Projects & websites', 'globe'],
-  ['categories', 'Lists & icons', 'tags'], ['types', 'Meeting types', 'list'], ['users', 'Users & roles', 'users'],
+  ['categories', 'Lists & icons', 'tags'], ['types', 'Meeting types', 'list'], ['teams', 'Teams', 'users-round'], ['users', 'Users & roles', 'users'],
   ['permissions', 'Roles & permissions', 'shield-check'], ['data', 'Data & usage', 'gauge']];
 const ADMIN_TABS = ['types', 'users', 'permissions'];
 async function renderSettings() {
   const view = $('#view');
-  const tabs = SETTINGS_TABS.filter((t) => (!ADMIN_TABS.includes(t[0]) || isAdmin()) && (!isGuest() || t[0] === 'profile'));
+  const tabs = SETTINGS_TABS.filter((t) => (t[0] === 'teams' ? isAnyTeamAdmin() && !isGuest() : (!ADMIN_TABS.includes(t[0]) || isAdmin())) && (!isGuest() || t[0] === 'profile'));
   if (!tabs.some((t) => t[0] === S.settingsTab)) S.settingsTab = 'profile';
   view.innerHTML = `<div class="page-head"><div><h1>Settings</h1><p>${isGuest() ? 'Your name, password and text size.' : 'Your profile, Google Drive connections and team configuration.'}</p></div></div>
     <div class="settings"><nav class="settings-nav">${tabs.map(([k, l, i]) => `<button class="${S.settingsTab === k ? 'on' : ''}" data-st="${k}">${ico(i)} ${l}</button>`).join('')}</nav><div id="set-body">${loadingBlock()}</div></div>`;
   $$('[data-st]', view).forEach((b) => b.addEventListener('click', () => { S.settingsTab = b.dataset.st; renderSettings(); }));
   refreshIcons();
   const body = $('#set-body');
-  await ({ profile: setProfile, drive: setDrive, projects: setProjects, categories: setCategories, users: setUsers, types: setMeetingTypes, permissions: setPermissions, data: setData }[S.settingsTab])(body);
+  await ({ profile: setProfile, drive: setDrive, projects: setProjects, categories: setCategories, users: setUsers, teams: setTeams, types: setMeetingTypes, permissions: setPermissions, data: setData }[S.settingsTab])(body);
   refreshIcons();
 }
 
@@ -2922,7 +3069,8 @@ function setProfile(body) {
       <div class="stack" style="max-width:460px">
         <div class="field"><label for="sp-name">Full name</label><input class="input" id="sp-name" maxlength="120" value="${esc(p.full_name)}"></div>
         <div class="field"><label>Email</label><input class="input" value="${esc(p.email)}" disabled></div>
-        <div class="field"><label>Role</label><div class="row"><span class="badge blue">${esc(ROLE_LABEL[S.role] || S.role)}</span><span class="small muted">Only an administrator can change roles.</span></div></div>
+        <div class="field"><label>Role</label><div class="row"><span class="badge blue">${esc(ROLE_LABEL[S.role] || S.role)}</span><span class="small muted">Only a super admin can change roles.</span></div></div>
+        ${!isGuest() && !isAdmin() ? `<div class="field"><label>Your teams</label><div class="team-chips">${visibleTeams().map((t) => `${teamBadge(t.id)}<span class="lvl-chip">${esc(LEVEL_LABEL[teamLevel(t.id)] || '')}</span>`).join(' ') || '<span class="small muted">You are not in a team yet. Ask a super admin to add you.</span>'}</div></div>` : ''}
         <div><button class="btn btn-primary" id="sp-save" data-busy="Saving">Save profile</button></div></div></div>
     <div class="set-card"><h2>Text size</h2><p class="lead">Make everything in the hub larger or smaller. Saved on this device only.</p><div id="sp-fz" style="max-width:340px">${fontControlHtml()}</div></div>
     <div class="set-card"><h2>Password</h2><p class="lead">Choose a new password for signing in.</p>
@@ -2960,6 +3108,56 @@ function driveCardHtml(type) {
       : `<p class="small muted">${connected ? 'Uploads to team assets go to this account.' : 'Ask an administrator to connect the team Drive.'}</p>`}
     </div></div></div>`;
 }
+/* ============================ Google Drive sync =========================== */
+// Brings deletions, renames and moves made directly in Google Drive into the hub. Runs when the app
+// opens and every 10 minutes while it is open; the Edge Function limits it to once a minute per Drive.
+const SYNC_KEYS = [['files_deleted', 'file', 'files', 'marked deleted'], ['files_restored', 'file', 'files', 'restored'], ['files_renamed', 'file', 'files', 'renamed'],
+  ['folders_removed', 'folder', 'folders', 'removed'], ['folders_renamed', 'folder', 'folders', 'renamed'], ['folders_moved', 'folder', 'folders', 'moved'], ['notes_unlinked', 'meeting-note document', 'meeting-note documents', 'unlinked']];
+function syncSummaryText(sm) {
+  if (!sm) return 'Not synced yet';
+  const parts = SYNC_KEYS.filter(([k]) => sm[k]).map(([k, one, many, verb]) => `${sm[k]} ${sm[k] === 1 ? one : many} ${verb}`);
+  return parts.length ? parts.join(' · ') : 'No changes found';
+}
+const syncChanged = (sm) => !!sm && SYNC_KEYS.some(([k]) => sm[k]);
+async function runDriveSync(type, { force = false, quiet = true } = {}) {
+  const c = S.drive[type]; if (!c || c.status !== 'connected' || isGuest()) return null;
+  const r = await driveCall('sync_drive', { connection: type, ...(force ? { force: 'true' } : {}) });
+  if (r.last_synced_at) { c.last_synced_at = r.last_synced_at; if (r.summary) c.last_sync_summary = r.summary; }
+  if (!r.skipped && syncChanged(r.summary)) {
+    if (!quiet) toast(`Google Drive: ${syncSummaryText(r.summary)}`, 'info', 6000);
+    softRefresh();
+  }
+  return r;
+}
+function startDriveAutoSync() {
+  clearInterval(S.syncTimer);
+  const tick = () => { if (document.hidden) return; ['team', 'personal'].forEach((t) => runDriveSync(t).catch(() => { /* shown in Settings → Google Drive */ })); };
+  setTimeout(tick, 4000);
+  S.syncTimer = setInterval(tick, 10 * 60 * 1000);
+}
+function syncCardHtml() {
+  const rows = [['team', 'Team Drive'], ['personal', 'My Drive']].filter(([t]) => S.drive[t]?.status === 'connected' && (t === 'personal' ? perm('personal_workspace') : true));
+  if (!rows.length || isGuest()) return '';
+  return `<div class="set-card" id="sync-card"><h2>${ico('refresh-cw')} Sync with Google Drive</h2>
+    <p class="lead">When a file or folder the hub created (or that someone imported) is deleted, trashed, renamed or moved directly in Google Drive, sync brings that change into the hub: deleted files are marked <b>Deleted in Drive</b> and leave the Links page, and deleted folders leave the folder lists. Restoring from the Drive trash brings them back. It runs automatically while someone has the hub open (every 10 minutes), and on a schedule if your administrator set one up.</p>
+    ${rows.map(([t, label]) => { const c = S.drive[t]; return `<div class="row wrap" style="gap:10px;padding:10px 0;border-top:1px solid var(--border)">
+      <div style="flex:1;min-width:220px"><div style="font-weight:600">${label}</div><div class="sync-line" data-sync-info="${t}">${c.last_synced_at ? `Last synced ${timeAgo(c.last_synced_at)} · ${esc(syncSummaryText(c.last_sync_summary))}` : 'Not synced yet'}</div></div>
+      <button class="btn btn-sm" data-sync="${t}" data-busy="Syncing" ${t === 'team' && !isAdmin() ? 'title="Runs at most once a minute"' : ''}>${ico('refresh-cw')} Sync now</button></div>`; }).join('')}
+    <p class="small muted" style="margin:8px 0 0">Files someone adds directly in Drive are not visible to the hub (Google's <i>drive.file</i> permission). Add them with <b>Import from Drive</b>.</p></div>`;
+}
+function bindSyncCard(body) {
+  $$('[data-sync]', body).forEach((b) => b.addEventListener('click', () => busy(b, async () => {
+    const t = b.dataset.sync;
+    try {
+      const r = await runDriveSync(t, { force: isAdmin() || t === 'personal', quiet: true });
+      const c = S.drive[t]; const info = $(`[data-sync-info="${t}"]`, body);
+      if (r?.skipped === 'recent') toast('Synced less than a minute ago. Try again shortly.', 'info');
+      else toast(`Google Drive synced: ${syncSummaryText(r?.summary)}`);
+      if (info && c?.last_synced_at) info.textContent = `Last synced ${timeAgo(c.last_synced_at)} · ${syncSummaryText(c.last_sync_summary)}`;
+    } catch (e) { toast(errMsg(e), 'error', 7000); }
+  })));
+}
+
 function setDrive(body) {
   body.innerHTML = `${driveCardHtml('team')}
     ${S.drive.team?.status === 'connected' ? `<div class="set-card" id="mf-card"><h2>${ico('folder-root')} Main folder</h2>
@@ -2971,10 +3169,13 @@ function setDrive(body) {
       <button class="btn" id="sf-go" data-busy="Sharing">${ico('share-2')} Share folder</button></div>
       <p class="hint small muted" style="margin-top:8px">Use "Can view" for most people. Editors can change or delete files directly in Drive, outside the app's history.</p></div>` : ''}
     ${driveCardHtml('personal')}
+    ${syncCardHtml()}
     <div class="set-card"><h2>How files are organised</h2><p class="lead">The app only sees files and folders it created (Google's <i>drive.file</i> permission). It cannot read anything else in these accounts.</p>
       <div class="grid-2 small" style="color:var(--text-2)"><pre style="margin:0;font-family:inherit;white-space:pre-wrap;background:var(--surface-2);padding:12px;border-radius:8px">Main folder/
-  Team Repository/
+  Team Repository/   <i>(General team)</i>
     ${S.websites.filter((w) => !w.is_archived).map((w) => esc(w.name) + '/').join('\n    ')}
+  Teams/
+    ${(S.teams || []).filter((t) => !t.is_default && !t.is_archived).slice(0, 4).map((t) => esc(t.name) + '/').join('\n    ') || '<i>Marketing/, Design/…</i>'}
   Meeting Notes/
     ${new Date().getFullYear()}/
       ${new Date().toLocaleString('en', { month: 'long' })}/
@@ -2986,6 +3187,7 @@ function setDrive(body) {
     Documents/
     Meeting Notes/</pre></div></div>`;
   if ($('#mf-body', body)) loadMainFolder(body);
+  bindSyncCard(body);
   $$('[data-dconnect]', body).forEach((b) => b.addEventListener('click', () => busy(b, async () => {
     try { const r = await driveCall('auth_url', { connection_type: b.dataset.dconnect, redirect_to: location.origin + location.pathname }); location.assign(r.url); }
     catch (e) { toast(errMsg(e), 'error', 7000); }
@@ -3235,22 +3437,29 @@ async function setUsers(body) {
   const pending = users.filter((u) => u.status === 'pending');
   const repoCount = new Map();
   try { (await must(S.sb.from('repository_members').select('user_id'))).forEach((x) => repoCount.set(x.user_id, (repoCount.get(x.user_id) || 0) + 1)); } catch { /* not set up yet */ }
-  body.innerHTML = `${pending.length ? `<div class="notice warn" style="margin-bottom:16px">${ico('user-plus')}<div><b>${pending.length} account${pending.length > 1 ? 's' : ''} waiting for approval.</b> Approve people you recognise; they get the role shown next to their name.</div></div>` : ''}
-    <div class="set-card"><h2>Users & roles</h2><p class="lead">People register themselves from the sign-in page. Approve them here and choose what they can do. Roles are enforced by the database, not just this screen.</p>
-    <div class="table-wrap" style="box-shadow:none"><table class="tbl"><thead><tr><th>User</th><th>Status</th><th>Role</th><th class="hide-sm">Joined</th><th></th></tr></thead><tbody>
+  const teamsOf = new Map();
+  try { (await must(S.sb.from('team_members').select('user_id,team_id,level,is_team_admin'))).forEach((x) => { if (!teamsOf.has(x.user_id)) teamsOf.set(x.user_id, []); teamsOf.get(x.user_id).push(x); }); } catch { /* not set up yet */ }
+  S.roles = new Map(users.map((u) => [u.id, roleOf(u)]));
+  const teamCell = (u) => { const r = roleOf(u); if (r === 'admin') return '<span class="small muted">All teams</span>'; if (r === 'guest') return '<span class="small muted">—</span>';
+    const list = (teamsOf.get(u.id) || []).filter((x) => teamById(x.team_id));
+    return `<div class="team-chips">${list.map((x) => `<span class="lvl-chip" style="border-color:color-mix(in srgb,${esc(teamById(x.team_id).color)} 40%,transparent)" title="${esc(LEVEL_LABEL[x.is_team_admin ? 'team_admin' : x.level])}">${ico(x.is_team_admin ? 'shield' : x.level === 'write' ? 'pencil' : 'eye')}${esc(teamById(x.team_id).name)}</span>`).join('') || '<span class="small muted">No team</span>'}</div>`; };
+  body.innerHTML = `${pending.length ? `<div class="notice warn" style="margin-bottom:16px">${ico('user-plus')}<div><b>${pending.length} account${pending.length > 1 ? 's' : ''} waiting for approval.</b> Approve people you recognise, then choose their teams. Team admins can also approve people into their own team from Settings → Teams.</div></div>` : ''}
+    <div class="set-card"><h2>Users & roles</h2><p class="lead">People register themselves from the sign-in page. Keep <b>Super admin</b> to one or two people. Everyone else is a <b>Member</b> whose access comes from their teams (Read, Write or Team admin), or <b>Repository only</b> for clients. Everything is enforced by the database, not just this screen.</p>
+    <div class="table-wrap" style="box-shadow:none"><table class="tbl"><thead><tr><th>User</th><th>Status</th><th>Role</th><th class="hide-sm">Teams</th><th></th></tr></thead><tbody>
       ${users.map((u) => { const self = u.id === me(); return `<tr><td><div class="row">${avatar(u.id)}<div style="min-width:0"><div style="font-weight:550">${esc(u.full_name || '—')}${self ? ' <span class="small muted">(you)</span>' : ''}</div><div class="small muted">${esc(u.email)}</div></div></div></td>
         <td><span class="badge ${u.status === 'active' ? 'green' : u.status === 'pending' ? 'amber' : 'red'}">${esc(u.status)}</span></td>
-        <td>${self ? `<span class="badge blue">${esc(ROLE_LABEL[roleOf(u)] || roleOf(u))}</span>` : `<select class="select sm" data-role="${u.id}" style="width:calc(140px * var(--fz))" aria-label="Role for ${esc(u.email)}"><option value="admin" ${roleOf(u) === 'admin' ? 'selected' : ''}>Administrator</option><option value="member" ${roleOf(u) === 'member' ? 'selected' : ''}>Team member</option><option value="viewer" ${roleOf(u) === 'viewer' ? 'selected' : ''}>Read-only</option><option value="guest" ${roleOf(u) === 'guest' ? 'selected' : ''}>Repository only</option></select>`}</td>
-        <td class="hide-sm">${fmtDate(u.created_at)}</td>
-        <td style="white-space:nowrap">${self || roleOf(u) === 'admin' ? '' : `<button class="btn btn-sm" data-urepos="${u.id}" title="Choose which repositories this person can open">${ico('folder-lock')} Repositories${repoCount.get(u.id) ? ` (${repoCount.get(u.id)})` : ''}</button> `}${self ? '' : u.status === 'pending' ? `<button class="btn btn-sm btn-primary" data-ustat="${u.id}" data-to="active">Approve</button> <button class="btn btn-sm" data-ustat="${u.id}" data-to="disabled">Decline</button>`
+        <td>${self ? `<span class="badge blue">${esc(ROLE_LABEL[roleOf(u)] || roleOf(u))}</span>` : `<select class="select sm" data-role="${u.id}" style="width:calc(140px * var(--fz))" aria-label="Role for ${esc(u.email)}"><option value="admin" ${roleOf(u) === 'admin' ? 'selected' : ''}>Super admin</option><option value="member" ${roleOf(u) === 'member' ? 'selected' : ''}>Member</option>${roleOf(u) === 'viewer' ? '<option value="viewer" selected>Member (old read-only)</option>' : ''}<option value="guest" ${roleOf(u) === 'guest' ? 'selected' : ''}>Repository only</option></select>`}</td>
+        <td class="hide-sm">${teamCell(u)}</td>
+        <td style="white-space:nowrap">${self || roleOf(u) === 'admin' || roleOf(u) === 'guest' ? '' : `<button class="btn btn-sm" data-uteams="${u.id}" title="Choose this person's teams and level">${ico('users-round')} Teams</button> `}${self || roleOf(u) === 'admin' ? '' : `<button class="btn btn-sm" data-urepos="${u.id}" title="Choose which repositories this person can open">${ico('folder-lock')} Repositories${repoCount.get(u.id) ? ` (${repoCount.get(u.id)})` : ''}</button> `}${self ? '' : u.status === 'pending' ? `<button class="btn btn-sm btn-primary" data-ustat="${u.id}" data-to="active">Approve</button> <button class="btn btn-sm" data-ustat="${u.id}" data-to="disabled">Decline</button>`
           : u.status === 'active' ? `<button class="btn btn-sm" data-ustat="${u.id}" data-to="disabled">Disable</button>` : `<button class="btn btn-sm" data-ustat="${u.id}" data-to="active">Enable</button>`}</td></tr>`; }).join('')}
     </tbody></table></div></div>
     <div class="set-card"><h2>What each role can do</h2><dl class="kv" style="grid-template-columns:150px 1fr">
-      <dt>Administrator</dt><dd>Everything, always: all features, every user's private items, users and roles, permissions, projects, categories, meeting types, the team Google Drive, locked assets and permanent deletion.</dd>
-      <dt>Team member</dt><dd>${esc(permSummary('member'))}</dd>
-      <dt>Read-only</dt><dd>${esc(permSummary('viewer'))}</dd>
+      <dt>Super admin</dt><dd>Everything, always: every team, every user's private items, users and roles, teams and team admins, permissions, projects, lists, meeting types, the team Google Drive, locked assets and permanent deletion.</dd>
+      <dt>Member</dt><dd>Sees and works in the teams they belong to, at the level set per team: <b>Team admin</b> (manages the team's people), <b>Write</b> (adds and edits) or <b>Read</b> (views only). They also get My Workspace.</dd>
       <dt>Repository only</dt><dd>Sees only the repositories you give them (as Viewer or Editor), their Links and the Guide. No Team Repository, meeting notes, activity, projects list or My Workspace. Good for clients and outside partners. Pick this role <b>before</b> you click Approve.</dd></dl>
-      <p class="small muted" style="margin-top:12px">Change what Team members and Read-only users can do in <button class="link-btn" id="to-perms">Roles & permissions</button>.</p></div>`;
+      <p class="small muted" style="margin-top:12px">Change what each level can do in <button class="link-btn" id="to-perms">Roles & permissions</button>. Manage teams in <button class="link-btn" id="to-teams">Teams</button>.</p></div>`;
+  $('#to-teams', body)?.addEventListener('click', () => { S.settingsTab = 'teams'; renderSettings(); });
+  $$('[data-uteams]', body).forEach((b) => b.addEventListener('click', () => openUserTeamsModal(b.dataset.uteams)));
   $('#to-perms', body)?.addEventListener('click', () => { S.settingsTab = 'permissions'; renderSettings(); });
   $$('[data-urepos]', body).forEach((b) => b.addEventListener('click', () => openUserReposModal(b.dataset.urepos)));
   $$('[data-role]', body).forEach((s) => s.addEventListener('change', async () => {
@@ -3260,7 +3469,11 @@ async function setUsers(body) {
   }));
   $$('[data-ustat]', body).forEach((b) => b.addEventListener('click', () => busy(b, async () => {
     try { await must(S.sb.from('profiles').update({ status: b.dataset.to }).eq('id', b.dataset.ustat)); toast(b.dataset.to === 'active' ? 'Account approved' : 'Account disabled');
-      const p = S.people.get(b.dataset.ustat); if (p) p.status = b.dataset.to; setUsers(body).then(refreshIcons); }
+      const p = S.people.get(b.dataset.ustat); if (p) p.status = b.dataset.to; else S.people.set(b.dataset.ustat, { id: b.dataset.ustat, status: b.dataset.to });
+      await setUsers(body); refreshIcons();
+      const uid = b.dataset.ustat;
+      if (b.dataset.to === 'active' && S.roles.get(uid) === 'member' && !(teamsOf.get(uid) || []).length) openUserTeamsModal(uid);
+      else if (b.dataset.to === 'active' && S.roles.get(uid) === 'guest') openUserReposModal(uid); }
     catch (e) { toast(errMsg(e), 'error'); }
   })));
 }
@@ -3303,6 +3516,162 @@ async function setData(body) {
   });
 }
 
+
+/* ============================ Teams ======================================= */
+// Super admins create teams and choose team admins. Team admins add people to their team as Read or Write.
+const lvlChip = (lvl) => `<span class="lvl-chip">${ico(lvl === 'team_admin' ? 'shield' : lvl === 'write' ? 'pencil' : 'eye')}${esc(LEVEL_LABEL[lvl] || lvl)}</span>`;
+async function setTeams(body) {
+  if (S.teamsMissing) { body.innerHTML = `<div class="notice warn">${ico('database')}<div>Teams are not set up in the database yet. Run the latest <b>database/01_schema.sql</b> in the Supabase SQL Editor.</div></div>`; return; }
+  await loadTeams();
+  let members = [], pending = [];
+  try { members = await must(S.sb.from('team_members').select('team_id,user_id,level,is_team_admin')); } catch (e) { toast(errMsg(e), 'error'); }
+  try { pending = await must(S.sb.from('profiles').select('id,full_name,email,created_at,status, user_roles!user_roles_user_id_fkey(role)').eq('status', 'pending').order('created_at')); } catch { pending = []; }
+  pending.forEach((u) => S.people.set(u.id, { id: u.id, full_name: u.full_name, email: u.email, status: u.status }));
+  const roleOf = (u) => { const r = u.user_roles; return (Array.isArray(r) ? r[0]?.role : r?.role) || 'member'; };
+  const mine = (S.teams || []).filter((t) => isAdmin() || isTeamAdminOf(t.id));
+  const approvable = mine.filter((t) => !t.is_archived);
+  const byTeam = (id) => members.filter((m) => m.team_id === id);
+  body.innerHTML = `${pending.length && approvable.length ? `<div class="set-card"><h2>Waiting for approval</h2><p class="lead">New sign-ups. Choose a team and a level, then approve. ${isAdmin() ? 'Super admins can also approve from Users & roles.' : 'Only a super admin can make someone a team admin or super admin.'}</p>
+      <div class="table-wrap" style="box-shadow:none"><table class="tbl"><tbody>${pending.map((u) => `<tr><td><div class="row">${avatar(u.id)}<div style="min-width:0"><div style="font-weight:550">${esc(u.full_name || '—')}</div><div class="small muted">${esc(u.email)} · ${fmtDate(u.created_at)}</div></div></div></td>
+        <td>${roleOf(u) === 'member' ? `<div class="row wrap" style="gap:6px;justify-content:flex-end"><select class="select sm" data-ap-team="${u.id}" aria-label="Team for ${esc(u.email)}" style="width:auto">${teamOptions(approvable, approvable.find((t) => !t.is_default)?.id || approvable[0]?.id)}</select>
+          <select class="select sm" data-ap-lvl="${u.id}" aria-label="Level" style="width:auto"><option value="read">Read</option><option value="write" selected>Write</option></select>
+          <button class="btn btn-sm btn-primary" data-ap="${u.id}" data-busy="Approving">Approve</button></div>` : `<span class="small muted">${esc(ROLE_LABEL[roleOf(u)] || roleOf(u))}: a super admin approves this account</span>`}</td></tr>`).join('')}</tbody></table></div></div>` : ''}
+    <div class="set-card"><div class="row" style="margin-bottom:6px"><h2 style="margin:0">Teams</h2><div class="spacer"></div>${isAdmin() ? `<button class="btn btn-primary btn-sm" id="tm-new">${ico('plus')} New team</button>` : ''}</div>
+      <p class="lead">Each team has its own space: its assets, links, files and meeting notes are visible only to its members (and super admins), unless an item is marked <b>Also visible to every team</b>. People can be in several teams with a different level in each.</p>
+      ${mine.length ? mine.map((t) => { const ms = byTeam(t.id); const admins = ms.filter((m) => m.is_team_admin);
+        return `<div class="team-card" style="--tc:${esc(t.color)}${t.is_archived ? ';opacity:.6' : ''}"><span class="t-ico">${ico(t.icon || 'users')}</span>
+          <div class="t-body"><div class="t-name">${esc(t.name)}${t.is_default ? '<span class="badge">Default</span>' : ''}${t.everyone_can_view ? `<span class="badge blue" title="Everyone can view this team's items">${ico('globe')} Open to everyone</span>` : ''}${t.is_archived ? '<span class="badge">Archived</span>' : ''}</div>
+            ${t.description ? `<div class="small muted" style="margin-top:2px">${esc(t.description)}</div>` : ''}
+            <div class="small muted" style="margin-top:6px">${ms.length} member${ms.length === 1 ? '' : 's'} · ${ms.filter((m) => !m.is_team_admin && m.level === 'write').length} write · ${ms.filter((m) => !m.is_team_admin && m.level === 'read').length} read${admins.length ? ` · Team admin: ${admins.map((m) => esc(personName(m.user_id))).join(', ')}` : ''}</div></div>
+          <div class="t-acts"><button class="btn btn-sm" data-tm-mem="${t.id}">${ico('users')} Members</button>${isAdmin() ? `<button class="btn btn-sm" data-tm-edit="${t.id}">${ico('pencil')} Edit</button>` : ''}</div></div>`; }).join('')
+        : emptyState('users-round', 'No teams to manage', 'Super admins create teams and choose who is a team admin.')}
+    </div>
+    <div class="set-card"><h2>What the levels mean</h2><dl class="kv" style="grid-template-columns:150px 1fr">
+      <dt>Super admin</dt><dd>Everything in every team, plus users, roles, permissions, projects, lists, the team Google Drive and permanent deletion. Keep this to one or two people.</dd>
+      <dt>Team admin</dt><dd>Adds and removes people in their team, sets them to Read or Write, approves new sign-ups into the team, edits locked items and uses Trash for the team. ${esc(permSummary('team_admin'))}</dd>
+      <dt>Write</dt><dd>${esc(permSummary('write'))}</dd>
+      <dt>Read</dt><dd>${esc(permSummary('read'))}</dd></dl>
+      ${isAdmin() ? `<p class="small muted" style="margin-top:12px">Fine-tune each level in <button class="link-btn" id="tm-perms">Roles & permissions</button>. Read can never add, edit, upload or delete.</p>` : ''}</div>`;
+  $('#tm-perms', body)?.addEventListener('click', () => { S.settingsTab = 'permissions'; renderSettings(); });
+  $('#tm-new', body)?.addEventListener('click', () => openTeamModal());
+  $$('[data-tm-edit]', body).forEach((b) => b.addEventListener('click', () => openTeamModal(b.dataset.tmEdit)));
+  $$('[data-tm-mem]', body).forEach((b) => b.addEventListener('click', () => openTeamMembersModal(b.dataset.tmMem)));
+  $$('[data-ap]', body).forEach((b) => b.addEventListener('click', () => busy(b, async () => {
+    const id = b.dataset.ap;
+    try {
+      await must(S.sb.rpc('approve_into_team', { p_user: id, p_team: $(`[data-ap-team="${id}"]`, body).value, p_level: $(`[data-ap-lvl="${id}"]`, body).value }));
+      toast('Account approved and added to the team'); const pp = S.people.get(id); if (pp) pp.status = 'active'; setTeams(body).then(refreshIcons);
+    } catch (e) { toast(errMsg(e), 'error'); }
+  })));
+}
+function openTeamModal(id = null) {
+  if (!isAdmin()) return;
+  const t = id ? teamById(id) : { name: '', description: '', color: '#2F6FED', icon: 'users', everyone_can_view: false };
+  if (!t) return;
+  const m = openModal({
+    title: id ? 'Edit team' : 'New team',
+    body: `<div class="stack"><div class="field"><label class="req" for="tf-name">Name</label><input class="input" id="tf-name" maxlength="80" value="${esc(t.name)}" placeholder="e.g. Marketing, Design, Development"></div>
+      <div class="field"><label for="tf-desc">Description</label><input class="input" id="tf-desc" maxlength="300" value="${esc(t.description || '')}" placeholder="Optional"></div>
+      <div class="field"><label>Icon</label>${iconPickerHtml('tf-icon', t.icon || 'users')}</div>
+      <div class="field"><label for="tf-color">Colour</label><input type="color" class="color-input" id="tf-color" value="${esc(t.color || '#2F6FED')}"></div>
+      <label class="checkbox"><input type="checkbox" id="tf-open" ${t.everyone_can_view ? 'checked' : ''}> Everyone can view this team's items (Read for all members of the hub)</label>
+      ${id && !t.is_default ? `<label class="checkbox"><input type="checkbox" id="tf-arch" ${t.is_archived ? 'checked' : ''}> Archived (hidden from everyone except super admins; items are kept)</label>` : ''}
+      <div id="tf-err" class="err-text" role="alert"></div></div>`,
+    foot: `${id && !t.is_default ? `<button class="btn" id="tf-del" style="margin-right:auto;color:var(--danger)">${ico('trash-2')} Delete</button>` : ''}<button class="btn" data-close>Cancel</button><button class="btn btn-primary" id="tf-save" data-busy="Saving">Save team</button>`,
+  });
+  const el = m.el; const getIcon = bindIconPicker($('#tf-icon', el));
+  $('#tf-save', el).addEventListener('click', (e) => busy(e.currentTarget, async () => {
+    const name = $('#tf-name', el).value.trim(); if (!name) { $('#tf-err', el).textContent = 'Enter a name.'; return; }
+    const payload = { name, description: $('#tf-desc', el).value.trim() || null, icon: getIcon(), color: $('#tf-color', el).value, everyone_can_view: $('#tf-open', el).checked };
+    if ($('#tf-arch', el)) payload.is_archived = $('#tf-arch', el).checked;
+    try {
+      if (id) await must(S.sb.from('teams').update(payload).eq('id', id)); else await must(S.sb.from('teams').insert(payload));
+      await loadTeams(); m.close(); toast('Team saved'); renderSidebarTeams(); if (S.route === 'settings') renderSettings();
+    } catch (ex) { $('#tf-err', el).textContent = errMsg(ex); }
+  }));
+  $('#tf-del', el)?.addEventListener('click', async () => {
+    if (!(await confirmDialog({ title: `Delete ${t.name}?`, message: 'This only works when the team has no items or meeting notes left. Move or delete them first, or archive the team instead.', confirmText: 'Delete team', danger: true }))) return;
+    try { await must(S.sb.from('teams').delete().eq('id', id)); await loadTeams(); m.close(); toast('Team deleted'); renderSidebarTeams(); if (S.route === 'settings') renderSettings(); }
+    catch (ex) { $('#tf-err', el).textContent = errMsg(ex); }
+  });
+}
+async function openTeamMembersModal(teamId) {
+  const t = teamById(teamId); if (!t || !isTeamAdminOf(teamId)) return;
+  let rows = [];
+  try { rows = await must(S.sb.from('team_members').select('id,user_id,level,is_team_admin').eq('team_id', teamId)); } catch (e) { toast(errMsg(e), 'error'); return; }
+  if (isAdmin() && !S.roles) { try { S.roles = new Map((await must(S.sb.from('user_roles').select('user_id,role'))).map((x) => [x.user_id, x.role])); } catch { /* optional */ } }
+  const m = openModal({ title: `${t.name}: members`, size: 'wide', body: '<div id="tmm"></div>', foot: `<button class="btn btn-primary" data-close>Done</button>`,
+    onClose: () => { if (S.route === 'settings') renderSettings(); } });
+  const box = $('#tmm', m.el);
+  const draw = () => {
+    const inTeam = new Set(rows.map((r) => r.user_id));
+    const candidates = [...S.people.values()].filter((p) => p.status === 'active' && !inTeam.has(p.id) && S.roles?.get?.(p.id) !== 'guest' && S.roles?.get?.(p.id) !== 'admin')
+      .sort((a, b) => (a.full_name || a.email).localeCompare(b.full_name || b.email));
+    rows.sort((a, b) => (b.is_team_admin - a.is_team_admin) || personName(a.user_id).localeCompare(personName(b.user_id)));
+    box.innerHTML = `<p class="small muted" style="margin:0 0 10px">${t.everyone_can_view ? 'Everyone in the hub can already view this team. Add people here to give them Write or make them team admin.' : 'Only these people (and super admins) can see this team’s items.'} Changes save immediately.</p>
+      <div class="table-wrap" style="box-shadow:none"><table class="tbl"><thead><tr><th>Person</th><th style="width:calc(150px * var(--fz))">Level</th>${isAdmin() ? '<th style="text-align:center">Team admin</th>' : ''}<th></th></tr></thead><tbody>
+      ${rows.map((r) => { const locked = r.is_team_admin && !isAdmin(); return `<tr><td><div class="row">${avatar(r.user_id)}<div style="min-width:0"><div style="font-weight:550">${esc(personName(r.user_id))}${r.user_id === me() ? ' <span class="small muted">(you)</span>' : ''}</div><div class="small muted">${esc(person(r.user_id)?.email || '')}</div></div></div></td>
+        <td>${r.is_team_admin ? lvlChip('team_admin') : `<select class="select sm" data-tl="${r.id}" aria-label="Level for ${esc(personName(r.user_id))}"><option value="read" ${r.level === 'read' ? 'selected' : ''}>Read</option><option value="write" ${r.level === 'write' ? 'selected' : ''}>Write</option></select>`}</td>
+        ${isAdmin() ? `<td style="text-align:center"><input type="checkbox" data-ta="${r.id}" ${r.is_team_admin ? 'checked' : ''} aria-label="Team admin" style="width:calc(18px * var(--fz));height:calc(18px * var(--fz));accent-color:var(--accent)"></td>` : ''}
+        <td style="text-align:right">${locked ? '<span class="small muted">Super admin only</span>' : `<button class="btn btn-ghost btn-sm" data-trm="${r.id}" aria-label="Remove">${ico('user-minus')} Remove</button>`}</td></tr>`; }).join('') || `<tr><td colspan="4" class="muted small">No members yet.</td></tr>`}
+      </tbody></table></div>
+      <div class="row wrap" style="margin-top:12px;gap:8px"><select class="select" id="tm-add-user" style="max-width:300px" aria-label="Person to add"><option value="">${candidates.length ? 'Add a person…' : 'Everyone is already in this team'}</option>${candidates.map((p) => `<option value="${p.id}">${esc(p.full_name || p.email)}${p.full_name ? ` (${esc(p.email)})` : ''}</option>`).join('')}</select>
+        <select class="select" id="tm-add-lvl" style="width:auto" aria-label="Level"><option value="read">Read</option><option value="write" selected>Write</option></select>
+        <button class="btn" id="tm-add" ${candidates.length ? '' : 'disabled'}>${ico('user-plus')} Add</button></div>
+      <p class="small muted" style="margin-top:8px">Super admins and Repository-only people are not listed: super admins already see everything, and Repository-only people never see teams.</p>`;
+    refreshIcons();
+    const after = async (msg) => { toast(msg); if (teamId && rows.some((r) => r.user_id === me())) await loadTeams(); draw(); };
+    $$('[data-tl]', box).forEach((sel) => sel.addEventListener('change', async () => {
+      const r = rows.find((x) => x.id === sel.dataset.tl);
+      try { await must(S.sb.from('team_members').update({ level: sel.value }).eq('id', r.id)); r.level = sel.value; after('Level saved'); } catch (ex) { toast(errMsg(ex), 'error'); draw(); }
+    }));
+    $$('[data-ta]', box).forEach((cb) => cb.addEventListener('change', async () => {
+      const r = rows.find((x) => x.id === cb.dataset.ta);
+      try { const n = await must(S.sb.from('team_members').update({ is_team_admin: cb.checked }).eq('id', r.id).select('level,is_team_admin').single()); Object.assign(r, n); after(cb.checked ? 'Now a team admin' : 'No longer a team admin'); } catch (ex) { toast(errMsg(ex), 'error'); draw(); }
+    }));
+    $$('[data-trm]', box).forEach((b) => b.addEventListener('click', async () => {
+      const r = rows.find((x) => x.id === b.dataset.trm);
+      if (!(await confirmDialog({ title: `Remove ${personName(r.user_id)}?`, message: `They will no longer see ${t.name}'s items${t.everyone_can_view ? ' except as Read, because the team is open to everyone' : ''}. Their own items stay in the team.`, confirmText: 'Remove', danger: true }))) return;
+      try { await must(S.sb.from('team_members').delete().eq('id', r.id)); rows = rows.filter((x) => x !== r); after('Removed from the team'); } catch (ex) { toast(errMsg(ex), 'error'); }
+    }));
+    $('#tm-add', box).addEventListener('click', (e) => busy(e.currentTarget, async () => {
+      const uid = $('#tm-add-user', box).value; if (!uid) { toast('Choose a person', 'error'); return; }
+      try { const n = await must(S.sb.from('team_members').insert({ team_id: teamId, user_id: uid, level: $('#tm-add-lvl', box).value }).select('id,user_id,level,is_team_admin').single()); rows.push(n); after('Added to the team'); }
+      catch (ex) { toast(errMsg(ex), 'error'); }
+    }));
+  };
+  draw();
+}
+// Super admin: every team for one person on one screen.
+async function openUserTeamsModal(userId) {
+  if (!isAdmin()) return;
+  await loadTeams();
+  let rows = [];
+  try { rows = await must(S.sb.from('team_members').select('id,team_id,level,is_team_admin').eq('user_id', userId)); } catch (e) { toast(errMsg(e), 'error'); return; }
+  const cur = new Map(rows.map((r) => [r.team_id, r]));
+  const val = (r) => (!r ? '' : r.is_team_admin ? 'team_admin' : r.level);
+  const teams = (S.teams || []).filter((t) => !t.is_archived);
+  const m = openModal({
+    title: `Teams for ${personName(userId)}`,
+    body: teams.length ? `<p class="small muted" style="margin-bottom:10px">Choose ${esc(personName(userId))}'s level in each team. Changes save immediately.</p>
+      <div class="table-wrap" style="box-shadow:none"><table class="tbl"><tbody>${teams.map((t) => `<tr><td>${teamBadge(t.id)}${t.everyone_can_view ? ' <span class="small muted">open to everyone</span>' : ''}</td>
+        <td style="width:calc(170px * var(--fz))"><select class="select sm" data-ut="${t.id}" aria-label="Level in ${esc(t.name)}"><option value="">${t.everyone_can_view ? 'Read (everyone)' : 'Not in team'}</option>${LEVELS.slice().reverse().map(([k, l]) => `<option value="${k}" ${val(cur.get(t.id)) === k ? 'selected' : ''}>${l}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div>`
+      : emptyState('users-round', 'No teams yet', 'Create a team first.'),
+    foot: `<button class="btn btn-primary" data-close>Done</button>`,
+    onClose: () => { if (S.route === 'settings' && S.settingsTab === 'users') renderSettings(); },
+  });
+  $$('[data-ut]', m.el).forEach((s) => s.addEventListener('change', async () => {
+    const tid = s.dataset.ut; const row = cur.get(tid); const v = s.value;
+    const patch = v === 'team_admin' ? { level: 'write', is_team_admin: true } : { level: v, is_team_admin: false };
+    try {
+      if (!v && row) { await must(S.sb.from('team_members').delete().eq('id', row.id)); cur.delete(tid); }
+      else if (v && row) { await must(S.sb.from('team_members').update(patch).eq('id', row.id)); Object.assign(row, patch); }
+      else if (v) { const n = await must(S.sb.from('team_members').insert({ team_id: tid, user_id: userId, ...patch }).select('id,team_id,level,is_team_admin').single()); cur.set(tid, n); }
+      toast('Saved');
+    } catch (ex) { toast(errMsg(ex), 'error'); }
+  }));
+}
+
 /* ============================ Roles & permissions (admin) ================= */
 function permSummary(role) {
   const on = PERMISSIONS.filter(([k]) => (S.perms || mergePerms(null))[role]?.[k]).map(([, label]) => label);
@@ -3310,25 +3679,28 @@ function permSummary(role) {
 }
 function setPermissions(body) {
   const draft = JSON.parse(JSON.stringify(S.perms || mergePerms(null)));
-  const box = (role, key) => `<input type="checkbox" data-perm="${role}:${key}" ${draft[role][key] ? 'checked' : ''} aria-label="${esc(ROLE_LABEL[role])}: ${esc(key)}" style="width:calc(18px * var(--fz));height:calc(18px * var(--fz));accent-color:var(--accent)">`;
+  const box = (role, key) => (role === 'read' && WRITE_PERMS.includes(key)) ? `<span class="badge" title="Read can never change anything">${ico('minus')} Never</span>`
+    : `<input type="checkbox" data-perm="${role}:${key}" ${draft[role][key] ? 'checked' : ''} aria-label="${esc(LEVEL_LABEL[role])}: ${esc(key)}" style="width:calc(18px * var(--fz));height:calc(18px * var(--fz));accent-color:var(--accent)">`;
   body.innerHTML = `<div class="set-card"><h2>Roles & permissions</h2>
-      <p class="lead">Choose what Team members and Read-only users can do. Administrators always have every permission. The database enforces these rules, so hiding a feature here also blocks it for anyone using the API directly.</p>
-      <div class="table-wrap" style="box-shadow:none"><table class="tbl"><thead><tr><th>Feature</th><th style="text-align:center">Administrator</th><th style="text-align:center">Team member</th><th style="text-align:center">Read-only</th></tr></thead><tbody>
+      <p class="lead">Choose what each team level can do inside its team. Super admins always have every permission. Someone in several teams gets each team's level only in that team. Features that are not tied to one team (viewing meeting notes and activity, exports, My Workspace, own action items) are on when any of the person's levels allows them, and Read is everyone's minimum. The database enforces these rules, so hiding a feature here also blocks it for anyone using the API directly.</p>
+      <div class="table-wrap" style="box-shadow:none"><table class="tbl"><thead><tr><th>Feature</th><th style="text-align:center">Super admin</th><th style="text-align:center">Team admin</th><th style="text-align:center">Write</th><th style="text-align:center">Read</th></tr></thead><tbody>
         ${PERMISSIONS.map(([k, label, desc]) => `<tr><td><div style="font-weight:550">${esc(label)}</div><div class="small muted">${esc(desc)}</div></td>
           <td style="text-align:center"><span class="badge green">${ico('check')} Always</span></td>
-          <td style="text-align:center">${box('member', k)}</td><td style="text-align:center">${box('viewer', k)}</td></tr>`).join('')}
+          <td style="text-align:center">${box('team_admin', k)}</td><td style="text-align:center">${box('write', k)}</td><td style="text-align:center">${box('read', k)}</td></tr>`).join('')}
       </tbody></table></div>
       <div class="row" style="margin-top:14px"><button class="btn btn-primary" id="pm-save" data-busy="Saving">Save permissions</button><button class="btn" id="pm-reset">Reset to defaults</button>
         <span class="small muted">People see the change the next time they open or reload the dashboard.</span></div></div>
     <div class="set-card"><h2>Always administrator-only</h2><p class="lead">These cannot be given to other roles:</p>
       <ul class="small" style="margin:0;padding-left:18px;color:var(--text-2);line-height:1.9">
-        <li>Approving, disabling and changing the role of users</li><li>Changing these permissions and the meeting type list</li>
+        <li>Approving, disabling and changing the role of users (team admins can approve new sign-ups into their own team)</li><li>Creating teams and choosing team admins</li><li>Changing these permissions and the meeting type list</li>
         <li>Adding, editing and archiving projects and team categories</li><li>Connecting or disconnecting the team Google Drive and sharing its folder</li>
         <li>Locking assets, setting the retention period and permanently deleting archived team items</li>
         <li>Seeing and editing every user's private My Workspace items</li></ul></div>`;
   $$('[data-perm]', body).forEach((c) => c.addEventListener('change', () => { const [r, k] = c.dataset.perm.split(':'); draft[r][k] = c.checked; }));
   $('#pm-reset', body).addEventListener('click', () => { S.perms = mergePerms(null); setPermissions(body); refreshIcons(); toast('Defaults loaded. Click Save permissions to apply them.', 'info'); });
   $('#pm-save', body).addEventListener('click', (e) => busy(e.currentTarget, async () => {
+    WRITE_PERMS.forEach((k) => { draft.read[k] = false; });
+    draft.member = { ...draft.write }; draft.viewer = { ...draft.read };   // older dashboards read these keys
     try { await must(S.sb.from('app_settings').upsert({ key: 'role_permissions', value: draft })); S.perms = mergePerms(draft); toast('Permissions saved'); }
     catch (ex) { toast(errMsg(ex), 'error'); }
   }));
@@ -3382,7 +3754,7 @@ function renderGuide() {
   const b = (t) => `<b>${esc(t)}</b>`;
   const repoList = S.repos.filter((r) => !r.is_archived);
   const linksSec = ['links', 'Links', 'link-2', `
-      <p>${b('Links')} in the sidebar lists every single link you can open, across ${isGuest() ? 'your repositories' : 'all assets'}, each with its name, address, environment, version, who added it and when.</p>
+      <p>${b('Links')} in the sidebar lists every single link ${isGuest() ? '' : 'and attached file '}you can open, across ${isGuest() ? 'your repositories' : 'all your teams’ assets and meeting notes'}, each with its name, address, environment, version, who added it and when. Files show a ${b('File')} chip; the ${b('Files')} chip at the top lists only files.</p>
       ${step([`Type in the search box: it matches the link name, the address, the asset, the project and people’s names.`,
         `Narrow down with the filters: ${isGuest() ? 'repository' : 'where it lives (Team Repository, My Workspace or a repository)'}, project, who created it, when it was added or updated, and the environment chips (Production, QA, Admin…).`,
         `Switch between ${b('Cards')} and ${b('Table')} with the buttons on the right. Sort by last updated, newest, name or version.`,
@@ -3412,11 +3784,11 @@ function renderGuide() {
       <p>You are signed in as <b>${esc(S.profile.full_name || S.profile.email)}</b> with the role <span class="badge blue">${esc(ROLE_LABEL[S.role] || S.role)}</span>.</p>
       <p><b>How new people join:</b></p>
       ${step([`Open the hub's web address and click ${b('Create an account')} on the sign-in page.`, 'Enter your name, work email and a password of at least 8 characters, then confirm your email from the message you receive.',
-        `Sign in. You will see ${b('Waiting for approval')} until an administrator approves you in Settings → Users & roles.`, `Click ${b('Check again')}. You land on the Overview.`])}
+        `Sign in. You will see ${b('Waiting for approval')} until a super admin (Settings → Users & roles) or a team admin (Settings → Teams) approves you and puts you in a team.`, `Click ${b('Check again')}. You land on the Overview.`])}
       <p>Forgot your password? Use ${b('Forgot password?')} on the sign-in page. Change your name or password any time in Settings → Profile.</p>`],
     ['role', 'What you can do', 'shield-check', isAdmin()
-      ? `<p>As an <b>administrator</b> you can use every feature and see everything, including other people's private items. Your extra tools are explained under ${b('For administrators')} below.</p>`
-      : `<p>Your administrator decides what each role can do. With the role ${b(ROLE_LABEL[S.role] || S.role)} you currently have:</p>
+      ? `<p>As a <b>super admin</b> you can use every feature in every team and see everything, including other people's private items. Your extra tools are explained under ${b('For administrators')} below.</p>`
+      : `<p>What you can do depends on your level in each team: ${visibleTeams().map((t) => `${teamBadge(t.id)} <span class="lvl-chip">${esc(LEVEL_LABEL[teamLevel(t.id)] || '')}</span>`).join(' ') || 'you are not in a team yet'}. In at least one of your teams you currently have:</p>
         <div class="table-wrap" style="box-shadow:none"><table class="tbl"><tbody>${PERMISSIONS.map(([k, label, desc]) => `<tr><td><div style="font-weight:550">${esc(label)}</div><div class="small muted">${esc(desc)}</div></td><td style="text-align:right">${y(perm(k))}</td></tr>`).join('')}</tbody></table></div>
         <p class="small muted" style="margin-top:8px">Everyone can search, open links, download files they can see, use Favorites and Recently Viewed, and receive notifications. Need more access? Ask an administrator.</p>`],
     ['find', 'Finding things', 'search', `
@@ -3426,13 +3798,22 @@ function renderGuide() {
         `Click the heart on any card to add it to ${b('Favorites')}; use ${b('Pin')} in an asset's panel to keep it at the top of the Overview.`,
         `${b('Recently Viewed')} lists what you opened; the ${b('Frequent')} tab sorts by how often.`])}`],
     linksSec,
+    ['teams', 'Teams and levels', 'users-round', `
+      <p>Work is organised in <b>teams</b> (for example Marketing, Design, Development). Each team has its own space: its assets, links, files and meeting notes are visible only to its members and the super admins. ${b('General')} is open to everyone. An item marked ${b('Also visible to every team')} is shown to all teams.</p>
+      <dl class="kv" style="grid-template-columns:130px 1fr"><dt>Read</dt><dd>See the team's items, open links and files, download.</dd><dt>Write</dt><dd>Also add and edit items, upload files and write meeting notes.</dd>
+        <dt>Team admin</dt><dd>Also adds and removes people in the team, sets them to Read or Write, approves new sign-ups into the team, edits locked items and uses Trash for the team.</dd>
+        <dt>Super admin</dt><dd>Everything, in every team. One or two people.</dd></dl>
+      ${step([`Pick a team under ${b('Teams')} in the sidebar, or use the team chips at the top of ${b('Team Repository')}. ${b('All my teams')} shows everything you can see.`,
+        `When you add an asset or a meeting note, choose its ${b('Team')}. You can only pick teams where you have Write.`,
+        ...(isAnyTeamAdmin() && !isAdmin() ? [`${b('Team admins:')} Settings → Teams → ${b('Members')} to add people as Read or Write or remove them. New sign-ups appear at the top of that page: choose the team and level and click ${b('Approve')}.`] : [])])}`],
     ['assets', 'Assets, links and files', 'library', `
       <p>An <b>asset</b> is one thing your team uses, usually a website or product, with all its links in one card: production, QA, admin panel, design file, documentation.</p>
-      ${perm('team_assets_add') ? step([`Click ${b('Add asset')} (or ${b('Quick add → Team asset')}).`, 'Give it a name, choose the project, category and type, and add one row per link. Use Add another link for each environment.', 'Add tags and notes, attach files if needed, and click Create asset.']) : '<p class="small muted">Your role cannot add team assets.</p>'}
+      ${perm('team_assets_add') ? step([`Click ${b('Add asset')} (or ${b('Quick add → Team asset')}).`, `Give it a name, choose the ${b('Team')} it belongs to, the project, category and type, and add one row per link. Use Add another link for each environment.`, 'Add tags and notes, attach files if needed, and click Create asset.']) : '<p class="small muted">Your teams do not let you add assets (Read level).</p>'}
       <p><b>Changing a link:</b> open the asset, click the pencil next to the link, enter the new address and an optional note, then ${b('Update URL')}. Every change is kept in ${b('Version history')}${perm('team_assets_edit') || perm('team_assets_add') ? `, and ${b('Restore this URL')} brings an old address back` : ''}.</p>
       <p><b>Files:</b> ${perm('files_upload') ? `drop files into the Files area of an asset and click ${b('Upload attachment')}. They are saved in the team Google Drive, up to ${CONFIG.MAX_UPLOAD_MB} MB each.` : 'you can download files from any asset you can see.'} Use the download icon to get a copy. Never store passwords in notes or files.</p>
       <p><b>Choosing a folder:</b> under the drop zone, ${b('Save in')} lets you pick any folder inside the main Drive folder, or click ${b('New folder')} to create one on the spot (it is created inside the folder you picked). Leave it on ${b('Automatic')} to use the project’s folder.</p>
       <p><b>Status and delete:</b> every asset has a status (Active, In progress…) shown on its card. The ${b('⋯')} button on a card opens a menu with Edit, Copy all links and ${b('Delete')}, which moves the item to Trash where it can be restored.</p>
+      <p><b>Deleted in Google Drive:</b> if someone deletes or trashes a file or folder directly in Google Drive, the hub notices on its next sync (automatically every 10 minutes while the hub is open). The file is marked ${b('Deleted in Drive')}, can no longer be opened from the hub and leaves the Links page; restoring it from the Drive trash brings it back.</p>
       <p><b>Files already in Google Drive:</b> open an asset and click ${b('Add from Google Drive')}, or click ${b('Import from Drive')} at the top of a repository to turn several Drive files or folders into assets at once. Google asks you to sign in to your own Google account and shows its file picker. Only a link is saved: nothing is copied or moved, removing it never deletes the file, and people need access to the file in Google Drive to open it.</p>`],
     ['notes', 'Meeting notes and action items', 'notebook-pen', `
       ${perm('meeting_notes_view') ? '' : '<p class="small muted">Your role cannot see team meeting notes. You can still keep private notes in My Workspace if allowed.</p>'}
@@ -3452,18 +3833,21 @@ function renderGuide() {
     ...(perm('trash_access') ? [['trash', 'Archive and restore', 'archive', `
       <p>${b('Archive')} in an asset or note moves it to ${b('Trash / Archive')} with its links, files and history. Click ${b('Restore')} there to bring it back. Permanent deletion is only possible after the retention period and asks you to type DELETE.</p>`]] : []),
     ...(isAdmin() ? [['admin', 'For administrators', 'settings', `
-      ${step([`${b('Approve new people:')} Settings → Users & roles → pick their role (Team member, Read-only or Repository only), then Approve. Disable leavers there too.`,
-        `${b('Decide what each role can do:')} Settings → Roles & permissions. Tick or untick features for Team members and Read-only users, then Save. People see the change after reloading.`,
+      ${step([`${b('Approve new people:')} Settings → Users & roles → Approve, then choose their teams and level in the window that opens (or set the role to Repository only first for clients). Disable leavers there too.`,
+        `${b('Teams:')} Settings → Teams → ${b('New team')}. Open ${b('Members')} to add people as Read or Write and tick ${b('Team admin')} for the person who runs the team. ${b('Teams')} next to a person in Users & roles sets all their teams at once.`,
+        `${b('Decide what each level can do:')} Settings → Roles & permissions. Tick or untick features for Team admin, Write and Read, then Save. Read can never add, edit, upload or delete. People see the change after reloading.`,
         `${b('Manage meeting types:')} Settings → Meeting types. Add, rename, reorder or remove, then Save.`,
         `${b('Projects, categories, statuses, types and icons:')} Settings → Projects & websites, and Settings → Lists & icons. Add, rename, recolour, change the icon, archive or delete; no code changes are needed.`,
         `${b('Main Drive folder:')} Settings → Google Drive → Main folder. Rename it, start a new one or use an existing folder. People can create sub-folders when they upload.`,
         `${b('Who opened what:')} open an asset and click the open count on a link, or ${b('See who')} under Details. Only administrators see names.`,
         `${b('See private items:')} My Workspace → choose “All users’ items”. Private notes: Meeting Notes → “Private notes (all users)”.`,
-        `${b('Team Google Drive:')} Settings → Google Drive. Connect the team account and share its folder with anyone who needs to open files directly in Drive.`,
+        `${b('Team Google Drive:')} Settings → Google Drive. Connect the team account and share its folder with anyone who needs to open files directly in Drive. ${b('Sync now')} on the same page pulls in deletions, renames and moves made directly in Drive.`,
         `${b('Housekeeping:')} Settings → Data & usage for exports, the retention period, database size and clearing old notifications.`])}`]] : []),
     ['help', 'Common questions', 'circle-help', `
       <dl class="kv" style="grid-template-columns:220px 1fr">
-        <dt>I can't find a button</dt><dd>Your role may not include that feature. Ask an administrator; they can change it in Roles & permissions.</dd>
+        <dt>I can't find a button</dt><dd>Your level in that team may be Read. Ask your team admin for Write, or a super admin to change what each level can do.</dd>
+        <dt>I can't see a team's items</dt><dd>You are not a member of that team. Ask its team admin to add you.</dd>
+        <dt>A file says “Deleted in Drive”</dt><dd>It was deleted or trashed directly in Google Drive. Restore it from the Drive trash and it comes back after the next sync, or remove it from the item.</dd>
         <dt>An upload or Drive sync failed</dt><dd>The Google Drive connection may need reconnecting. The item itself is saved. Try again later or tell an administrator.</dd>
         <dt>“Waiting for approval”</dt><dd>An administrator has not approved your account yet.</dd>
         <dt>Something I added disappeared</dt><dd>It may have been archived. Ask someone with Trash access to restore it.</dd></dl>`],
@@ -3501,11 +3885,11 @@ function bindIconPicker(el) {
 }
 
 /* ============================ Who opened (administrators) ================= */
-async function openWhoOpened({ assetId = null, urlId = null, title = '' }) {
+async function openWhoOpened({ assetId = null, urlId = null, fileId = null, title = '' }) {
   if (!isAdmin()) return;
   const m = openModal({ title: `Who opened ${title}`, size: 'wide', body: `<div id="wo-body">${loadingBlock()}</div>`, foot: `<button class="btn btn-primary" data-close>Done</button>` });
-  let q = S.sb.from('link_opens').select('kind,source,opened_at,user_id,asset_url_id,asset_urls(label)').order('opened_at', { ascending: false }).limit(300);
-  q = urlId ? q.eq('asset_url_id', urlId) : q.eq('asset_id', assetId);
+  let q = S.sb.from('link_opens').select('kind,source,opened_at,user_id,asset_url_id,attachment_id,asset_urls(label),asset_attachments(file_name)').order('opened_at', { ascending: false }).limit(300);
+  q = urlId ? q.eq('asset_url_id', urlId) : fileId ? q.eq('attachment_id', fileId) : q.eq('asset_id', assetId);
   try {
     const rows = await must(q);
     const per = new Map(); rows.forEach((r) => per.set(r.user_id, (per.get(r.user_id) || 0) + 1));
@@ -3513,8 +3897,8 @@ async function openWhoOpened({ assetId = null, urlId = null, title = '' }) {
     $('#wo-body', m.el).innerHTML = !rows.length ? emptyState('mouse-pointer-click', 'Not opened yet', 'Opens are counted from now on, each time someone clicks a link or opens the details.') : `
       <div class="row wrap" style="gap:6px;margin-bottom:12px">${top.slice(0, 12).map(([u, n]) => `<span class="badge">${esc(personName(u))} · ${n}</span>`).join('')}</div>
       <div class="table-wrap" style="box-shadow:none"><table class="tbl"><thead><tr><th>Person</th><th>What</th><th class="hide-sm">Where</th><th>When</th></tr></thead><tbody>
-      ${rows.map((r) => `<tr><td><div class="row">${avatar(r.user_id)}<span>${esc(personName(r.user_id))}</span></div></td><td>${r.kind === 'asset' ? 'Viewed details' : `Opened ${esc(one(r.asset_urls)?.label || 'a link')}`}</td>
-        <td class="hide-sm small muted">${esc({ links: 'Links page', drawer: 'Asset details', details: 'Asset details', card: 'Card', overview: 'Overview', search: 'Search' }[r.source] || r.source || '')}</td>
+      ${rows.map((r) => `<tr><td><div class="row">${avatar(r.user_id)}<span>${esc(personName(r.user_id))}</span></div></td><td>${r.kind === 'asset' ? 'Viewed details' : r.kind === 'file' ? `Opened file ${esc(one(r.asset_attachments)?.file_name || '')}` : `Opened ${esc(one(r.asset_urls)?.label || 'a link')}`}</td>
+        <td class="hide-sm small muted">${esc({ links: 'Links page', drawer: 'Details panel', details: 'Asset details', card: 'Card', overview: 'Overview', search: 'Search', download: 'Download', note: 'Meeting note' }[r.source] || r.source || '')}</td>
         <td title="${esc(fmtDateTime(r.opened_at))}">${timeAgo(r.opened_at)}</td></tr>`).join('')}</tbody></table></div>
       <p class="small muted" style="margin-top:8px">Showing the latest ${rows.length}. Only administrators can see names; everyone else sees totals. Each person is counted at most once every 30 seconds per item.</p>`;
     refreshIcons();
@@ -3530,7 +3914,7 @@ let gPickerCfg = null, gToken = null, gLoad = null;
 const GD_FOLDER = 'application/vnd.google-apps.folder';
 const gdLogo = () => `<svg class="gd-logo" viewBox="0 0 87.3 78" aria-hidden="true"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg>`;
 // Same rule as uploads: team items need "Upload files", repository items need Editor access.
-const canLinkDrive = (a) => canEditAsset(a) && (a.is_personal || a.repository_id || perm('files_upload'));
+const canLinkDrive = (a) => canEditAsset(a) && (a.is_personal || a.repository_id || teamPerm(a.team_id, 'files_upload'));
 function loadScript(src) {
   return new Promise((resolve, reject) => {
     const el = document.createElement('script'); el.src = src; el.async = true; el.onload = resolve;
@@ -3593,7 +3977,7 @@ async function pickFromDrive({ folders = true, foldersOnly = false } = {}) {
 // Where people may create new items from Drive files.
 function driveImportTargets() {
   const t = [];
-  if (!isGuest() && perm('team_assets_add') && perm('files_upload')) t.push(['team', 'Team Repository']);
+  if (!isGuest()) writableTeams().filter((x) => teamPerm(x.id, 'files_upload')).forEach((x) => t.push(['team:' + x.id, 'Team: ' + x.name]));
   S.repos.filter((r) => !r.is_archived && repoAccess(r.id) === 'editor').forEach((r) => t.push(['repo:' + r.id, 'Repository: ' + r.name]));
   if (!isGuest() && perm('personal_workspace')) t.push(['personal', 'My Workspace (private)']);
   return t;
@@ -3604,6 +3988,7 @@ const gdAssetName = (d) => (d.mimeType.startsWith('application/vnd.google-apps')
 function openDriveImportModal({ where = '', website_id = '' } = {}) {
   const targets = driveImportTargets();
   if (!targets.length) { toast('Your role cannot add items from Google Drive.', 'error'); return; }
+  if (where === 'team') where = 'team:' + (S.repo.team || defaultTeamId());
   if (!targets.some((t) => t[0] === where)) where = targets[0][0];
   const projects = S.websites.filter((w) => !w.is_archived);
   const cats = S.categories.filter((c) => !c.is_archived && !c.owner_id);
@@ -3646,7 +4031,7 @@ function openDriveImportModal({ where = '', website_id = '' } = {}) {
     } catch (ex) { $('#di-err', el).textContent = errMsg(ex); }
   }));
   $('#di-go', el).addEventListener('click', (e) => busy(e.currentTarget, async () => {
-    const w = $('#di-where', el).value; const repoId = w.startsWith('repo:') ? w.slice(5) : null; const personal = w === 'personal';
+    const w = $('#di-where', el).value; const repoId = w.startsWith('repo:') ? w.slice(5) : null; const personal = w === 'personal'; const teamId = w.startsWith('team:') ? w.slice(5) : null;
     const status = {}; let failed = 0, done = 0;
     for (const d of picked.filter((x) => !already.has(x.id))) {
       status[d.id] = 'busy'; draw(status);
@@ -3654,7 +4039,7 @@ function openDriveImportModal({ where = '', website_id = '' } = {}) {
         const a = await must(S.sb.from('assets').insert({
           name: gdAssetName(d).slice(0, 200), resource_type: gdTypeFor(d.mimeType), website_id: $('#di-proj', el).value || null, category_id: $('#di-cat', el).value || null,
           owner_id: me(), created_by: me(), is_personal: personal, visibility: personal ? 'private' : 'team', repository_id: repoId,
-          last_change_note: 'Imported from Google Drive',
+          ...(teamId ? { team_id: teamId } : {}), last_change_note: 'Imported from Google Drive',
         }).select('id').single());
         const url = safeUrl(d.url) || (d.mimeType === GD_FOLDER ? `https://drive.google.com/drive/folders/${d.id}` : `https://drive.google.com/file/d/${d.id}/view`);
         await must(S.sb.from('asset_urls').insert({ asset_id: a.id, label: d.mimeType === GD_FOLDER ? 'Google Drive folder' : 'Google Drive', url, environment: 'documentation', sort_order: 1 }));
@@ -3671,7 +4056,11 @@ function openDriveImportModal({ where = '', website_id = '' } = {}) {
 
 /* ============================ Links ======================================= */
 // Every link the person can open, one by one, with search, filters, cards and a table.
-const LINK_SELECT = 'id,label,url,environment,version,created_at,updated_at,created_by,updated_by,asset_id,link_stats(open_count,last_opened_at),assets!inner(id,name,website_id,repository_id,is_personal,visibility,owner_id,is_archived,is_locked,resource_type,created_by)';
+const LINK_SELECT = 'id,label,url,environment,version,created_at,updated_at,created_by,updated_by,asset_id,link_stats(open_count,last_opened_at),assets!inner(id,name,website_id,repository_id,is_personal,visibility,owner_id,is_archived,is_locked,resource_type,created_by,team_id,shared_with_all)';
+// Files attached to assets and meeting notes are listed too, as rows of the "Files" type.
+const FILE_SELECT = 'id,file_name,mime_type,file_size,drive_url,drive_file_id,repository,uploaded_by,created_at,updated_at,drive_deleted_at,asset_id,meeting_note_id,file_stats(open_count,last_opened_at),assets(id,name,website_id,repository_id,is_personal,visibility,owner_id,is_archived,is_locked,resource_type,created_by,team_id,shared_with_all),meeting_notes(id,title,website_id,is_personal,visibility,owner_id,is_archived,created_by,team_id)';
+const FILE_ENV = '__file';
+const isFileRow = (l) => l.kind === 'file';
 const linkOpens = (l) => one(l.link_stats)?.open_count || 0;
 const LINK_LIMIT = 5000;
 const LINK_PERIODS = [['', 'Any time'], ['c7', 'Added in the last 7 days'], ['c30', 'Added in the last 30 days'], ['c90', 'Added in the last 90 days'],
@@ -3685,16 +4074,30 @@ function linkSource(l) {
   const a = l.assets;
   if (a.repository_id) return repoById(a.repository_id)?.name || 'Repository';
   if (a.is_personal) return a.owner_id === me() ? 'My Workspace' : `${personName(a.owner_id)} (personal)`;
-  return 'Team Repository';
+  if (a.shared_with_all) return 'Every team';
+  return (visibleTeams().length > 1 || isAdmin()) && teamById(a.team_id) ? teamById(a.team_id).name : 'Team Repository';
+}
+function fileToLink(f) {
+  const n = one(f.meeting_notes); const a = one(f.assets);
+  const parent = a ? { ...a } : n ? { id: null, noteId: n.id, name: n.title, website_id: n.website_id, repository_id: null, is_personal: n.is_personal, visibility: n.visibility,
+    owner_id: n.owner_id, is_archived: n.is_archived, created_by: n.created_by, team_id: n.team_id, resource_type: 'document' } : null;
+  return { id: 'f:' + f.id, kind: 'file', fileId: f.id, label: f.file_name, url: f.drive_url || '', environment: FILE_ENV, version: 1,
+    created_at: f.created_at, updated_at: f.created_at, created_by: f.uploaded_by, updated_by: f.uploaded_by, asset_id: f.asset_id,
+    link_stats: f.file_stats, mime: f.mime_type || '', size: f.file_size, assets: parent };
 }
 async function loadLinks() {
-  const { data, error } = await S.sb.from('asset_urls').select(LINK_SELECT).eq('assets.is_archived', false)
-    .order('updated_at', { ascending: false }).limit(LINK_LIMIT);
+  const [links, files] = await Promise.all([
+    S.sb.from('asset_urls').select(LINK_SELECT).eq('assets.is_archived', false).order('updated_at', { ascending: false }).limit(LINK_LIMIT),
+    S.sb.from('asset_attachments').select(FILE_SELECT).is('drive_deleted_at', null).not('drive_url', 'is', null).order('created_at', { ascending: false }).limit(LINK_LIMIT),
+  ]);
+  const { data, error } = links;
   if (error) {
     if (/version|repository_id|schema cache/i.test(error.message || '')) throw new Error('The database needs the latest update: run database/01_schema.sql again in the Supabase SQL Editor, then reload.');
     throw error;
   }
-  return data || [];
+  S.linkFilesError = files.error ? errMsg(files.error) : '';
+  const fileRows = (files.data || []).map(fileToLink).filter((l) => l.assets && !l.assets.is_archived && safeUrl(l.url));
+  return [...(data || []), ...fileRows];
 }
 function linkFilter(f, { ignoreEnv = false } = {}) {
   const words = f.q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -3704,6 +4107,7 @@ function linkFilter(f, { ignoreEnv = false } = {}) {
     const othersPersonal = a.is_personal && a.owner_id !== me();
     if (!f.source && othersPersonal) return false;                       // admins: other people's private links only on request
     if (f.source === 'team' && (a.repository_id || a.is_personal)) return false;
+    if (f.source.startsWith('team:') && (a.repository_id || a.is_personal || a.team_id !== f.source.slice(5))) return false;
     if (f.source === 'mine' && !(a.is_personal && a.owner_id === me())) return false;
     if (f.source === 'others' && !othersPersonal) return false;
     if (f.source.startsWith('repo:') && a.repository_id !== f.source.slice(5)) return false;
@@ -3715,8 +4119,8 @@ function linkFilter(f, { ignoreEnv = false } = {}) {
       if (t < now - days * 864e5) return false;
     }
     if (words.length) {
-      const hay = [l.label, l.url, a.name, site(a.website_id)?.name, a.repository_id ? linkSource(l) : '', linkCreator(l) ? personName(linkCreator(l)) : '',
-        linkUpdater(l) ? personName(linkUpdater(l)) : '', envLabel(l.environment)].join(' ').toLowerCase();
+      const hay = [l.label, l.url, a.name, site(a.website_id)?.name, linkSource(l), linkCreator(l) ? personName(linkCreator(l)) : '',
+        linkUpdater(l) ? personName(linkUpdater(l)) : '', isFileRow(l) ? 'file ' + (l.mime || '') : envLabel(l.environment)].join(' ').toLowerCase();
       if (!words.every((w) => hay.includes(w))) return false;
     }
     return true;
@@ -3732,17 +4136,19 @@ async function renderLinks() {
   S.linksAll = await loadLinks();
   const all = S.linksAll;
   if (f.source.startsWith('repo:') && !repoById(f.source.slice(5))) f.source = '';
+  if (f.source.startsWith('team:') && !teamLevel(f.source.slice(5))) f.source = '';
+  const teamsList = visibleTeams();
   const projects = S.websites.filter((w) => !w.is_archived);
   const people = [...new Set(all.map(linkCreator).filter(Boolean))].map((id) => ({ id, name: personName(id) })).sort((a, b) => a.name.localeCompare(b.name));
   const repos = S.repos.filter((r) => !r.is_archived);
   view.innerHTML = `
-    <div class="page-head"><div><h1>Links</h1><p>Every link you can open, one by one. Click a link to open it in a new tab.</p></div>
+    <div class="page-head"><div><h1>Links</h1><p>Every link and attached file you can open, one by one. Click one to open it in a new tab.</p></div>
       <div class="row">${perm('export_data') ? `<button class="btn" id="lk-export">${ico('file-down')} Export CSV</button>` : ''}</div></div>
     <div class="toolbar lk-toolbar">
       <div class="search lk-search">${ico('search')}<input class="input" id="lk-q" placeholder="Search name, URL, asset, project or person" value="${esc(f.q)}" aria-label="Search links" autocomplete="off"></div>
       <select class="select" id="lk-source" aria-label="Where">
         <option value="">${isGuest() ? 'All my repositories' : 'All links'}</option>
-        ${isGuest() ? '' : `<option value="team">Team Repository</option>`}
+        ${isGuest() ? '' : teamsList.length > 1 ? `<option value="team">All my teams</option><optgroup label="Teams">${teamsList.map((t) => `<option value="team:${t.id}">${esc(t.name)}</option>`).join('')}</optgroup>` : `<option value="team">Team Repository</option>`}
         ${perm('personal_workspace') && !isGuest() ? `<option value="mine">My Workspace</option>` : ''}
         ${isAdmin() ? `<option value="others">Other people’s personal items</option>` : ''}
         ${repos.length ? `<optgroup label="Repositories">${repos.map((r) => `<option value="repo:${r.id}">${esc(r.name)}</option>`).join('')}</optgroup>` : ''}
@@ -3773,7 +4179,8 @@ function drawLinkResults() {
   const envEl = $('#lk-envs');
   if (envEl) {
     envEl.innerHTML = `<button class="proj-pill ${!f.env ? 'on' : ''}" data-env="" style="--pc:var(--text)">All <span class="pill-n">${base.length}</span></button>`
-      + ENVIRONMENTS.filter(([k]) => counts[k] || f.env === k).map(([k]) => `<button class="proj-pill env-pill ${f.env === k ? 'on' : ''}" data-env="${k}">${envBadge(k)}<span class="pill-n">${counts[k] || 0}</span></button>`).join('');
+      + ENVIRONMENTS.filter(([k]) => counts[k] || f.env === k).map(([k]) => `<button class="proj-pill env-pill ${f.env === k ? 'on' : ''}" data-env="${k}">${envBadge(k)}<span class="pill-n">${counts[k] || 0}</span></button>`).join('')
+      + (counts[FILE_ENV] || f.env === FILE_ENV ? `<button class="proj-pill env-pill ${f.env === FILE_ENV ? 'on' : ''}" data-env="${FILE_ENV}"><span class="file-chip">${ico('paperclip')} Files</span><span class="pill-n">${counts[FILE_ENV] || 0}</span></button>` : '');
     $$('[data-env]', envEl).forEach((b) => b.addEventListener('click', () => { f.env = b.dataset.env; f.limit = 60; drawLinkResults(); }));
   }
   const list = sortLinks(base.filter(linkFilter(f)), f.sort);
@@ -3783,7 +4190,7 @@ function drawLinkResults() {
   box.innerHTML = !list.length
     ? emptyState('link-2', all.length ? 'No links match' : 'No links yet', all.length ? 'Try a different search or clear the filters.' : (isGuest() ? 'Links appear here when they are added to a repository you can open.' : 'Links you add to assets appear here.'),
         filtered ? `<button class="btn" id="lk-clear">Clear filters</button>` : '')
-    : `<div class="lk-summary small muted">${list.length === all.length ? `${list.length.toLocaleString()} link${list.length === 1 ? '' : 's'}` : `${list.length.toLocaleString()} of ${all.length.toLocaleString()} links`}${filtered ? ` · <button class="link-btn" id="lk-clear">Clear filters</button>` : ''}${all.length >= LINK_LIMIT ? ` · showing the ${LINK_LIMIT.toLocaleString()} most recently updated` : ''}</div>
+    : `${S.linkFilesError ? `<div class="notice warn" style="margin-bottom:10px">${ico('triangle-alert')}<div>Files could not be listed: ${esc(S.linkFilesError)}</div></div>` : ''}<div class="lk-summary small muted">${list.length === all.length ? `${list.length.toLocaleString()} item${list.length === 1 ? '' : 's'}` : `${list.length.toLocaleString()} of ${all.length.toLocaleString()} items`}${filtered ? ` · <button class="link-btn" id="lk-clear">Clear filters</button>` : ''}${all.length >= LINK_LIMIT ? ` · showing the ${LINK_LIMIT.toLocaleString()} most recently updated` : ''}</div>
       ${f.view === 'grid' ? `<div class="cards link-cards">${shown.map(linkCard).join('')}</div>` : linkTable(shown)}
       ${list.length > shown.length ? `<div class="pager"><span>Showing ${shown.length} of ${list.length}</span><button class="btn btn-sm" id="lk-more">${ico('chevrons-down')} Show more</button></div>` : ''}`;
   $('#lk-clear', box)?.addEventListener('click', () => {
@@ -3795,35 +4202,37 @@ function drawLinkResults() {
   bindLinkItems(box);
   refreshIcons();
 }
+const fileChip = (l) => `<span class="file-chip" title="${esc(l.mime || 'File')}">${ico(fileIcon(l.mime || ''))} File</span>`;
 function urlParts(u) { try { const x = new URL(u); return { host: x.host.replace(/^www\./, ''), rest: (x.pathname === '/' ? '' : x.pathname) + x.search }; } catch { return { host: u, rest: '' }; } }
 function linkCard(l) {
   const a = l.assets; const w = site(a.website_id); const href = safeUrl(l.url); const parts = urlParts(l.url);
-  const changed = l.updated_at && new Date(l.updated_at) - new Date(l.created_at) > 60000;
-  return `<article class="asset-card link-card" ${href ? `data-href="${esc(href)}" data-lid="${l.id}" tabindex="0" role="link" aria-label="Open ${esc(l.label)} in a new tab"` : ''} style="--pc:${esc(w?.color || repoById(a.repository_id)?.color || '#CBD2DC')}">
-    <div class="lc-top">${envBadge(l.environment)}<span class="ver-chip" title="Version ${l.version || 1}: changed ${Math.max(0, (l.version || 1) - 1)} time${(l.version || 1) === 2 ? '' : 's'}">v${l.version || 1}</span>
-      <span class="open-chip" title="Opened ${linkOpens(l).toLocaleString()} time${linkOpens(l) === 1 ? '' : 's'}">${ico('mouse-pointer-click')}${linkOpens(l).toLocaleString()}</span>
+  const changed = l.updated_at && new Date(l.updated_at) - new Date(l.created_at) > 60000; const file = isFileRow(l);
+  const trk = file ? `data-track-file="${l.fileId}"` : `data-track="${l.id}"`;
+  return `<article class="asset-card link-card ${file ? 'file-card' : ''}" ${href ? `data-href="${esc(href)}" data-lid="${l.id}" tabindex="0" role="link" aria-label="Open ${esc(l.label)} in a new tab"` : ''} style="--pc:${esc(w?.color || repoById(a.repository_id)?.color || teamById(a.team_id)?.color || '#CBD2DC')}">
+    <div class="lc-top">${file ? fileChip(l) : `${envBadge(l.environment)}<span class="ver-chip" title="Version ${l.version || 1}: changed ${Math.max(0, (l.version || 1) - 1)} time${(l.version || 1) === 2 ? '' : 's'}">v${l.version || 1}</span>`}
+      <span class="open-chip" title="Opened ${linkOpens(l).toLocaleString()} time${linkOpens(l) === 1 ? '' : 's'}">${ico('mouse-pointer-click')}<span>${linkOpens(l).toLocaleString()}</span></span>
       <div class="spacer"></div>
       <button class="btn btn-ghost btn-sm btn-icon" data-lcopy="${esc(l.url)}" title="Copy URL" aria-label="Copy URL">${ico('copy')}</button>
       <button class="btn btn-ghost btn-sm btn-icon" data-lmenu="${l.id}" title="More actions" aria-label="More actions">${ico('ellipsis')}</button></div>
-    <div class="lc-title">${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="lc-a" data-track="${l.id}" data-src="links" title="Opens in a new tab">${esc(l.label)}</a>` : esc(l.label)}<span class="lc-go" title="Opens in a new tab">${ico('external-link')}</span></div>
-    <div class="lc-url" title="${esc(l.url)}"><span class="lc-fav">${esc((parts.host[0] || '?').toUpperCase())}</span><span class="lc-host">${esc(parts.host)}</span><span class="lc-path">${esc(parts.rest)}</span></div>
-    <button class="lc-asset" data-lasset="${a.id}" title="Open asset"><span class="dot"></span><span class="lc-asset-name">${esc(a.name)}</span><span class="muted">· ${esc(w?.name || linkSource(l))}</span></button>
+    <div class="lc-title">${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="lc-a" ${trk} data-src="links" title="Opens in a new tab">${esc(l.label)}</a>` : esc(l.label)}<span class="lc-go" title="Opens in a new tab">${ico('external-link')}</span></div>
+    <div class="lc-url" title="${esc(l.url)}">${file ? `<span class="lc-fav file">${ico(fileIcon(l.mime))}</span><span class="lc-host">Google Drive</span><span class="lc-path">${l.size ? esc(fmtBytes(l.size)) : ''}</span>` : `<span class="lc-fav">${esc((parts.host[0] || '?').toUpperCase())}</span><span class="lc-host">${esc(parts.host)}</span><span class="lc-path">${esc(parts.rest)}</span>`}${href ? `<a class="lc-ext" href="${esc(href)}" target="_blank" rel="noopener noreferrer" ${trk} data-src="links" title="Open in a new tab" aria-label="Open in a new tab">${ico('external-link')}</a>` : ''}</div>
+    <button class="lc-asset" ${a.noteId ? `data-lnote="${a.noteId}" title="Open meeting note"` : `data-lasset="${a.id}" title="Open asset"`}><span class="dot"></span>${a.noteId ? ico('notebook-pen', 'style="width:calc(13px * var(--fz));height:calc(13px * var(--fz));flex:none"') : ''}<span class="lc-asset-name">${esc(a.name)}</span><span class="muted">· ${esc(w?.name || linkSource(l))}</span></button>
     <div class="lc-meta">
       <span title="${esc(fmtDateTime(l.created_at))}">${ico('calendar-plus')} ${fmtDate(l.created_at)} · ${esc(personName(linkCreator(l)))}</span>
       ${changed ? `<span title="${esc(fmtDateTime(l.updated_at))}">${ico('pencil-line')} ${timeAgo(l.updated_at)} · ${esc(personName(linkUpdater(l)))}</span>` : ''}
-      ${a.repository_id ? `<span class="lc-src">${ico('folder-lock')} ${esc(linkSource(l))}</span>` : a.is_personal ? `<span class="lc-src">${ico('lock')} ${esc(linkSource(l))}</span>` : ''}
+      ${a.repository_id ? `<span class="lc-src">${ico('folder-lock')} ${esc(linkSource(l))}</span>` : a.is_personal ? `<span class="lc-src">${ico('lock')} ${esc(linkSource(l))}</span>` : w && (visibleTeams().length > 1 || isAdmin()) ? `<span class="lc-src">${ico(teamById(a.team_id)?.icon || 'users')} ${esc(linkSource(l))}</span>` : ''}
     </div>
   </article>`;
 }
 function linkTable(rows) {
   return `<div class="table-wrap"><table class="tbl lk-tbl"><thead><tr><th>Name</th><th>URL</th><th>Environment</th><th class="hide-sm">Asset · project</th><th>Version</th><th title="Times opened">Opens</th><th class="hide-sm">Created</th><th class="hide-sm">Created by</th><th>Last updated</th><th></th></tr></thead><tbody>
-    ${rows.map((l) => { const a = l.assets; const w = site(a.website_id); const href = safeUrl(l.url); return `<tr class="click" ${href ? `data-href="${esc(href)}" data-lid="${l.id}" title="Opens in a new tab"` : ''} style="--pc:${esc(w?.color || '#CBD2DC')}">
-      <td><div class="name-cell"><span class="rail" style="height:calc(22px * var(--fz))"></span><span style="font-weight:550">${esc(l.label)}</span></div></td>
-      <td class="lk-url-cell">${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="${esc(l.url)} (opens in a new tab)" data-track="${l.id}" data-src="links">${esc(l.url)}${ico('external-link', 'class="nt"')}</a>` : esc(l.url)}</td>
-      <td>${envBadge(l.environment)}</td>
-      <td class="hide-sm lk-asset"><button class="link-btn" data-lasset="${a.id}" title="${esc(a.name)}">${esc(a.name)}</button><div class="small muted" title="${esc([w?.name, a.repository_id || !w ? linkSource(l) : ''].filter(Boolean).join(' · '))}">${esc([w?.name, a.repository_id || !w ? linkSource(l) : ''].filter(Boolean).join(' · '))}</div></td>
-      <td><span class="ver-chip">v${l.version || 1}</span></td>
-      <td class="nowrap">${linkOpens(l).toLocaleString()}</td>
+    ${rows.map((l) => { const a = l.assets; const w = site(a.website_id); const href = safeUrl(l.url); const file = isFileRow(l); const trk = file ? `data-track-file="${l.fileId}"` : `data-track="${l.id}"`; return `<tr class="click" ${href ? `data-href="${esc(href)}" data-lid="${l.id}" title="Opens in a new tab"` : ''} style="--pc:${esc(w?.color || '#CBD2DC')}">
+      <td><div class="name-cell"><span class="rail" style="height:calc(22px * var(--fz))"></span>${file ? ico(fileIcon(l.mime), 'style="width:calc(15px * var(--fz));height:calc(15px * var(--fz));flex:none;color:#4F46E5"') : ''}<span style="font-weight:550">${esc(l.label)}</span></div></td>
+      <td class="lk-url-cell">${href ? `<a class="url-a" href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="${esc(l.url)} (opens in a new tab)" ${trk} data-src="links"><span class="url-txt">${esc(file ? 'drive.google.com' + (urlParts(l.url).rest || '') : l.url)}</span>${ico('external-link', 'class="nt"')}</a>` : esc(l.url)}</td>
+      <td>${file ? fileChip(l) : envBadge(l.environment)}</td>
+      <td class="hide-sm lk-asset"><button class="link-btn" ${a.noteId ? `data-lnote="${a.noteId}"` : `data-lasset="${a.id}"`} title="${esc(a.name)}">${esc(a.name)}</button><div class="small muted" title="${esc([w?.name, a.repository_id || !w ? linkSource(l) : ''].filter(Boolean).join(' · '))}">${esc([w?.name, a.repository_id || !w ? linkSource(l) : ''].filter(Boolean).join(' · '))}</div></td>
+      <td>${file ? '<span class="small muted">—</span>' : `<span class="ver-chip">v${l.version || 1}</span>`}</td>
+      <td class="nowrap" data-lopens>${linkOpens(l).toLocaleString()}</td>
       <td class="hide-sm nowrap" title="${esc(fmtDateTime(l.created_at))}">${fmtDate(l.created_at)}</td>
       <td class="hide-sm nowrap">${esc(personName(linkCreator(l)))}</td>
       <td class="nowrap" title="${esc(fmtDateTime(l.updated_at))}">${timeAgo(l.updated_at)}<div class="small muted">${esc(personName(linkUpdater(l)))}</div></td>
@@ -3831,7 +4240,7 @@ function linkTable(rows) {
   </tbody></table></div>`;
 }
 function bindLinkItems(root) {
-  const open = (el) => { if (el.dataset.href) { window.open(el.dataset.href, '_blank', 'noopener,noreferrer'); trackLink(el.dataset.lid, 'links'); } };
+  const open = (el) => { if (!el.dataset.href) return; window.open(el.dataset.href, '_blank', 'noopener,noreferrer'); const id = el.dataset.lid; if (id.startsWith('f:')) trackFile(id.slice(2), 'links'); else trackLink(id, 'links'); };
   $$('[data-href]', root).forEach((el) => {
     el.addEventListener('click', (e) => { if (e.target.closest('a,button')) return; open(el); });
     el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === el) open(el); });
@@ -3839,9 +4248,22 @@ function bindLinkItems(root) {
   $$('[data-lmenu]', root).forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); openLinkMenu(b, (S.linksAll || []).find((x) => x.id === b.dataset.lmenu)); }));
   $$('[data-lcopy]', root).forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); copyText(b.dataset.lcopy); }));
   $$('[data-lasset]', root).forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); openAssetDrawer(b.dataset.lasset); }));
+  $$('[data-lnote]', root).forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); openNoteDrawer(b.dataset.lnote); }));
 }
 function openLinkMenu(btn, l) {
   if (!l) return;
+  if (isFileRow(l)) {
+    const p = openPopover(btn, `<button class="pop-item" data-lm="parent">${ico(l.assets.noteId ? 'notebook-pen' : 'panel-right-open')} Open ${l.assets.noteId ? 'meeting note' : 'asset details'}</button>
+      ${isAdmin() ? `<button class="pop-item" data-lm="who">${ico('users')} Who opened it</button>` : ''}
+      <button class="pop-item" data-lm="copy">${ico('copy')} Copy Drive link</button>`);
+    $$('[data-lm]', p).forEach((b) => b.addEventListener('click', () => {
+      closePopover(); const k = b.dataset.lm;
+      if (k === 'parent') { if (l.assets.noteId) openNoteDrawer(l.assets.noteId); else openAssetDrawer(l.assets.id); }
+      else if (k === 'who') openWhoOpened({ fileId: l.fileId, title: l.label });
+      else if (k === 'copy') copyText(l.url);
+    }));
+    return;
+  }
   const edit = canEditAsset(l.assets);
   const p = openPopover(btn, `
     <button class="pop-item" data-lm="asset">${ico('panel-right-open')} Open asset details</button>
@@ -3883,7 +4305,7 @@ function openLinkEditModal(l) {
 }
 function exportLinks() {
   const f = S.lk; const list = sortLinks((S.linksAll || []).filter(linkFilter(f)), f.sort);
-  const csv = toCSV(list, [['label', 'Name'], ['url', 'URL'], [(l) => envLabel(l.environment), 'Environment'], [(l) => l.version || 1, 'Version'],
+  const csv = toCSV(list, [['label', 'Name'], ['url', 'URL'], [(l) => (isFileRow(l) ? 'File' : envLabel(l.environment)), 'Environment'], [(l) => (isFileRow(l) ? '' : l.version || 1), 'Version'],
     [(l) => l.assets?.name || '', 'Asset'], [(l) => site(l.assets?.website_id)?.name || '', 'Project'], [(l) => linkSource(l), 'Where'],
     [(l) => linkOpens(l), 'Opens'], ['created_at', 'Created (UTC)'], [(l) => personName(linkCreator(l)), 'Created by'], ['updated_at', 'Last updated (UTC)'], [(l) => personName(linkUpdater(l)), 'Last updated by']]);
   downloadBlob(`links-${isoDate(new Date())}.csv`, new Blob([csv], { type: 'text/csv;charset=utf-8' }));
@@ -4067,7 +4489,7 @@ async function openUserReposModal(userId) {
 
 /* ============================ Notifications =============================== */
 const NOTIF_ICONS = { asset_created: 'library', url_updated: 'link', meeting_note_created: 'notebook-pen', action_assigned: 'list-todo', deadline: 'calendar-clock',
-  sync_failed: 'cloud-off', user_pending: 'user-plus', account_approved: 'circle-check', role_changed: 'user-cog', repo_access: 'folder-lock' };
+  sync_failed: 'cloud-off', user_pending: 'user-plus', account_approved: 'circle-check', role_changed: 'user-cog', repo_access: 'folder-lock', team_added: 'users' };
 async function loadUnread() {
   const { count } = await S.sb.from('notifications').select('id', { count: 'exact', head: true }).eq('user_id', me()).eq('is_read', false);
   S.unread = count || 0;
@@ -4092,7 +4514,8 @@ async function openNotifications(anchor) {
       if (n.resource_type === 'asset') openAssetDrawer(n.resource_id);
       else if (n.resource_type === 'meeting_note') openNoteDrawer(n.resource_id);
       else if (n.resource_type === 'repository') { reloadRepos().then(() => go('repo/' + n.resource_id, true)); }
-      else if (n.type === 'user_pending' && isAdmin()) { S.settingsTab = 'users'; go('settings', true); }
+      else if (n.type === 'user_pending' && isAnyTeamAdmin()) { S.settingsTab = isAdmin() ? 'users' : 'teams'; go('settings', true); }
+      else if (n.type === 'team_added') { loadTeams().then(() => { renderShell(); refreshCurrent(); if (n.resource_id && teamLevel(n.resource_id)) openResource('team', n.resource_id); }); }
       else if (n.type === 'account_approved' || n.type === 'role_changed') location.reload();
     }));
   };
@@ -4239,7 +4662,7 @@ async function openQuickUpload() {
   const el = m.el; let fq = null; let assets = [];
   const loadAssets = async () => {
     const v = $('#qu-proj', el).value;
-    let q = S.sb.from('assets').select('id,name,is_personal,owner_id,is_locked,created_by,visibility,website_id,repository_id').eq('is_archived', false).order('name').limit(500);
+    let q = S.sb.from('assets').select('id,name,is_personal,owner_id,is_locked,created_by,visibility,website_id,repository_id,team_id').eq('is_archived', false).order('name').limit(500);
     q = v === 'personal' ? q.eq('is_personal', true).eq('owner_id', me()) : v.startsWith('repo:') ? q.eq('repository_id', v.slice(5)) : v ? q.eq('website_id', v) : q;
     try { assets = (await must(q)).filter(canEditAsset); } catch (e) { assets = []; toast(errMsg(e), 'error'); }
     $('#qu-asset', el).innerHTML = `<option value="">${assets.length ? 'Choose an asset' : 'No assets you can edit here'}</option>${assets.map((a) => `<option value="${a.id}">${esc(a.name)}${a.is_personal ? ' (personal)' : a.repository_id ? ` (${esc(repoById(a.repository_id)?.name || 'repository')})` : ''}</option>`).join('')}`;
@@ -4250,8 +4673,8 @@ async function openQuickUpload() {
     const a = assets.find((x) => x.id === $('#qu-asset', el).value);
     if (!a) { $('#qu-files-wrap', el).innerHTML = '<p class="small muted">Choose an asset first.</p>'; $('#qu-go', el).disabled = true; return; }
     const repo = a.is_personal ? 'personal' : a.repository_id ? 'repo' : 'team';
-    $('#qu-files-wrap', el).innerHTML = fileQueueWidget('qu-files', repo, a.owner_id, a.repository_id); refreshIcons();
-    fq = bindFileQueue($('#qu-files', el)); $('#qu-go', el).disabled = !canUpload(repo, a.owner_id);
+    $('#qu-files-wrap', el).innerHTML = fileQueueWidget('qu-files', repo, a.owner_id, a.repository_id, a.team_id); refreshIcons();
+    fq = bindFileQueue($('#qu-files', el)); $('#qu-go', el).disabled = !canUpload(repo, a.owner_id, a.team_id);
   });
   $('#qu-go', el).addEventListener('click', (e) => busy(e.currentTarget, async () => {
     const id = $('#qu-asset', el).value;
