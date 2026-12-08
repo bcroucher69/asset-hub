@@ -3472,12 +3472,13 @@ async function renderDriveFolder(R, folderId) {
         ${canEdit ? `<button class="btn" id="dv-newf">${ico('folder-plus')} New folder</button><button class="btn btn-primary" id="dv-up">${ico('upload')} Upload</button><input type="file" id="dv-file" multiple hidden>` : ''}</div></div>
     ${repoTabs(R, 'drive')}
     <div class="drv-status">${mc.mirror_synced_at ? `${ico('cloud')} In step with Google Drive · checked ${timeAgo(mc.mirror_synced_at)}` : ''}${st.queue ? ` · <span class="spin">${ico('loader')}</span> still reading ${st.queue} folder${st.queue === 1 ? '' : 's'} from Drive` : ''}
-      <button class="btn btn-ghost btn-sm" id="dv-sync" data-busy="Syncing">${ico('refresh-cw')} Sync now</button></div>
+      <button class="btn btn-ghost btn-sm" id="dv-sync" data-busy="Syncing">${ico('refresh-cw')} Sync now</button>
+      ${isAdmin() || canEdit ? `<button class="btn btn-ghost btn-sm" id="dv-check" data-busy="Reading" title="Compare this folder with Google Drive and fix the hub's copy">${ico('folder-sync')} Re-read this folder</button>` : ''}</div>
     <div class="toolbar"><div class="search">${ico('search')}<input class="input" id="dv-q" placeholder="Search files and folders in ${esc(R.name)}" value="${esc(d.q)}" aria-label="Search this repository"></div></div>
     ${qtxt ? `<div class="drv-crumbs"><span class="small muted">Results for “${esc(qtxt)}” in all of ${esc(R.name)}</span><button id="dv-clear">${ico('x')}<span>Clear</span></button></div>`
       : `<nav class="drv-crumbs" aria-label="Folder path"><button data-dfolder="${R.drive_folder_id}" ${isRoot ? 'aria-current="page"' : ''}>${ico('folder-open')}<span>${esc(R.name)}</span></button>${crumbs.map((c, i) => `<span class="sep">${ico('chevron-right')}</span><button data-dfolder="${c.drive_id}" ${i === crumbs.length - 1 ? 'aria-current="page"' : ''}><span>${esc(c.name)}</span></button>`).join('')}</nav>`}
     <div id="dv-area">
-    ${!rows.length ? emptyState(qtxt ? 'search-x' : 'folder-open', qtxt ? 'Nothing matches' : 'This folder is empty', qtxt ? 'Try another word. Search looks at names in every folder of this repository.' : st.queue ? 'The folder is still being read from Google Drive. This page updates on its own.' : canEdit ? 'Upload files or create a folder here, or add them in Google Drive: they appear here automatically.' : 'Files added to this folder in Google Drive appear here automatically.') : ''}
+    ${!rows.length ? emptyState(qtxt ? 'search-x' : 'folder-open', qtxt ? 'Nothing matches' : 'This folder is empty', qtxt ? 'Try another word. Search looks at names in every folder of this repository.' : st.queue ? 'The folder is still being read from Google Drive. This page updates on its own.' : canEdit ? `Upload files or create a folder here, or add them in Google Drive: they appear here automatically. Expected files here? Click “Re-read this folder”: it shows what the team Google account${mc.google_email ? ` (${mc.google_email})` : ''} sees in this folder.` : 'Files added to this folder in Google Drive appear here automatically.') : ''}
     ${folders.length ? `<div class="drv-sec">Folders · ${folders.length}</div><div class="drv-folders">${folders.map((x) => `<button class="drv-folder" data-dfolder="${x.drive_id}" title="${esc(x.name)}"><span class="fi">${ico('folder')}</span><span style="min-width:0"><div class="nm">${esc(x.name)}</div>${qtxt ? `<div class="in">in ${esc(parentName(x.parent_drive_id))}</div>` : ''}</span></button>`).join('')}</div>` : ''}
     ${files.length ? `<div class="drv-sec">Files · ${files.length}${rows.length >= 1000 ? ' (first 1,000)' : ''}</div>
       <div class="table-wrap"><table class="tbl drv-tbl"><thead><tr><th>Name</th><th class="hide-sm">Modified</th><th class="hide-sm" style="text-align:right">Size</th><th style="width:1%"></th></tr></thead><tbody>
@@ -3498,6 +3499,14 @@ async function renderDriveFolder(R, folderId) {
   $('#dv-q', view).addEventListener('input', debounce((e) => { d.q = e.target.value; renderDriveFolder(R, folderId).then(() => { const i = $('#dv-q'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }); }, 300));
   $('#dv-clear', view)?.addEventListener('click', () => { d.q = ''; renderDriveFolder(R, folderId); });
   $('#dv-access', view)?.addEventListener('click', () => openRepoAccessModal(R.id));
+  $('#dv-check', view)?.addEventListener('click', (e) => busy(e.currentTarget, async () => {
+    try {
+      const r = await driveCall('mirror_check', { repository_id: R.id, folder: qtxt ? R.drive_folder_id : folderId });
+      const d0 = r.in_drive || {};
+      toast(`Google Drive has ${d0.folders} folder${d0.folders === 1 ? '' : 's'} and ${d0.files} file${d0.files === 1 ? '' : 's'} here${r.added?.length ? ` · ${r.added.length} added to the hub: ${r.added.slice(0, 5).join(', ')}${r.added.length > 5 ? '…' : ''}` : ' · the hub already matched'}${r.removed ? ` · ${r.removed} removed` : ''}${r.subfolders_queued ? ` · ${r.subfolders_queued} sub-folder${r.subfolders_queued === 1 ? ' is' : 's are'} being re-read` : ''}.`, d0.folders + d0.files ? 'info' : 'error', 9000);
+      await reloadDrive().catch(() => {}); route();
+    } catch (ex) { toast(errMsg(ex), 'error', 9000); }
+  }));
   $('#dv-sync', view).addEventListener('click', (e) => busy(e.currentTarget, async () => { const r = await mirrorSyncNow(isAdmin()); if (r?.skipped === 'recent') toast('Checked moments ago. Changes in Drive show up within a minute.', 'info'); route(); }));
   $$('[data-ddl]', view).forEach((b) => b.addEventListener('click', () => busy(b, async () => {
     const it = rows.find((x) => x.id === b.dataset.ddl);
@@ -3554,7 +3563,9 @@ function mirrorCardHtml() {
         <dt>New categories open to</dt><dd><select class="select sm" id="mm-access" style="width:auto"><option value="none" ${c.mirror_members_access === 'none' ? 'selected' : ''}>Administrators only</option><option value="viewer" ${(c.mirror_members_access || 'viewer') === 'viewer' ? 'selected' : ''}>Everyone on the team (view)</option><option value="editor" ${c.mirror_members_access === 'editor' ? 'selected' : ''}>Everyone on the team (view and upload)</option></select>
           <label class="checkbox small" style="margin-top:6px"><input type="checkbox" id="mm-apply"> Also apply to existing categories</label></dd></dl>
       <div class="row wrap" style="gap:8px"><button class="btn ${c.mirror_root_id ? '' : 'btn-primary'}" id="mm-pick">${ico('folder-search')} ${c.mirror_root_id ? 'Change folder' : 'Choose folder'}</button>
-        ${c.mirror_root_id ? `<button class="btn" id="mm-sync" data-busy="Syncing">${ico('refresh-cw')} Sync now</button><button class="btn" id="mm-stop" style="color:var(--danger)">${ico('circle-stop')} Stop mirroring</button>` : ''}</div>
+        ${c.mirror_root_id ? `<button class="btn" id="mm-sync" data-busy="Syncing">${ico('refresh-cw')} Sync now</button><button class="btn" id="mm-rescan" data-busy="Re-reading" title="Read every folder again from Google Drive">${ico('folder-sync')} Re-read everything</button><button class="btn" id="mm-stop" style="color:var(--danger)">${ico('circle-stop')} Stop mirroring</button>` : ''}</div>
+      ${c.mirror_root_id && c.root_folder_id && c.mirror_root_id === c.root_folder_id ? `<div class="notice warn" style="margin-top:12px">${ico('triangle-alert')}<div>You are mirroring <b>${esc(c.mirror_root_name || 'Centralized Asset Hub')}</b>, the folder the hub itself stores uploads in. Its sub-folders (Team Repository, Meeting Notes) become categories instead of your client folders. Click <b>Change folder</b> and choose the folder that contains Restaurant Association, Plum, Altametrics…</div></div>` : ''}
+      <p class="small muted" style="margin:10px 0 0">The mirror shows what the team Google account <b>${esc(c.google_email || '')}</b> can see: folders in its My Drive, folders shared with it (also as shortcuts) and Shared drives it belongs to. Folders that belong to another account must be shared with it first.</p>
       <p class="small muted" style="margin:10px 0 0">Each category becomes a repository: give access per category in Repositories → Manage access, including to Repository-only clients. Clients only ever see their own categories.</p>`}
   </div>`;
 }
@@ -3579,12 +3590,26 @@ function bindMirrorCard(body) {
     catch (ex) { toast(errMsg(ex), 'error'); }
   });
   $('#mm-pick', body)?.addEventListener('click', () => openMirrorPicker());
+  $('#mm-rescan', body)?.addEventListener('click', (e) => busy(e.currentTarget, async () => {
+    try {
+      let r = await driveCall('mirror_rescan');
+      const t = toast(`Re-reading ${r.queued} folders from Google Drive…`, 'info', 600000);
+      for (let i = 0; i < 60 && (r?.summary?.queue || 0) > 0; i++) {
+        if (t) t.textContent = `Re-reading from Google Drive… ${r.summary.queue} folder${r.summary.queue === 1 ? '' : 's'} left`;
+        r = await driveCall('mirror_sync', { force: 'true' });
+      }
+      t?.remove?.(); await reloadDrive(); await reloadRepos();
+      const st = S.drive.team?.mirror_stats || {};
+      toast(`Done: ${st.categories ?? 0} categories, ${st.folders ?? 0} folders, ${st.files ?? 0} files${st.queue ? ` (${st.queue} folders still queued; they continue in the background)` : ''}`, 'info', 8000);
+      renderSettings();
+    } catch (ex) { toast(errMsg(ex), 'error', 8000); }
+  }));
 }
 function openMirrorPicker() {
-  let chosen = null;
+  let chosen = null; let top = 'root';
   const m = openModal({ title: 'Choose the folder to mirror', size: 'wide',
     body: `<p class="small muted" style="margin:0 0 10px">Pick the folder that <b>contains</b> your category folders (for example a folder holding Restaurant Association, Plum and Altametrics). Its sub-folders become repositories.</p>
-      <div class="row wrap" style="gap:6px;margin-bottom:10px"><div class="seg"><button class="on" data-mroot="root">${ico('hard-drive')} My Drive</button><button data-mroot="shared">${ico('users')} Shared with me</button></div>
+      <div class="row wrap" style="gap:6px;margin-bottom:10px"><div class="seg"><button class="on" data-mroot="root">${ico('hard-drive')} My Drive</button><button data-mroot="shared">${ico('users')} Shared with me</button><button data-mroot="drives">${ico('server')} Shared drives</button></div>
         <input class="input" id="mp-link" placeholder="…or paste a Drive folder link" style="flex:1;min-width:200px"></div>
       <nav class="drv-crumbs" id="mp-path"></nav><div class="mirror-pick" id="mp-list">${loadingBlock()}</div><div id="mp-err" class="err-text" style="margin-top:8px"></div>`,
     foot: `<span class="small muted" id="mp-sel" style="margin-right:auto"></span><button class="btn" data-close>Cancel</button><button class="btn btn-primary" id="mp-go" data-busy="Reading Drive" disabled>${ico('check')} Mirror this folder</button>` });
@@ -3593,10 +3618,12 @@ function openMirrorPicker() {
     $('#mp-list', el).innerHTML = loadingBlock(); $('#mp-err', el).textContent = '';
     try {
       const r = await driveCall('mirror_browse', { parent });
-      chosen = parent === 'root' || parent === 'shared' ? null : { id: parent, name: r.path[r.path.length - 1]?.name || 'Folder' };
-      $('#mp-path', el).innerHTML = `<button data-mp="${parent === 'shared' ? 'shared' : 'root'}">${ico(parent === 'shared' ? 'users' : 'hard-drive')}<span>${parent === 'shared' ? 'Shared with me' : 'My Drive'}</span></button>${r.path.map((p, i) => `<span class="sep">${ico('chevron-right')}</span><button data-mp="${p.id}" ${i === r.path.length - 1 ? 'aria-current="page"' : ''}><span>${esc(p.name)}</span></button>`).join('')}`;
+      chosen = ['root', 'shared', 'drives'].includes(parent) ? null : { id: parent, name: r.path[r.path.length - 1]?.name || 'Folder' };
+      if (['root', 'shared', 'drives'].includes(parent)) top = parent;
+      $('#mp-path', el).innerHTML = `<button data-mp="${top}">${ico(top === 'shared' ? 'users' : top === 'drives' ? 'server' : 'hard-drive')}<span>${top === 'shared' ? 'Shared with me' : top === 'drives' ? 'Shared drives' : 'My Drive'}</span></button>${r.path.map((p, i) => `<span class="sep">${ico('chevron-right')}</span><button data-mp="${p.id}" ${i === r.path.length - 1 ? 'aria-current="page"' : ''}><span>${esc(p.name)}</span></button>`).join('')}`;
       $('#mp-list', el).innerHTML = r.folders.length ? r.folders.map((f) => `<button data-mp="${f.id}">${ico('folder')}<span>${esc(f.name)}</span></button>`).join('') : `<div class="small muted" style="padding:14px">No sub-folders here.</div>`;
-      $('#mp-sel', el).innerHTML = chosen ? `Selected: <b>${esc(chosen.name)}</b> (${r.folders.length} sub-folder${r.folders.length === 1 ? '' : 's'} will become categories)` : 'Open a folder to select it';
+      const own = chosen && chosen.id === S.drive.team?.root_folder_id;
+      $('#mp-sel', el).innerHTML = chosen ? `Selected: <b>${esc(chosen.name)}</b> (${r.folders.length} sub-folder${r.folders.length === 1 ? '' : 's'} will become categories)${own ? ` · <span style="color:var(--warn)">${ico('triangle-alert', 'style="width:13px;height:13px;vertical-align:-2px"')} this is the hub's own upload folder, not your client folders</span>` : ''}` : (top === 'drives' ? 'Open a Shared drive, then the folder to mirror' : 'Open a folder to select it');
       $('#mp-go', el).disabled = !chosen;
       refreshIcons();
       $$('[data-mp]', el).forEach((b) => b.addEventListener('click', () => { if (!b.getAttribute('aria-current')) load(b.dataset.mp); }));
