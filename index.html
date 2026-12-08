@@ -3471,7 +3471,8 @@ async function renderDriveFolder(R, folderId) {
         <a class="btn" href="${esc(safeUrl(folderLink) || '#')}" target="_blank" rel="noopener noreferrer" title="Needs access to this folder in Google Drive">${gdLogo()} Open in Drive</a>
         ${canEdit ? `<button class="btn" id="dv-newf">${ico('folder-plus')} New folder</button><button class="btn btn-primary" id="dv-up">${ico('upload')} Upload</button><input type="file" id="dv-file" multiple hidden>` : ''}</div></div>
     ${repoTabs(R, 'drive')}
-    <div class="drv-status">${mc.mirror_synced_at ? `${ico('cloud')} In step with Google Drive · checked ${timeAgo(mc.mirror_synced_at)}` : ''}${st.queue ? ` · <span class="spin">${ico('loader')}</span> still reading ${st.queue} folder${st.queue === 1 ? '' : 's'} from Drive` : ''}
+    ${mc.mirror_error ? `<div class="notice err" style="margin-bottom:10px">${ico('circle-alert')}<div><b>The hub could not read everything from Google Drive</b> (${timeAgo(mc.mirror_error_at)}): ${esc(mc.mirror_error)}</div></div>` : ''}
+    <div class="drv-status">${mc.mirror_synced_at ? `${ico('cloud')} ${mc.mirror_error ? 'Last checked' : 'In step with Google Drive · checked'} ${timeAgo(mc.mirror_synced_at)}` : ''}${st.queue ? ` · <span class="spin">${ico('loader')}</span> still reading ${st.queue} folder${st.queue === 1 ? '' : 's'} from Drive` : ''}
       <button class="btn btn-ghost btn-sm" id="dv-sync" data-busy="Syncing">${ico('refresh-cw')} Sync now</button>
       ${isAdmin() || canEdit ? `<button class="btn btn-ghost btn-sm" id="dv-check" data-busy="Reading" title="Compare this folder with Google Drive and fix the hub's copy">${ico('folder-sync')} Re-read this folder</button>` : ''}</div>
     <div class="toolbar"><div class="search">${ico('search')}<input class="input" id="dv-q" placeholder="Search files and folders in ${esc(R.name)}" value="${esc(d.q)}" aria-label="Search this repository"></div></div>
@@ -3492,6 +3493,15 @@ async function renderDriveFolder(R, folderId) {
       </tbody></table></div>` : ''}
     </div>`;
   refreshIcons();
+  // Opening a folder reads it again from Google Drive (at most every 30 seconds), so it shows what Drive has now.
+  if (!qtxt && !d.autoBusy) {
+    d.autoBusy = true;
+    driveCall('mirror_check', { repository_id: R.id, folder: folderId, auto: 'true' }).then(async (r) => {
+      d.autoBusy = false;
+      const stillHere = S.route === 'repo' && S.routeParam === R.id && (S.routeSub || R.drive_folder_id) === folderId;
+      if (stillHere && (r?.added?.length || r?.removed || r?.updated) && !modalStack.length && !drawerState) { await reloadDrive().catch(() => {}); route(); }
+    }, async () => { d.autoBusy = false; await reloadDrive().catch(() => {}); });
+  }
   if (!qtxt) recordRecent(isRoot ? 'repository' : 'drive_folder', isRoot ? R.id : folderId, isRoot ? R.name : current.name, isRoot ? 'Google Drive category' : `Drive folder in ${R.name}`, R.id);
   $$('[data-dpv]', view).forEach((b) => b.addEventListener('click', () => { const it = rows.find((x) => x.id === b.dataset.dpv); if (it) openDrivePreview(R, it); }));
   const open = (fid) => { d.q = ''; go(`repo/${R.id}` + (fid && fid !== R.drive_folder_id ? '/' + fid : '')); };
@@ -3558,6 +3568,7 @@ function mirrorCardHtml() {
       <button class="btn btn-primary" id="mm-full" data-busy="Opening Google">${ico('shield-check')} Allow full Drive access</button>`
     : `<dl class="kv" style="grid-template-columns:170px 1fr;margin-bottom:12px">
         <dt>Mirrored folder</dt><dd>${c.mirror_root_id ? `${ico('folder-open')} <b>${esc(c.mirror_root_name || 'Folder')}</b> <a class="small" href="https://drive.google.com/drive/folders/${esc(c.mirror_root_id)}" target="_blank" rel="noopener noreferrer">open in Drive</a>` : '<span class="muted">None yet</span>'}</dd>
+        ${c.mirror_error ? `<dt>Problem</dt><dd style="color:var(--danger)">${ico('circle-alert', 'style="width:14px;height:14px;vertical-align:-2px"')} ${esc(c.mirror_error)} <span class="muted small">(${timeAgo(c.mirror_error_at)})</span></dd>` : ''}
         ${c.mirror_root_id ? `<dt>Contents</dt><dd>${(st.categories ?? 0).toLocaleString()} categories · ${(st.folders ?? 0).toLocaleString()} folders · ${(st.files ?? 0).toLocaleString()} files${st.bytes ? ` · ${fmtBytes(st.bytes)}` : ''}${st.queue ? ` · <b>${st.queue} folders still to read</b>` : ''}</dd>
           <dt>Last checked</dt><dd>${c.mirror_synced_at ? fmtDateTime(c.mirror_synced_at) : '—'}</dd>` : ''}
         <dt>New categories open to</dt><dd><select class="select sm" id="mm-access" style="width:auto"><option value="none" ${c.mirror_members_access === 'none' ? 'selected' : ''}>Administrators only</option><option value="viewer" ${(c.mirror_members_access || 'viewer') === 'viewer' ? 'selected' : ''}>Everyone on the team (view)</option><option value="editor" ${c.mirror_members_access === 'editor' ? 'selected' : ''}>Everyone on the team (view and upload)</option></select>
