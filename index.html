@@ -729,6 +729,47 @@ body{background:
 .repo-ico svg.lucide{width:calc(18px * var(--fz));height:calc(18px * var(--fz))}
 .repo-ico.sm{width:calc(26px * var(--fz));height:calc(26px * var(--fz));border-radius:8px}
 .repo-ico.sm svg.lucide{width:calc(14px * var(--fz));height:calc(14px * var(--fz))}
+.drv-tabs{margin:2px 0 16px}
+.asset-card.repo-card .foot{flex-wrap:wrap;row-gap:6px}
+.drv-acts{display:flex;align-items:center;gap:2px;justify-content:flex-end}
+@media (max-width:720px){.page-head > .row{flex-wrap:wrap}}
+.drv-tabs .gd-logo{width:calc(15px * var(--fz));height:calc(15px * var(--fz))}
+.drv-crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:2px;margin:0 0 14px;font-size:calc(14px * var(--fz))}
+.drv-crumbs button{border:0;background:transparent;padding:4px 8px;border-radius:6px;color:var(--text-2);cursor:pointer;font:inherit;display:inline-flex;align-items:center;gap:6px;max-width:260px}
+.drv-crumbs button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drv-crumbs button:hover{background:var(--surface-2);color:var(--text)}
+.drv-crumbs button[aria-current]{color:var(--text);font-weight:650;cursor:default;background:transparent}
+.drv-crumbs .sep{color:var(--muted);display:inline-flex}
+.drv-crumbs .sep svg.lucide{width:calc(14px * var(--fz));height:calc(14px * var(--fz))}
+.drv-sec{font-size:calc(12px * var(--fz));font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:4px 0 10px}
+.drv-folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(200px * var(--fz)),1fr));gap:10px;margin-bottom:22px}
+.drv-folder{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--border);border-radius:11px;background:var(--surface);cursor:pointer;text-align:left;font:inherit;color:var(--text);min-width:0;transition:border-color .15s,box-shadow .15s,transform .15s}
+.drv-folder:hover{border-color:#B9C7E8;box-shadow:var(--sh-1);transform:translateY(-1px)}
+.drv-folder .fi{flex:none;color:#5F6368;display:grid;place-items:center}
+.drv-folder .fi svg.lucide{width:calc(20px * var(--fz));height:calc(20px * var(--fz));fill:#5F6368;fill-opacity:.18}
+.drv-folder .nm{font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.drv-folder .in{font-size:calc(11.5px * var(--fz));color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drv-tbl td{vertical-align:middle}
+.drv-name{display:flex;align-items:center;gap:10px;min-width:0}
+.drv-name .ti{flex:none;width:calc(30px * var(--fz));height:calc(30px * var(--fz));border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--tc) 12%,white);color:var(--tc)}
+.drv-name .ti svg.lucide{width:calc(16px * var(--fz));height:calc(16px * var(--fz))}
+.drv-name a{color:var(--text);text-decoration:none;font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.drv-name a:hover{color:var(--accent);text-decoration:underline}
+.drv-name .sub{font-size:calc(11.5px * var(--fz));color:var(--muted)}
+.drv-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:calc(12.5px * var(--fz));color:var(--muted);margin:-6px 0 14px}
+.drv-status .spin{animation:spin 1s linear infinite;display:inline-flex}
+.drv-status .spin svg.lucide{width:calc(13px * var(--fz));height:calc(13px * var(--fz))}
+@keyframes spin{to{transform:rotate(360deg)}}
+.drv-drop{outline:2px dashed var(--accent);outline-offset:6px;border-radius:12px}
+.repo-sec-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
+.repo-sec-h h2{margin:0;display:flex;align-items:center;gap:8px;font-size:calc(17px * var(--fz))}
+.repo-sec-h .gd-logo{width:calc(18px * var(--fz));height:calc(18px * var(--fz))}
+.repo-card.drv .repo-ico{background:linear-gradient(135deg,#4C8DF6,#1A73E8)}
+.mirror-pick{border:1px solid var(--border);border-radius:10px;max-height:calc(320px * var(--fz));overflow:auto;background:var(--surface)}
+.mirror-pick button{display:flex;width:100%;align-items:center;gap:10px;border:0;border-bottom:1px solid var(--border);background:transparent;padding:10px 12px;cursor:pointer;font:inherit;color:var(--text);text-align:left}
+.mirror-pick button:last-child{border-bottom:0}
+.mirror-pick button:hover{background:var(--surface-2)}
+.mirror-pick button svg.lucide{color:#5F6368;flex:none}
 .repo-card{cursor:pointer}
 .repo-card .rc-top{display:flex;align-items:center;gap:8px}
 .repo-card.archived{opacity:.7}
@@ -809,6 +850,114 @@ button.open-chip[data-who-url]:hover{filter:brightness(.95)}
 .asset-card .foot .it-type svg.lucide{color:var(--tc)}
 .asset-card .foot .it-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+/* ---- Health checks, project page, saved views, Drive activity ---- */
+.hdot{width:calc(9px * var(--fz));height:calc(9px * var(--fz));border-radius:50%;flex:none;display:inline-block;background:#B8C0CD;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+.hdot.hs-ok{background:var(--success)}.hdot.hs-broken{background:var(--danger)}.hdot.hs-login{background:#C98A00}.hdot.hs-failing{background:#E5701A}.hdot.hs-skipped{background:#9AA3B2}
+.hdot.hs-none{background:transparent;box-shadow:inset 0 0 0 1.5px #9AA3B2}
+.hcell{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.hcell .ht{display:flex;flex-direction:column;line-height:1.25;font-size:calc(13px * var(--fz))}
+.hcell .hs{font-size:calc(11.5px * var(--fz));color:var(--muted);max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.lc-top .hdot{margin-right:2px}
+.setup{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-1);margin-bottom:16px}
+.setup-head{display:flex;flex-direction:column;gap:6px;min-width:180px;margin-right:6px}
+.setup-head b{font-size:calc(13.5px * var(--fz));font-weight:650}
+.setup-bar{height:6px;border-radius:99px;background:var(--surface-3);overflow:hidden}
+.setup-bar span{display:block;height:100%;background:var(--success);border-radius:99px}
+.setup-item{display:inline-flex;align-items:center;gap:7px;height:calc(32px * var(--fz));padding:0 12px;border-radius:99px;border:1px solid var(--border);background:var(--surface);font:inherit;font-size:calc(13px * var(--fz));font-weight:550;color:var(--text);cursor:pointer}
+.setup-item:hover:not(.done){border-color:var(--accent);color:var(--accent)}
+.setup-item svg.lucide{width:calc(15px * var(--fz));height:calc(15px * var(--fz))}
+.setup-item.done{background:var(--success-soft);border-color:transparent;color:var(--success);cursor:default}
+.setup-item.done span{text-decoration:line-through;text-decoration-thickness:1px}
+.dash2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.att-chips{display:flex;gap:6px;flex-wrap:wrap}
+.att-chip{height:calc(28px * var(--fz));padding:0 11px;border-radius:99px;border:1px solid var(--border);background:var(--surface);font:inherit;font-size:calc(12.5px * var(--fz));font-weight:600;cursor:pointer;color:var(--text-2)}
+.att-chip:hover{border-color:var(--border-strong)}
+.att-chip.on{background:var(--text);border-color:var(--text);color:#fff}
+.att-tag{flex:none;font-size:calc(11px * var(--fz));font-weight:700;padding:3px 8px;border-radius:6px;white-space:nowrap;min-width:calc(78px * var(--fz));text-align:center}
+.att-tag.broken{background:var(--danger-soft);color:var(--danger)}.att-tag.failing{background:#FFF1E6;color:#B54708}.att-tag.overdue{background:#F1EBFA;color:#5B2E91}
+.li.att-row{cursor:default}
+.kind-ico{width:calc(30px * var(--fz));height:calc(30px * var(--fz));border-radius:8px;display:grid;place-items:center;flex:none;background:var(--accent-soft);color:var(--accent)}
+.kind-ico svg.lucide{width:calc(15px * var(--fz));height:calc(15px * var(--fz))}
+.crumb{font-size:calc(13px * var(--fz));color:var(--muted);margin-bottom:8px}
+.proj-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}
+.proj-head h1{font-size:calc(26px * var(--fz));letter-spacing:-.02em}
+.proj-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.proj-tabs{display:flex;gap:2px;border-bottom:1px solid var(--border);margin-bottom:16px;overflow-x:auto}
+.proj-tabs button{border:0;background:none;padding:10px 12px;font:inherit;font-weight:600;font-size:calc(13.5px * var(--fz));color:var(--text-2);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;display:inline-flex;gap:6px;align-items:center}
+.proj-tabs button:hover{color:var(--text)}
+.proj-tabs button.on{color:var(--text);border-bottom-color:var(--accent)}
+.proj-tabs svg.lucide{width:calc(15px * var(--fz));height:calc(15px * var(--fz))}
+.proj-tabs .n{font-size:calc(11.5px * var(--fz));background:var(--surface-2);border-radius:99px;padding:1px 7px;color:var(--text-2)}
+.proj-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,330px);gap:16px;align-items:start}
+.env-grid-wrap{overflow-x:auto}
+.env-grid{width:100%;border-collapse:collapse;font-size:calc(13px * var(--fz))}
+.env-grid th{text-align:left;font-size:calc(11px * var(--fz));letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:650;padding:9px 12px;background:var(--surface-2);white-space:nowrap}
+.env-grid td{padding:10px 12px;border-top:1px solid var(--border);vertical-align:top}
+.env-grid tbody tr:hover td{background:color-mix(in srgb,var(--surface-2) 55%,white)}
+.env-grid .sys{font-weight:600;min-width:170px}
+.env-grid .sys .link-btn{font-weight:600;color:var(--text);text-align:left}
+.env-cell{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:110px}
+.env-link{display:inline-flex;align-items:center;gap:7px;color:var(--text);text-decoration:none;max-width:220px}
+.env-link .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+a.env-link:hover .t{text-decoration:underline;color:var(--accent)}
+.env-link svg.lucide{width:calc(14px * var(--fz));height:calc(14px * var(--fz));color:var(--muted)}
+.env-add{display:inline-flex;align-items:center;gap:4px;border:1px dashed var(--border-strong);background:none;border-radius:6px;height:calc(26px * var(--fz));padding:0 8px;font:inherit;font-size:calc(12px * var(--fz));color:var(--muted);cursor:pointer}
+.env-add svg.lucide{width:calc(12px * var(--fz));height:calc(12px * var(--fz))}
+.env-add:hover{color:var(--accent);border-color:var(--accent)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:calc(12px * var(--fz));color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.people{display:flex;flex-wrap:wrap;gap:8px}
+.person-chip{display:inline-flex;align-items:center;gap:6px;font-size:calc(12.5px * var(--fz));background:var(--surface-2);border-radius:99px;padding:3px 10px 3px 3px}
+.views{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.view-chip{display:inline-flex;align-items:center;gap:6px;height:calc(32px * var(--fz));padding:0 6px 0 12px;border-radius:99px;border:1px solid var(--border);background:var(--surface);font:inherit;font-size:calc(13px * var(--fz));font-weight:600;cursor:pointer;color:var(--text);user-select:none}
+.view-chip:hover{border-color:var(--border-strong)}
+.view-chip.builtin{padding-right:12px}
+.view-chip.on{background:var(--text);color:#fff;border-color:var(--text)}
+.view-chip svg.lucide{width:calc(13px * var(--fz));height:calc(13px * var(--fz))}
+.view-chip .n{font-size:calc(11.5px * var(--fz));opacity:.7;font-variant-numeric:tabular-nums}
+.view-chip .vm{border:0;background:none;color:inherit;opacity:.6;cursor:pointer;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;padding:0}
+.view-chip .vm:hover{opacity:1;background:rgba(127,127,127,.2)}
+.bulk-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 22%,white);border-radius:var(--r-sm);margin-bottom:10px;position:sticky;top:calc(var(--topbar-h) + 6px);z-index:5}
+.bulk-bar b{margin-right:6px;color:#1A3F9E}
+.lk-tbl th.cb,.lk-tbl td.cb{width:1%;padding-right:2px}
+.lk-tbl input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);cursor:pointer;vertical-align:middle}
+.lk-tbl tr.sel td{background:color-mix(in srgb,var(--accent) 6%,white)}
+.ie{cursor:text;border-radius:4px}
+.ie:hover{outline:1px dashed var(--border-strong);outline-offset:3px}
+.ie-input{height:calc(30px * var(--fz));font:inherit;padding:0 7px;border:1px solid var(--accent);border-radius:6px;min-width:170px;width:100%;box-shadow:0 0 0 3px var(--accent-ring);background:var(--surface)}
+.nav-views{display:flex;flex-direction:column;gap:1px;margin:0 0 2px 20px}
+.nav-views[hidden]{display:none}
+.nav-view{display:flex;align-items:center;gap:7px;border:0;background:none;font:inherit;font-size:calc(12.5px * var(--fz));color:var(--text-2);padding:5px 10px;border-radius:6px;cursor:pointer;text-align:left;min-width:0}
+.nav-view span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-view svg.lucide{width:calc(13px * var(--fz));height:calc(13px * var(--fz));flex:none;color:var(--muted)}
+.nav-view:hover{background:var(--surface-2);color:var(--text)}
+.chg-day{font-size:calc(12px * var(--fz));font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+.chg{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--border)}
+.chg:first-child{border-top:0}
+.chg .ck{width:calc(28px * var(--fz));height:calc(28px * var(--fz));border-radius:8px;display:grid;place-items:center;flex:none}
+.chg .ck svg.lucide{width:calc(14px * var(--fz));height:calc(14px * var(--fz))}
+.ck.added{background:var(--success-soft);color:var(--success)}.ck.edited{background:var(--accent-soft);color:var(--accent)}.ck.renamed{background:#F3EEFB;color:#6B3FA0}.ck.moved{background:#EAF4F7;color:#0E7490}.ck.deleted{background:var(--danger-soft);color:var(--danger)}
+.chg .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;max-width:100%}
+.chg .sub{font-size:calc(12.5px * var(--fz));color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chg button.nm{border:0;background:none;padding:0;font:inherit;font-weight:600;color:var(--text);cursor:pointer;text-align:left}
+.chg button.nm:hover{color:var(--accent);text-decoration:underline}
+.st-row{display:grid;grid-template-columns:minmax(120px,1.2fr) minmax(0,3fr) auto;gap:12px;align-items:center;padding:7px 0}
+.st-row .nm{font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:0;background:none;padding:0;font:inherit;text-align:left;color:var(--text);cursor:pointer}
+.st-row .nm:disabled{cursor:default}
+.st-row .nm:hover:not(:disabled){color:var(--accent)}
+.st-track{height:10px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.st-fill{height:100%;background:linear-gradient(90deg,#4C8DF6,#1A73E8);border-radius:99px}
+.st-n{font-variant-numeric:tabular-nums;font-size:calc(12.5px * var(--fz));color:var(--text-2);white-space:nowrap;text-align:right}
+.clean-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:14px;align-items:start}
+.clean-grid .panel-head h2{display:flex;align-items:center;gap:7px}
+.clean-grid .panel-head h2 svg.lucide{width:calc(15px * var(--fz));height:calc(15px * var(--fz));color:var(--muted)}
+.pv-img{display:grid;place-items:center;background:var(--surface-2);border-radius:var(--r);min-height:200px;overflow:hidden;margin-bottom:16px}
+.pv-img img{max-width:100%;max-height:60vh;display:block}
+.drv-tbl .pv-btn{border:0;background:none;padding:0;font:inherit;font-weight:550;color:var(--text);cursor:pointer;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.drv-tbl .pv-btn:hover{color:var(--accent);text-decoration:underline}
+@media (max-width:1024px){.dash2,.proj-grid{grid-template-columns:minmax(0,1fr)}}
+.proj-grid > *,.dash2 > *{min-width:0}
+@media (max-width:560px){.st-row{grid-template-columns:1fr auto}.st-row .st-track{grid-column:1 / -1;grid-row:2}.setup-head{min-width:0;flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -843,7 +992,9 @@ const S = {
   act:  { page: 1, action: '', rtype: '', user: '', from: '', to: '' },
   trash: { tab: 'assets' }, recent: { tab: 'recent' }, settingsTab: 'profile',
   rp:   { page: 1, view: 'grid', sort: 'updated_at.desc', q: '', website: '', category: '', type: '', tag: '', creator: '', id: '' },
-  lk:   { q: '', source: '', website: '', env: '', creator: '', period: '', sort: 'updated.desc', view: 'grid', limit: 60 },
+  lk:   { q: '', source: '', website: '', env: '', creator: '', period: '', sort: 'updated.desc', health: '', view: 'table', limit: 60, sel: new Set() },
+  views: [], att: 'all',
+  drv:  { repo: '', q: '', cache: new Map() },
   repos: [], myRepoAccess: new Map(), reposMissing: false, teams: [], myTeams: new Map(),
 };
 // [key, label, icon, colour, archived]. Administrators edit these lists in Settings → Lists & icons;
@@ -916,6 +1067,7 @@ const ACTION_LABELS = {
   repo_access_granted:'Gave access to', repo_access_changed:'Changed access to', repo_access_removed:'Removed access to',
   team_created:'Created team', team_updated:'Edited team', team_deleted:'Deleted team', team_member_added:'Added to team',
   team_member_changed:'Changed team access in', team_member_removed:'Removed from team', drive_synced:'Synced Google Drive',
+  drive_mirror_configured:'Changed the Drive folder mirror', drive_file_uploaded:'Uploaded a file to Drive in',
 };
 const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
@@ -934,7 +1086,13 @@ const isAdmin = () => S.role === 'admin';
 const isGuest = () => S.role === 'guest';
 const repoById = (id) => S.repos.find((r) => r.id === id);
 // 'editor', 'viewer' or null. Administrators can edit every repository. The database enforces the same rule.
-const repoAccess = (id) => (!id ? null : isAdmin() ? 'editor' : (S.myRepoAccess.get(id) || null));
+// Named access plus "everyone on the team can view / edit" (never for Repository-only people). Same rule as repo_access() in the database.
+function repoAccess(id) {
+  if (!id) return null; if (isAdmin()) return 'editor';
+  const named = S.myRepoAccess.get(id) || null; const r = repoById(id);
+  const all = !isGuest() && r && !r.is_archived && r.members_access && r.members_access !== 'none' ? r.members_access : null;
+  return named === 'editor' || all === 'editor' ? 'editor' : (named || all || null);
+}
 // Teams: super admins can do everything; in each team people are Team admin, Write or Read.
 // The database applies exactly the same rules (team_level / has_team_perm), so this only decides what to show.
 const teamById = (id) => (S.teams || []).find((t) => t.id === id);
@@ -1066,6 +1224,7 @@ setFontScale(getFontScale());
 function trackLink(id, source, kind = 'link') {
   if (!id || !S.user) return;
   S.sb.rpc('record_open', { p_kind: kind, p_id: id, p_source: source || 'app' }).then(() => refreshOpenCounts(kind, id), () => {});
+  if (kind === 'link') recordLinkOpen(id).catch(() => {});
 }
 const trackFile = (id, source) => trackLink(id, source, 'file');
 ['click', 'auxclick'].forEach((ev) => document.addEventListener(ev, (e) => {
@@ -1132,6 +1291,7 @@ function toast(message, type = 'success', ms = 3800) {
   $('#toast-root').appendChild(el);
   refreshIcons();
   setTimeout(() => { el.style.transition = 'opacity .2s'; el.style.opacity = '0'; setTimeout(() => el.remove(), 220); }, ms);
+  return el;
 }
 
 /* ============================ Modal / confirm / drawer ===================== */
@@ -1504,6 +1664,7 @@ async function bootApp(fromLogin = false) {
     if (fromLogin) S.sb.rpc('log_session_event', { p_event: 'login' }).then(() => {});
     await loadReference();
     renderShell();
+    loadSavedViews().catch(() => {});
     if (!S.hashBound) { window.addEventListener('hashchange', route); S.hashBound = true; }
     handleDriveReturn();
     route();
@@ -1601,13 +1762,13 @@ const NAV = [
   ['workspace', 'My Workspace', 'user-round'], ['meetings', 'Meeting Notes', 'notebook-pen'],
   ['activity', 'Activity History', 'history'], ['favorites', 'Favorites', 'heart'],
   ['recent', 'Recently Viewed', 'clock'], ['trash', 'Trash / Archive', 'archive'], ['guide', 'Guide', 'book-open'], ['settings', 'Settings', 'settings'],
-  ['repos', 'Repositories', 'folder-lock'], ['repo', 'Repository', 'folder-lock'],
+  ['repos', 'Repositories', 'folder-lock'], ['repo', 'Repository', 'folder-lock'], ['project', 'Project', 'folder-kanban'],
 ];
 const navByKey = (k) => NAV.find((n) => n[0] === k);
 // Sections that need a permission. Everything else is open to every active user.
 const NAV_PERM = { workspace: 'personal_workspace', meetings: 'meeting_notes_view', activity: 'activity_view', trash: 'trash_access' };
 // Repository-only users never see team sections (the database hides the data as well).
-const GUEST_BLOCKED = ['overview', 'repository', 'workspace', 'meetings', 'activity', 'trash'];
+const GUEST_BLOCKED = ['overview', 'repository', 'workspace', 'meetings', 'activity', 'trash', 'project'];
 const navAllowed = (r) => !(isGuest() && GUEST_BLOCKED.includes(r)) && (!NAV_PERM[r] || perm(NAV_PERM[r]));
 const homeRoute = () => (!isGuest() ? 'overview' : S.repos.length === 1 ? 'repo/' + S.repos[0].id : 'repos');
 function renderShell() {
@@ -1616,7 +1777,9 @@ function renderShell() {
     <aside class="sidebar" id="sidebar" aria-label="Main navigation">
       <div class="brand"><span class="brand-mark">${ico('layers')}</span><span class="brand-name">Centralized Asset Hub<small>${esc(ROLE_LABEL[S.role] || S.role)}</small></span></div>
       <nav class="nav">
-        ${['overview', 'repository', 'links', 'workspace', 'meetings'].filter(navAllowed).map((k) => navItem(navByKey(k))).join('')}
+        ${['overview', 'repository', 'links'].filter(navAllowed).map((k) => navItem(navByKey(k))).join('')}
+        <div class="nav-views" id="nav-views" hidden></div>
+        ${['workspace', 'meetings'].filter(navAllowed).map((k) => navItem(navByKey(k))).join('')}
         <div class="nav-sep"></div>
         ${['activity', 'favorites', 'recent', 'trash'].filter(navAllowed).map((k) => navItem(navByKey(k))).join('')}
         ${isGuest() ? '' : `<div id="nav-teams-wrap"><div class="nav-sep"></div>
@@ -1653,6 +1816,7 @@ function renderShell() {
   renderSidebarProjects();
   renderSidebarTeams();
   renderSidebarRepos();
+  renderSidebarViews();
   renderDriveStatus();
   refreshIcons();
   $$('.nav-item').forEach((b) => b.addEventListener('click', () => { go(b.dataset.route); closeSidebar(); }));
@@ -1674,7 +1838,7 @@ function renderSidebarRepos() {
   const wrap = $('#nav-repos-wrap'); const el = $('#nav-repos'); if (!el) return;
   const list = S.repos.filter((r) => !r.is_archived);
   wrap.hidden = !isAdmin() && !list.length;
-  el.innerHTML = list.map((r) => `<button class="nav-proj nav-repo ${S.route === 'repo' && S.routeParam === r.id ? 'active' : ''}" data-rid="${r.id}" style="--pc:${esc(r.color)}">${ico(r.icon || 'folder-lock')}<span>${esc(r.name)}</span>${!isAdmin() && repoAccess(r.id) === 'viewer' ? `<span class="nav-ro" title="View only">${ico('eye')}</span>` : ''}</button>`).join('')
+  el.innerHTML = list.map((r) => `<button class="nav-proj nav-repo ${S.route === 'repo' && S.routeParam === r.id ? 'active' : ''}" data-rid="${r.id}" style="--pc:${esc(r.drive_folder_id ? '#1A73E8' : r.color)}">${ico(r.drive_folder_id ? 'folder-open' : r.icon || 'folder-lock')}<span>${esc(r.name)}</span>${!isAdmin() && repoAccess(r.id) === 'viewer' ? `<span class="nav-ro" title="View only">${ico('eye')}</span>` : ''}</button>`).join('')
     || `<div class="small muted" style="padding:2px 10px">${S.reposMissing && isAdmin() ? 'Run the latest 01_schema.sql to enable' : 'No repositories yet'}</div>`;
   $$('[data-rid]', el).forEach((b) => b.addEventListener('click', () => { go('repo/' + b.dataset.rid); closeSidebar(); }));
   refreshIcons();
@@ -1693,9 +1857,9 @@ function closeSidebar() { $('#sidebar')?.classList.remove('open'); $('#scrim')?.
 function renderSidebarProjects() {
   const el = $('#nav-projects'); if (!el) return;
   const list = S.websites.filter((w) => !w.is_archived);
-  el.innerHTML = list.map((w) => `<button class="nav-proj" data-pid="${w.id}" style="--pc:${esc(w.color)}"><span class="dot"></span><span>${esc(w.name)}</span></button>`).join('')
+  el.innerHTML = list.map((w) => `<button class="nav-proj ${S.route === 'project' && S.routeParam === w.id ? 'active' : ''}" data-pid="${w.id}" style="--pc:${esc(w.color)}" title="Open the ${esc(w.name)} project page"><span class="dot"></span><span>${esc(w.name)}</span></button>`).join('')
     || `<div class="small muted" style="padding:2px 10px">No projects yet</div>`;
-  $$('.nav-proj', el).forEach((b) => b.addEventListener('click', () => { Object.assign(S.repo, { website: b.dataset.pid, page: 1 }); go('repository', true); closeSidebar(); }));
+  $$('.nav-proj', el).forEach((b) => b.addEventListener('click', () => { go('project/' + b.dataset.pid); closeSidebar(); }));
 }
 function renderDriveStatus() {
   const el = $('#drive-status'); if (!el) return;
@@ -1731,18 +1895,22 @@ function go(r, force = false) {
 function route() {
   const h = location.hash;
   if (h && !h.startsWith('#/')) return;          // e.g. Supabase auth fragments
-  const [r, param] = (h.replace(/^#\//, '') || homeRoute()).split('/');
+  const [r, param, sub] = (h.replace(/^#\//, '') || homeRoute()).split('/');
   let target = NAV.some((n) => n[0] === r) ? r : null;
   if (target === 'repo' && !param) target = 'repos';
+  if (target === 'project' && !param) target = 'overview';
   if (!target || !navAllowed(target)) {
     if (target) toast('Your role does not have access to that section.', 'error');
     location.replace('#/' + homeRoute()); return;
   }
+  if (target === 'links' && S.route !== 'links') S.lk.view = 'table';   // Links always opens as a table
   S.route = target;
   S.routeParam = param || '';
+  S.routeSub = sub || '';
   $$('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.route === S.route));
   $$('.nav-repo').forEach((b) => b.classList.toggle('active', S.route === 'repo' && b.dataset.rid === S.routeParam));
   syncTeamNav();
+  syncProjectNav();
   closePopover();
   const view = $('#view'); if (!view) return;
   view.innerHTML = loadingBlock();
@@ -1750,7 +1918,7 @@ function route() {
   window.scrollTo(0, 0);
   const fn0 = { overview: renderOverview, repository: () => renderAssetBrowser('team'), workspace: renderWorkspace, meetings: () => renderMeetings('all'),
     activity: renderActivity, favorites: renderFavorites, recent: renderRecent, trash: renderTrash, guide: renderGuide, settings: renderSettings,
-    links: renderLinks, repos: renderRepos, repo: () => renderRepoView(S.routeParam) }[S.route];
+    links: renderLinks, repos: renderRepos, repo: () => renderRepoView(S.routeParam), project: () => renderProject(S.routeParam) }[S.route];
   const fn = () => refreshPeople().then(fn0);
   Promise.resolve(fn()).catch((e) => { view.innerHTML = emptyState('circle-alert', 'This page could not load', errMsg(e), `<button class="btn" onclick="route()">Try again</button>`); refreshIcons(); });
 }
@@ -1764,9 +1932,13 @@ const opensOf = (a) => { const st = one(a.asset_stats); return st ? (st.link_ope
 const openStatsText = (st) => (st ? `${(st.link_open_count || 0).toLocaleString()} link and file open${st.link_open_count === 1 ? '' : 's'} · ${(st.view_count || 0).toLocaleString()} detail view${st.view_count === 1 ? '' : 's'}${st.last_opened_at ? ' · last ' + timeAgo(st.last_opened_at) : ''}` : 'Not opened yet');
 const openTitle = (a) => { const st = one(a.asset_stats) || {}; return `Opened ${(st.link_open_count || 0).toLocaleString()} time${st.link_open_count === 1 ? '' : 's'} via its links, details viewed ${(st.view_count || 0).toLocaleString()} time${st.view_count === 1 ? '' : 's'}`; };
 
+// Team notes need "Write meeting notes" in a team; anyone with My Workspace can still write a private note.
+const canAddNotesHere = () => !isGuest() && (writableTeams('meeting_notes_create').length > 0 || perm('personal_workspace'));
 async function renderOverview() {
   const view = $('#view');
-  const [counts, added, updated, notes, acts, quick, myItems, topLinks, projStats] = await Promise.all([
+  const today = isoDate(new Date());
+  const BROKEN_SEL = `status,detail,checked_at,changed_at,asset_url_id,asset_urls!inner(id,label,url,environment,asset_id,assets!inner(id,name,website_id,repository_id,is_personal,owner_id,is_archived,is_locked,created_by,team_id))`;
+  const [counts, added, updated, notes, acts, quick, myItems, topLinks, projStats, prefs, brokenRows, overdue, recentsRaw, brokenCount] = await Promise.all([
     must(S.sb.rpc('dashboard_counts')),
     must(S.sb.from('assets').select(ASSET_SELECT).eq('is_archived', false).order('created_at', { ascending: false }).limit(6)),
     must(S.sb.from('assets').select(ASSET_SELECT).eq('is_archived', false).order('updated_at', { ascending: false }).limit(6)),
@@ -1776,23 +1948,59 @@ async function renderOverview() {
     must(S.sb.from('meeting_action_items').select('id,description,due_date,priority,status,meeting_note_id,meeting_notes(title)').eq('assigned_to', me()).neq('status', 'completed').order('due_date', { ascending: true, nullsFirst: false }).limit(6)),
     S.sb.from('link_stats').select('open_count,last_opened_at,asset_urls(id,label,url,environment,assets(id,name,website_id,is_archived))').gt('open_count', 0).order('open_count', { ascending: false }).limit(12).then((r) => r.data || []),
     S.sb.rpc('project_open_stats').then((r) => r.data || []),
+    S.sb.from('user_prefs').select('onboarding').maybeSingle().then((r) => (r.error ? null : r.data?.onboarding || {}), () => null),
+    S.sb.from('link_health').select(BROKEN_SEL).in('status', ['broken', 'failing']).eq('asset_urls.assets.is_archived', false).order('changed_at', { ascending: false }).limit(40).then((r) => (r.error ? null : r.data || []), () => null),
+    (() => { let q = S.sb.from('meeting_action_items').select('id,description,due_date,priority,assigned_to,meeting_note_id,meeting_notes!inner(title,is_archived)').neq('status', 'completed').lt('due_date', today).eq('meeting_notes.is_archived', false).order('due_date').limit(25);
+      if (!isAnyTeamAdmin()) q = q.eq('assigned_to', me()); return q.then((r) => r.data || [], () => []); })(),
+    S.sb.from('recent_items').select('*').order('opened_at', { ascending: false }).limit(14).then((r) => (r.error ? null : r.data || []), () => null),
+    S.sb.from('link_health').select('asset_url_id,asset_urls!inner(assets!inner(is_archived))', { count: 'exact', head: true }).eq('status', 'broken').eq('asset_urls.assets.is_archived', false).then((r) => (r.error ? null : r.count || 0), () => null),
   ]);
+  if (brokenRows === null) S.healthMissing = true;
+  const recents = recentsRaw ? (await validRecents(recentsRaw)).slice(0, 7) : null;
   const hotLinks = topLinks.map((r) => ({ ...one(r.asset_urls), opens: r.open_count })).filter((u) => u.id && u.assets && !u.assets.is_archived).slice(0, 6);
   const hotProjects = projStats.map((p) => ({ ...p, total: Number(p.link_opens) + Number(p.views), w: site(p.website_id) })).filter((p) => p.w && p.total > 0).sort((a, b) => b.total - a.total).slice(0, 6);
   const maxProj = Math.max(1, ...hotProjects.map((p) => p.total));
   const first = (S.profile.full_name || '').split(' ')[0];
   const hr = new Date().getHours();
   const greet = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
-  const stat = (k, v, icon, r) => `<button class="stat" data-go="${r}"><span class="k">${ico(icon)}${k}</span><span class="v">${Number(v || 0).toLocaleString()}</span></button>`;
+  const stat = (k, v, icon, r, extra = '') => `<button class="stat" data-go="${r}" ${extra}><span class="k">${ico(icon)}${k}</span><span class="v">${Number(v || 0).toLocaleString()}</span></button>`;
   const quickAssets = quick.map((f) => f.assets && { ...f.assets, _pinned: f.is_pinned }).filter((a) => a && !a.is_archived);
+  // Needs attention: broken links people can see (not other people's private items) and overdue action items.
+  const broken = (brokenRows || []).map((h) => { const u = one(h.asset_urls); return u && { ...h, u, a: one(u.assets) }; }).filter((x) => x && x.a && !(x.a.is_personal && x.a.owner_id !== me()));
+  const issues = [
+    ...broken.map((x) => ({ type: x.status === 'broken' ? 'broken' : 'failing', when: x.changed_at, x })),
+    ...overdue.map((i) => ({ type: 'overdue', when: i.due_date, i })),
+  ];
+  // Setup checklist (until done or hidden).
+  let hidden = false; try { hidden = !!localStorage.getItem('cah.setupHidden.' + me()); } catch { /* ignore */ }
+  let guideSeen = false; try { guideSeen = !!localStorage.getItem('cah.guideSeen.' + me()); } catch { /* ignore */ }
+  const steps = [
+    ['name', 'Add your name', !!(S.profile.full_name || '').trim(), 'user-round'],
+    ['team', 'Join a team', visibleTeams().length > 0, 'users'],
+    ['favs', 'Favorite 3 assets', S.favs.size >= 3, 'heart'],
+    ['guide', 'Open the Guide', guideSeen || !!prefs?.guide, 'book-open'],
+  ];
+  const doneN = steps.filter((s) => s[2]).length;
+  const showSetup = !hidden && !prefs?.dismissed && doneN < steps.length;
+  const nAttention = issues.length;
   view.innerHTML = `
-    <div class="page-head"><div><h1>${greet}${first ? ', ' + esc(first) : ''}</h1><p>${new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p></div>
-      <div class="row">${perm('meeting_notes_create') ? `<button class="btn" id="ov-note">${ico('notebook-pen')} New meeting note</button>` : ''}${perm('team_assets_add') ? `<button class="btn btn-primary" id="ov-asset">${ico('plus')} Add asset</button>` : perm('personal_workspace') ? `<button class="btn btn-primary" id="ov-asset">${ico('plus')} Add personal asset</button>` : ''}</div></div>
-    ${guideBanner()}
+    <div class="page-head"><div><h1>${greet}${first ? ', ' + esc(first) : ''}</h1><p>${new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}${nAttention ? ` · <b>${nAttention} thing${nAttention === 1 ? '' : 's'} need${nAttention === 1 ? 's' : ''} attention</b>` : ''}</p></div>
+      <div class="row">${canAddNotesHere() ? `<button class="btn" id="ov-note">${ico('notebook-pen')} Add meeting notes</button>` : ''}${perm('team_assets_add') ? `<button class="btn btn-primary" id="ov-asset">${ico('plus')} Add asset</button>` : perm('personal_workspace') ? `<button class="btn btn-primary" id="ov-asset">${ico('plus')} Add personal asset</button>` : ''}</div></div>
+    ${showSetup ? `<section class="setup" id="ov-setup" aria-label="Get set up"><div class="setup-head"><b>Get set up · ${doneN} of ${steps.length} done</b><div class="setup-bar"><span style="width:${Math.round((doneN / steps.length) * 100)}%"></span></div></div>
+      ${steps.map(([k, label, done, icon]) => `<button class="setup-item ${done ? 'done' : ''}" data-setup="${k}" ${done ? 'disabled aria-disabled="true"' : ''}>${ico(done ? 'circle-check' : icon)}<span>${esc(label)}</span></button>`).join('')}
+      <div class="spacer"></div><button class="btn btn-ghost btn-sm" id="ov-setup-x">Hide</button></section>` : ''}
     <div class="stats">
       ${stat('Total assets', counts.assets, 'library', 'repository')}${stat('Total links', counts.links, 'link', 'links')}
       ${stat('Documents & files', counts.documents, 'file-text', 'repository')}${stat('Websites & projects', counts.websites, 'globe', 'settings:projects')}
-      ${stat('Meeting notes', counts.meeting_notes, 'notebook-pen', 'meetings')}${stat('Updated this week', counts.recently_updated, 'trending-up', 'repository')}
+      ${stat('Meeting notes', counts.meeting_notes, 'notebook-pen', 'meetings')}${brokenCount !== null ? stat('Broken links', brokenCount, 'unlink', 'links', 'data-health="broken"') : stat('Updated this week', counts.recently_updated, 'trending-up', 'repository')}
+    </div>
+    <div class="dash2">
+      <section class="panel" id="ov-att"><div class="panel-head" style="flex-wrap:wrap"><h2>Needs attention</h2><div class="att-chips" id="att-chips"></div></div><div class="list" id="att-list"></div></section>
+      <section class="panel"><div class="panel-head"><h2>Continue where you left off</h2><span class="small muted">only you see this</span></div>
+        <div class="list">${recents === null ? `<div class="panel-body small muted">Run the latest database/01_schema.sql to keep track of what you open.</div>`
+          : recents.length ? recents.map((r) => { const [icon, kind] = RECENT_KIND[r.kind] || ['circle', r.kind]; return `<div class="li" data-recent="${esc(r.kind)}|${esc(r.ref_id)}"><span class="kind-ico" title="${esc(kind)}">${ico(icon)}</span>
+            <div class="main-col"><div class="title">${esc(r.label)}</div><div class="sub"><span>${esc(r.sub || kind)}</span></div></div><div class="end">${timeAgo(r.opened_at)}</div></div>`; }).join('')
+          : `<div class="panel-body small muted">Assets, notes, links, projects and Drive folders you open appear here, so you can jump back in.</div>`}</div></section>
     </div>
     <div class="dash">
       <div class="col">
@@ -1807,7 +2015,7 @@ async function renderOverview() {
       <div class="col">
         <section class="panel"><div class="panel-head"><h2>My open action items</h2><span class="badge ${myItems.length ? 'blue' : ''}">${counts.open_actions || 0}</span></div>
           <div class="list">${myItems.length ? myItems.map((i) => `<div class="li" data-note="${i.meeting_note_id}"><span class="prio ${i.priority}"></span><div class="main-col"><div class="title">${esc(i.description)}</div>
-            <div class="sub"><span>${esc(i.meeting_notes?.title || '')}</span></div></div><div class="end ${i.due_date && i.due_date < isoDate(new Date()) ? 'err-text' : ''}">${i.due_date ? fmtDate(i.due_date) : 'No due date'}</div></div>`).join('')
+            <div class="sub"><span>${esc(i.meeting_notes?.title || '')}</span></div></div><div class="end ${i.due_date && i.due_date < today ? 'err-text' : ''}">${i.due_date ? fmtDate(i.due_date) : 'No due date'}</div></div>`).join('')
             : `<div class="panel-body small muted">Nothing assigned to you. Action items from meeting notes appear here.</div>`}</div></section>
         <section class="panel"><div class="panel-head"><h2>Most opened links</h2><button class="btn btn-ghost btn-sm" id="ov-hot">All links</button></div>
           <div class="list">${hotLinks.length ? hotLinks.map((u) => { const href = safeUrl(u.url); const w = site(u.assets.website_id); return `<div class="li hot-link" style="--pc:${esc(w?.color || '#CBD2DC')}"><span class="rail"></span>
@@ -1818,23 +2026,66 @@ async function renderOverview() {
         ${hotProjects.length ? `<section class="panel"><div class="panel-head"><h2>Busiest projects</h2><span class="small muted">link opens + detail views</span></div>
           <div class="panel-body stack" style="gap:10px">${hotProjects.map((p) => `<button class="proj-bar" data-proj="${p.website_id}" style="--pc:${esc(p.w.color)}"><span class="pb-name"><span class="dot"></span>${esc(p.w.name)}</span>
             <span class="pb-track"><span class="pb-fill" style="width:${Math.max(4, Math.round((p.total / maxProj) * 100))}%"></span></span><span class="pb-n" title="${Number(p.link_opens).toLocaleString()} link opens, ${Number(p.views).toLocaleString()} detail views">${p.total.toLocaleString()}</span></button>`).join('')}</div></section>` : ''}
-        <section class="panel"><div class="panel-head"><h2>Recent meeting notes</h2><button class="btn btn-ghost btn-sm" data-go="meetings">All notes</button></div>
+        <section class="panel"><div class="panel-head"><h2>Recent meeting notes</h2><div class="row" style="gap:4px">${canAddNotesHere() ? `<button class="btn btn-ghost btn-sm" id="ov-note2">${ico('plus')} Add</button>` : ''}<button class="btn btn-ghost btn-sm" data-go="meetings">All notes</button></div></div>
           <div class="list">${notes.length ? notes.map(noteLine).join('') : `<div class="panel-body small muted">No meeting notes yet.</div>`}</div></section>
         <section class="panel"><div class="panel-head"><h2>Recent activity</h2><button class="btn btn-ghost btn-sm" data-go="activity">Full history</button></div>
           <div class="list">${acts.length ? acts.map(activityLine).join('') : `<div class="panel-body small muted">No activity recorded yet.</div>`}</div></section>
       </div>
     </div>`;
+  const drawAttention = () => {
+    const f = S.att || 'all';
+    const n = (t) => issues.filter((x) => (t === 'all' ? true : t === 'broken' ? x.type !== 'overdue' : x.type === t)).length;
+    $('#att-chips', view).innerHTML = [['all', 'All'], ['broken', 'Broken links'], ['overdue', 'Overdue']].filter(([k]) => k === 'all' || n(k)).map(([k, l]) => `<button class="att-chip ${f === k ? 'on' : ''}" data-att="${k}">${l} ${n(k)}</button>`).join('');
+    const list = issues.filter((x) => (f === 'all' ? true : f === 'broken' ? x.type !== 'overdue' : x.type === f)).slice(0, 8);
+    $('#att-list', view).innerHTML = list.length ? list.map((x, idx) => {
+      if (x.type === 'overdue') {
+        const i = x.i;
+        return `<div class="li att-row"><span class="att-tag overdue">Overdue</span><div class="main-col"><div class="title">${esc(i.description)}</div><div class="sub"><span>Due ${fmtDate(i.due_date)}</span><span>${esc(personName(i.assigned_to))}</span><span>${esc(one(i.meeting_notes)?.title || '')}</span></div></div>
+          <button class="btn btn-sm" data-attnote="${i.meeting_note_id}">Open</button></div>`;
+      }
+      const { u, a } = x.x; const w = site(a.website_id);
+      return `<div class="li att-row"><span class="att-tag ${x.type}">${x.type === 'broken' ? 'Broken link' : 'Failing'}</span><div class="main-col"><div class="title">${esc(a.name)} · ${esc(u.label)}</div>
+        <div class="sub"><span>${esc(x.x.detail || 'Not reachable')}</span><span>checked ${timeAgo(x.x.checked_at)}</span>${w ? `<span class="proj"><span class="dot" style="background:${esc(w.color)}"></span><span>${esc(w.name)}</span></span>` : ''}</div></div>
+        <button class="btn btn-sm ${canEditAsset(a) ? 'btn-primary' : ''}" data-attfix="${idx}">${canEditAsset(a) ? 'Fix link' : 'Open'}</button></div>`;
+    }).join('') + (issues.length > list.length ? `<div class="panel-body small muted" style="padding-top:10px">${issues.length - list.length} more · <button class="link-btn" id="att-more">See all broken links</button></div>` : '')
+      : `<div class="panel-body small muted">${brokenRows === null ? 'Link health checks start after the latest database update (01_schema.sql) and Edge Function are deployed.' : 'Nothing needs attention. Broken links and overdue action items appear here.'}</div>`;
+    refreshIcons();
+    $$('[data-att]', view).forEach((b) => b.addEventListener('click', () => { S.att = b.dataset.att; drawAttention(); }));
+    $$('[data-attnote]', view).forEach((b) => b.addEventListener('click', () => openNoteDrawer(b.dataset.attnote)));
+    $$('[data-attfix]', view).forEach((b) => b.addEventListener('click', () => {
+      const it = list[Number(b.dataset.attfix)]; const { u, a } = it.x;
+      if (canEditAsset(a)) openLinkEditModal({ ...u, assets: a }); else openAssetDrawer(a.id);
+    }));
+    $('#att-more', view)?.addEventListener('click', () => { applyView({ health: 'broken' }); go('links', true); });
+  };
+  drawAttention();
   bindAssetCards(view);
   countUp(view);
-  $$('[data-go]', view).forEach((b) => b.addEventListener('click', () => { const [r, tab] = b.dataset.go.split(':'); if (tab) S.settingsTab = tab; go(r); }));
+  $$('[data-go]', view).forEach((b) => b.addEventListener('click', () => {
+    const [r, tab] = b.dataset.go.split(':'); if (tab) S.settingsTab = tab;
+    if (b.dataset.health) { applyView({ health: b.dataset.health }); go(r, true); return; }
+    go(r);
+  }));
   $$('[data-note]', view).forEach((b) => b.addEventListener('click', () => openNoteDrawer(b.dataset.note)));
   $$('[data-act-res]', view).forEach((b) => b.addEventListener('click', () => openResource(b.dataset.actType, b.dataset.actRes)));
+  $$('[data-recent]', view).forEach((b) => b.addEventListener('click', () => { const [kind, ref] = b.dataset.recent.split('|'); const r = recents.find((x) => x.kind === kind && x.ref_id === ref); if (r) openRecent(r); }));
   $('#ov-asset')?.addEventListener('click', () => openAssetModal(null, perm('team_assets_add') ? 'team' : 'personal'));
-  $('#gb-open')?.addEventListener('click', () => { markGuideSeen(); go('guide'); });
-  $('#gb-x')?.addEventListener('click', () => { markGuideSeen(); $('#guide-banner')?.remove(); });
-  $('#ov-note')?.addEventListener('click', () => openNoteModal());
+  $$('[data-setup]', view).forEach((b) => b.addEventListener('click', () => {
+    const k = b.dataset.setup;
+    if (k === 'name') { S.settingsTab = 'profile'; go('settings'); }
+    else if (k === 'team') { if (isAdmin()) { S.settingsTab = 'teams'; go('settings'); } else toast('Ask a team admin or a super admin to add you to a team.', 'info', 6000); }
+    else if (k === 'favs') go('repository');
+    else if (k === 'guide') go('guide');
+  }));
+  $('#ov-setup-x')?.addEventListener('click', async () => {
+    try { localStorage.setItem('cah.setupHidden.' + me(), '1'); } catch { /* ignore */ }
+    $('#ov-setup')?.remove(); savePrefs({ dismissed: true });
+  });
+  const newNote = () => openNoteModal(null, { personal: !writableTeams('meeting_notes_create').length });
+  $('#ov-note')?.addEventListener('click', newNote);
+  $('#ov-note2')?.addEventListener('click', newNote);
   $('#ov-hot')?.addEventListener('click', () => { S.lk.sort = 'opens.desc'; go('links'); });
-  $$('[data-proj]', view).forEach((b) => b.addEventListener('click', () => { Object.assign(S.repo, { website: b.dataset.proj, page: 1 }); go('repository'); }));
+  $$('[data-proj]', view).forEach((b) => b.addEventListener('click', () => go('project/' + b.dataset.proj)));
   refreshIcons();
 }
 function assetLine(a, mode) {
@@ -2012,6 +2263,7 @@ async function renderAssetBrowser(scope) {
     <div class="page-head"><div><h1 ${scope === 'repo' ? `style="display:flex;align-items:center;gap:10px"` : ''}>${scope === 'repo' ? `<span class="repo-ico" style="--pc:${esc(R?.color || '#2457D6')}">${ico('folder-lock')}</span>` : ''}${heading}</h1>
       <p>${lead}${scope === 'repo' ? ` <span class="badge ${access === 'editor' ? 'green' : ''}" style="margin-left:4px">${ico(access === 'editor' ? 'pencil' : 'eye')} ${isAdmin() ? 'Administrator' : access === 'editor' ? 'You can edit' : 'View only'}</span>` : ''}</p></div>
       <div class="row">${scope === 'repo' && isAdmin() ? `<button class="btn" id="ab-access">${ico('user-plus')} Manage access</button><button class="btn" id="ab-editrepo">${ico('pencil')} Edit</button>` : ''}${perm('export_data') ? `<button class="btn" id="ab-export">${ico('file-down')} Export CSV</button>` : ''}${canAdd && (scope !== 'team' || perm('files_upload')) ? `<button class="btn gd-btn" id="ab-gdrive" title="Turn files or folders from Google Drive into ${scope === 'repo' ? 'items' : 'assets'}">${gdLogo()} Import from Drive</button>` : ''}${canAdd ? `<button class="btn btn-primary" id="ab-add">${ico('plus')} ${scope === 'team' ? 'Add asset' : scope === 'repo' ? 'Add item' : 'Add personal asset'}</button>` : ''}</div></div>
+    ${scope === 'repo' && R?.drive_folder_id ? repoTabs(R, 'items') : ''}
     ${scope === 'team' && visibleTeams().length > 1 ? `<div class="proj-strip team-strip"><button class="proj-pill ${!f.team ? 'on' : ''}" data-team="" style="--pc:var(--text)">${ico('layers')} All my teams</button>${visibleTeams().map((t) => `<button class="proj-pill team-pill ${f.team === t.id ? 'on' : ''}" data-team="${t.id}" style="--pc:${esc(t.color)}">${ico(t.icon || 'users')}${esc(t.name)}${teamLevel(t.id) === 'read' ? `<span class="pill-n" title="Read only">${ico('eye')}</span>` : teamLevel(t.id) === 'team_admin' && !isAdmin() ? `<span class="pill-n" title="You are a team admin">${ico('shield')}</span>` : ''}</button>`).join('')}</div>` : ''}
     ${scope === 'team' ? `<div class="proj-strip"><button class="proj-pill ${!f.website ? 'on' : ''}" data-proj="" style="--pc:var(--text)">All projects</button>${projects.map((w) => `<button class="proj-pill ${f.website === w.id ? 'on' : ''}" data-proj="${w.id}" style="--pc:${esc(w.color)}"><span class="dot"></span>${esc(w.name)}</button>`).join('')}</div>` : ''}
     <div class="toolbar">
@@ -2294,6 +2546,7 @@ async function openAssetModal(assetId = null, scope = 'team', defaults = {}) {
       <div class="form-section"><h3>${ico('paperclip')} Attachments</h3>${fileQueueWidget('af-files', repoType, a?.owner_id, repoId, curTeam)}</div>
       <div class="form-section stack">
         <div class="field"><label for="af-notes">Notes</label><textarea class="textarea" id="af-notes" maxlength="10000" rows="3" placeholder="Anything the team should know: access process, owners, caveats. Do not store passwords here.">${esc(v.notes || '')}</textarea></div>
+        <div class="field"><label for="af-cred">Login details link <span class="muted">(password manager, optional)</span></label><input class="input" id="af-cred" maxlength="2000" inputmode="url" placeholder="https://… the entry in 1Password, Bitwarden or similar" value="${esc(v.credentials_url || '')}"><span class="hint">Only a link to the entry. Never paste a password here.</span></div>
         ${scope === 'personal' ? `<div class="field"><label>Visibility</label><div class="seg" id="af-vis"><button type="button" data-vis="private" class="${v.visibility === 'private' ? 'on' : ''}">${ico('lock')} Only me</button><button type="button" data-vis="team" class="${v.visibility === 'team' ? 'on' : ''}">${ico('users')} Share with team</button></div><span class="hint">Shared personal assets appear in the Team Repository but stay editable only by you.</span></div>`
           : `<div class="field"><label for="${scope === 'repo' && !isAdmin() ? '' : 'af-team'}">Where it lives</label>
               ${scope !== 'repo' || isAdmin() ? `<div id="af-team-wrap" ${scope === 'repo' ? 'hidden' : ''}><div class="row wrap" style="gap:8px"><select class="select" id="af-team" style="max-width:260px" aria-label="Team">${teamOptions(teamChoices, curTeam)}</select>
@@ -2340,11 +2593,14 @@ async function openAssetModal(assetId = null, scope = 'team', defaults = {}) {
       if (!r.label) r.label = envLabel(r.environment) + ' link';
     }
     const changeNote = $('#af-change', el)?.value.trim() || null;
+    const cred = $('#af-cred', el).value.trim();
+    if (cred && !/^https:\/\/\S+$/i.test(cred)) { err.textContent = 'The login details link must start with https://'; $('#af-cred', el).focus(); return; }
     const payload = {
       name, description: $('#af-desc', el).value.trim() || null, website_id: $('#af-proj', el).value || null,
       category_id: $('#af-cat', el).value || null, resource_type: $('#af-type', el).value, tags: tags.get(),
       ...($('#af-status', el) ? { status_id: $('#af-status', el).value || null } : {}),
       notes: $('#af-notes', el).value.trim() || null, last_change_note: changeNote,
+      ...(cred || a?.credentials_url ? { credentials_url: cred || null } : {}),
     };
     if (scope === 'personal') payload.visibility = vis;
     if (scope !== 'personal' && isAdmin() && $('#af-lock', el)) payload.is_locked = $('#af-lock', el).checked;
@@ -2399,6 +2655,7 @@ async function openAssetDrawer(id) {
   } catch (e) { d.innerHTML = `<div class="drawer-body">${emptyState('circle-alert', 'Could not open this asset', errMsg(e))}</div>`; refreshIcons(); return; }
   if (!a) { d.innerHTML = `<div class="drawer-head"><button class="btn btn-ghost btn-icon" id="dr-x">${ico('x')}</button></div><div class="drawer-body">${emptyState('eye-off', 'Asset not available', 'It was deleted or you no longer have access to it.')}</div>`; refreshIcons(); $('#dr-x', d).onclick = () => closeDrawer(); return; }
   S.sb.rpc('record_asset_view', { p_asset_id: id }).then(() => {});
+  recordRecent('asset', id, a.name, site(a.website_id)?.name || (a.is_personal ? 'My Workspace' : repoById(a.repository_id)?.name || 'Asset'));
   const w = site(a.website_id); const c = cat(a.category_id); const t = typeInfo(a.resource_type);
   const editable = canEditAsset(a);
   const repoType = a.is_personal ? 'personal' : a.repository_id ? 'repo' : 'team';
@@ -2435,6 +2692,7 @@ async function openAssetDrawer(id) {
         <dt>Last updated by</dt><dd>${esc(personName(a.updated_by || a.created_by))}</dd><dt>Last updated</dt><dd>${fmtDateTime(a.updated_at)}</dd>
         ${a.team_id ? `<dt>Team</dt><dd>${teamBadge(a.team_id) || '—'}${a.shared_with_all ? ' · visible to every team' : ''}</dd>` : ''}
         ${a.status_id && statusById(a.status_id) ? `<dt>Status</dt><dd>${statusBadge(a.status_id)}</dd>` : ''}
+        ${a.credentials_url && safeUrl(a.credentials_url) ? `<dt>Login details</dt><dd><a href="${esc(safeUrl(a.credentials_url))}" target="_blank" rel="noopener noreferrer" title="Opens the entry in your password manager">${ico('key-round', 'style="width:calc(13px * var(--fz));height:calc(13px * var(--fz));vertical-align:-2px"')} Open in password manager</a></dd>` : ''}
         <dt>Opened</dt><dd><span id="dr-opens" data-aid="${a.id}">…</span>${isAdmin() ? ` <button class="link-btn" id="dr-who">See who</button>` : ''}</dd>
         <dt>Visibility</dt><dd>${a.repository_id ? `Repository “${esc(R?.name || 'unknown')}”: administrators and people given access` : a.visibility === 'team' ? (a.is_personal ? 'Shared from a personal workspace' : a.shared_with_all ? 'Every team' : `Members of ${esc(teamById(a.team_id)?.name || 'the team')}`) : 'Private (only you)'}</dd>
         ${a.is_archived ? `<dt>Archived</dt><dd>${fmtDateTime(a.archived_at)} by ${esc(personName(a.archived_by))}</dd>` : ''}
@@ -2715,7 +2973,7 @@ function meetingRow(n) {
 /* ============================ Meeting editor ============================== */
 // Fields: Title, Description, Meeting notes (pasted), Meeting type, Attachments, Action items.
 // Storage: description -> meeting_notes.agenda, pasted notes -> meeting_notes.discussion_points.
-async function openNoteModal(noteId = null, { personal = false } = {}) {
+async function openNoteModal(noteId = null, { personal = false, website_id = null } = {}) {
   let n = null, items = [];
   if (noteId) {
     try {
@@ -2747,7 +3005,7 @@ async function openNoteModal(noteId = null, { personal = false } = {}) {
   const m = openModal({
     title: n ? 'Edit meeting note' : (isPersonal ? 'New personal note' : 'New meeting note'), size: 'wide',
     body: `      <div class="form-section stack">
-        <div class="field"><label class="req" for="nf-title">Title</label><input class="input" id="nf-title" maxlength="200" value="${esc(v.title)}" placeholder="e.g. Plum POS weekly sync"></div>
+        <div class="field"><label class="req" for="nf-title">Title</label><input class="input" id="nf-title" maxlength="200" value="${esc(v.title)}" placeholder="e.g. Plum POS weekly sync">${!n && website_id && site(website_id) ? `<span class="hint">${ico('folder-kanban', 'style="width:12px;height:12px;vertical-align:-1px"')} For the project ${esc(site(website_id).name)}</span>` : ''}</div>
         <div class="field"><label for="nf-desc">Description</label><textarea class="textarea" id="nf-desc" rows="2" maxlength="5000" placeholder="One or two lines: what this meeting was about">${esc(htmlToText(v.agenda))}</textarea></div>
         <div class="field"><label for="nf-body">Meeting notes</label><textarea class="textarea" id="nf-body" rows="14" maxlength="100000" style="min-height:260px" placeholder="Paste or type the meeting notes here. Line breaks are kept.">${esc(htmlToText(v.discussion_points))}</textarea></div>
         ${!isPersonal ? `<div class="field" style="max-width:320px"><label for="nf-team">Team</label><select class="select" id="nf-team">${teamOptions(noteTeams, noteTeam)}</select><span class="hint">Only members of this team (and super admins) can see the note.</span></div>` : ''}
@@ -2781,7 +3039,7 @@ async function openNoteModal(noteId = null, { personal = false } = {}) {
     try {
       let id = n?.id;
       if (!n) {
-        const created = await must(S.sb.from('meeting_notes').insert({ ...payload, meeting_date: isoDate(new Date()), owner_id: me(), created_by: me(),
+        const created = await must(S.sb.from('meeting_notes').insert({ ...payload, ...(website_id ? { website_id } : {}), meeting_date: isoDate(new Date()), owner_id: me(), created_by: me(),
           is_personal: isPersonal, visibility: isPersonal ? 'private' : 'team' }).select('id').single());
         id = created.id;
         if (rows.length) await must(S.sb.from('meeting_action_items').insert(rows.map(({ id: _x, ...r }) => ({ ...r, meeting_note_id: id }))));
@@ -2833,6 +3091,7 @@ async function openNoteDrawer(id) {
   } catch (e) { d.innerHTML = `<div class="drawer-body">${emptyState('circle-alert', 'Could not open this note', errMsg(e))}</div>`; refreshIcons(); return; }
   if (!n) { d.innerHTML = `<div class="drawer-head"><button class="btn btn-ghost btn-icon" id="dr-x">${ico('x')}</button></div><div class="drawer-body">${emptyState('eye-off', 'Note not available', 'It was deleted or you no longer have access to it.')}</div>`; refreshIcons(); $('#dr-x', d).onclick = () => closeDrawer(); return; }
   const w = site(n.website_id); const editable = canEditNote(n);
+  recordRecent('note', id, n.title, `Meeting note · ${fmtDate(n.meeting_date)}`);
   const canDeleteForever = n.is_archived && (isAdmin() || (n.is_personal && n.owner_id === me() && perm('trash_access')));
   const section = (title, icon, html) => !isBlankHtml(html) ? `<div class="dsec"><div class="dsec-head"><h3>${ico(icon)} ${title}</h3></div><div class="prose">${sanitize(html)}</div></div>` : '';
   const canSetStatus = (i) => editable || (i.assigned_to === me() && perm('action_items_update'));
@@ -3116,11 +3375,254 @@ function driveCardHtml(type) {
       : `<p class="small muted">${connected ? 'Uploads to team assets go to this account.' : 'Ask an administrator to connect the team Drive.'}</p>`}
     </div></div></div>`;
 }
+
+/* ============================ Google Drive folders (Repositories) ========== */
+// Mirrored from the team Google Drive by the Edge Function (metadata only). Google Drive is the
+// source of truth: folders and files created, renamed, moved or deleted in Drive show up here.
+const DRV_SELECT = 'id,drive_id,parent_drive_id,name,mime_type,is_folder,size_bytes,modified_at,modified_by,web_view_link,repository_id';
+const GAPPS = {
+  'application/vnd.google-apps.document': ['file-text', 'Google Doc', '#1A73E8'], 'application/vnd.google-apps.spreadsheet': ['sheet', 'Google Sheet', '#188038'],
+  'application/vnd.google-apps.presentation': ['presentation', 'Google Slides', '#E37400'], 'application/vnd.google-apps.form': ['list-checks', 'Google Form', '#7248B9'],
+  'application/vnd.google-apps.drawing': ['pen-tool', 'Drawing', '#D93025'], 'application/vnd.google-apps.shortcut': ['link', 'Shortcut', '#5F6368'],
+};
+const DRV_EXPORTABLE = ['application/vnd.google-apps.document', 'application/vnd.google-apps.spreadsheet', 'application/vnd.google-apps.presentation', 'application/vnd.google-apps.drawing'];
+function driveKind(it) {
+  if (GAPPS[it.mime_type]) return GAPPS[it.mime_type];
+  const m = it.mime_type || ''; const ext = (it.name.match(/\.([A-Za-z0-9]{1,5})$/) || [])[1];
+  const color = m.startsWith('image/') ? '#C5221F' : m.includes('pdf') ? '#D93025' : m.startsWith('video/') ? '#9334E6' : m.includes('sheet') || m.includes('excel') || m.includes('csv') ? '#188038' : m.includes('presentation') ? '#E37400' : '#5F6368';
+  return [fileIcon(m), ext ? ext.toUpperCase() : (m.split('/')[1] || 'File').toUpperCase().slice(0, 10), color];
+}
+const driveDownloadable = (it) => !it.is_folder && (!String(it.mime_type || '').startsWith('application/vnd.google-apps.') || DRV_EXPORTABLE.includes(it.mime_type));
+const repoTabs = (R, on) => `<div class="seg drv-tabs" role="tablist" aria-label="Repository view">
+  <button role="tab" aria-selected="${on === 'drive'}" class="${on === 'drive' ? 'on' : ''}" data-rtab="drive" data-rtab-repo="${R.id}">${gdLogo()} Google Drive</button>
+  <button role="tab" aria-selected="${on === 'changes'}" class="${on === 'changes' ? 'on' : ''}" data-rtab="changes" data-rtab-repo="${R.id}">${ico('history')} What changed</button>
+  <button role="tab" aria-selected="${on === 'storage'}" class="${on === 'storage' ? 'on' : ''}" data-rtab="storage" data-rtab-repo="${R.id}">${ico('hard-drive')} Storage</button>
+  <button role="tab" aria-selected="${on === 'items'}" class="${on === 'items' ? 'on' : ''}" data-rtab="items" data-rtab-repo="${R.id}">${ico('library')} Hub items</button></div>`;
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('[data-rtab]'); if (!b || b.classList.contains('on')) return;
+  go('repo/' + b.dataset.rtabRepo + (b.dataset.rtab === 'drive' ? '' : '/' + b.dataset.rtab));
+});
+
+async function mirrorSyncNow(force = false) {
+  try {
+    const r = await driveCall('mirror_sync', force ? { force: 'true' } : {});
+    await reloadDrive().catch(() => {}); await reloadRepos();
+    return r;
+  } catch (e) { toast(errMsg(e), 'error', 7000); return null; }
+}
+// While the first read of a big Drive is still running, keep it going in the background.
+function mirrorKeepGoing() {
+  if (S.mirrorLoop) return;
+  const tick = async () => {
+    const q = S.drive.team?.mirror_stats?.queue || 0;
+    const stale = !S.drive.team?.mirror_synced_at || Date.now() - new Date(S.drive.team.mirror_synced_at).getTime() > 120000;
+    if (!S.drive.team?.mirror_root_id || isGuest() || (!q && !stale) || !['repos', 'repo'].includes(S.route)) { S.mirrorLoop = null; return; }
+    const before = JSON.stringify(S.drive.team?.mirror_stats || {});
+    await mirrorSyncNow(false);
+    if (JSON.stringify(S.drive.team?.mirror_stats || {}) !== before && !modalStack.length && !drawerState) route();
+    S.mirrorLoop = (S.drive.team?.mirror_stats?.queue || 0) > 0 ? setTimeout(tick, 1500) : null;
+  };
+  S.mirrorLoop = setTimeout(tick, 600);
+}
+async function driveMirrorUpload(file, repoId, parent) {
+  if (file.size > CONFIG.MAX_UPLOAD_MB * 1048576) throw new Error(`${file.name} is larger than ${CONFIG.MAX_UPLOAD_MB} MB`);
+  const fd = new FormData(); fd.append('file', file, file.name); fd.append('repository_id', repoId); fd.append('drive_parent', parent);
+  let res;
+  try { res = await fetch(fnUrl(), { method: 'POST', headers: { Authorization: `Bearer ${await accessToken()}`, apikey: getConfig().key }, body: fd }); }
+  catch { throw new Error('Upload failed: the Google Drive service is unreachable.'); }
+  let data = null; try { data = await res.json(); } catch { /* ignore */ }
+  if (!res.ok || !data?.ok) throw new Error(data?.error || `Upload failed (${res.status})`);
+  return data.item;
+}
+async function renderDriveFolder(R, folderId) {
+  const view = $('#view'); const acc = repoAccess(R.id); const canEdit = acc === 'editor';
+  if (S.drv.repo !== R.id) Object.assign(S.drv, { repo: R.id, q: '', cache: new Map() });
+  const d = S.drv; const isRoot = folderId === R.drive_folder_id; const qtxt = d.q.trim();
+  let rows = []; const crumbs = [];
+  try {
+    if (qtxt) {
+      const pat = '%' + qtxt.replace(/[%_\\]/g, (m) => '\\' + m) + '%';
+      rows = await must(S.sb.from('drive_items').select(DRV_SELECT).eq('repository_id', R.id).ilike('name', pat).order('is_folder', { ascending: false }).order('name').limit(300));
+    } else {
+      rows = await must(S.sb.from('drive_items').select(DRV_SELECT).eq('repository_id', R.id).eq('parent_drive_id', folderId).order('is_folder', { ascending: false }).order('name').limit(1000));
+    }
+    rows.forEach((x) => d.cache.set(x.drive_id, x));
+    let id = folderId;
+    for (let i = 0; id && id !== R.drive_folder_id && i < 25; i++) {
+      let row = d.cache.get(id);
+      if (!row) { row = (await S.sb.from('drive_items').select(DRV_SELECT).eq('repository_id', R.id).eq('drive_id', id).maybeSingle()).data; if (row) d.cache.set(id, row); }
+      if (!row) break;
+      crumbs.unshift(row); id = row.parent_drive_id;
+    }
+  } catch (e) { view.innerHTML = emptyState('circle-alert', 'This folder could not load', errMsg(e)); refreshIcons(); return; }
+  if (!isRoot && !crumbs.length) {
+    view.innerHTML = emptyState('folder-x', 'Folder not found', 'It was deleted, moved out of this repository in Google Drive, or has not been read yet.', `<button class="btn" onclick="go('repo/${R.id}')">${ico('arrow-left')} Back to ${esc(R.name)}</button>`);
+    refreshIcons(); return;
+  }
+  const current = isRoot ? null : crumbs[crumbs.length - 1];
+  const folders = rows.filter((x) => x.is_folder); const files = rows.filter((x) => !x.is_folder);
+  const mc = S.drive.team || {}; const st = mc.mirror_stats || {};
+  const folderLink = current?.web_view_link || `https://drive.google.com/drive/folders/${encodeURIComponent(folderId)}`;
+  const parentName = (pid) => (pid === R.drive_folder_id ? R.name : d.cache.get(pid)?.name || 'a folder');
+  view.innerHTML = `
+    <div class="page-head"><div><h1 style="display:flex;align-items:center;gap:10px"><span class="repo-ico" style="--pc:#1A73E8;background:linear-gradient(135deg,#4C8DF6,#1A73E8)">${ico('folder-open')}</span>${esc(R.name)}</h1>
+      <p>${R.description && !/^Google Drive folder in /.test(R.description) ? esc(R.description) + ' · ' : ''}Mirrors the Google Drive folder${mc.mirror_root_name ? ` in ${esc(mc.mirror_root_name)}` : ''}. <span class="badge ${acc === 'editor' ? 'green' : ''}" style="margin-left:4px">${ico(acc === 'editor' ? 'pencil' : 'eye')} ${isAdmin() ? 'Administrator' : acc === 'editor' ? 'You can add files' : 'View only'}</span></p></div>
+      <div class="row">${isAdmin() ? `<button class="btn" id="dv-access">${ico('user-plus')} Manage access</button>` : ''}
+        <a class="btn" href="${esc(safeUrl(folderLink) || '#')}" target="_blank" rel="noopener noreferrer" title="Needs access to this folder in Google Drive">${gdLogo()} Open in Drive</a>
+        ${canEdit ? `<button class="btn" id="dv-newf">${ico('folder-plus')} New folder</button><button class="btn btn-primary" id="dv-up">${ico('upload')} Upload</button><input type="file" id="dv-file" multiple hidden>` : ''}</div></div>
+    ${repoTabs(R, 'drive')}
+    <div class="drv-status">${mc.mirror_synced_at ? `${ico('cloud')} In step with Google Drive · checked ${timeAgo(mc.mirror_synced_at)}` : ''}${st.queue ? ` · <span class="spin">${ico('loader')}</span> still reading ${st.queue} folder${st.queue === 1 ? '' : 's'} from Drive` : ''}
+      <button class="btn btn-ghost btn-sm" id="dv-sync" data-busy="Syncing">${ico('refresh-cw')} Sync now</button></div>
+    <div class="toolbar"><div class="search">${ico('search')}<input class="input" id="dv-q" placeholder="Search files and folders in ${esc(R.name)}" value="${esc(d.q)}" aria-label="Search this repository"></div></div>
+    ${qtxt ? `<div class="drv-crumbs"><span class="small muted">Results for “${esc(qtxt)}” in all of ${esc(R.name)}</span><button id="dv-clear">${ico('x')}<span>Clear</span></button></div>`
+      : `<nav class="drv-crumbs" aria-label="Folder path"><button data-dfolder="${R.drive_folder_id}" ${isRoot ? 'aria-current="page"' : ''}>${ico('folder-open')}<span>${esc(R.name)}</span></button>${crumbs.map((c, i) => `<span class="sep">${ico('chevron-right')}</span><button data-dfolder="${c.drive_id}" ${i === crumbs.length - 1 ? 'aria-current="page"' : ''}><span>${esc(c.name)}</span></button>`).join('')}</nav>`}
+    <div id="dv-area">
+    ${!rows.length ? emptyState(qtxt ? 'search-x' : 'folder-open', qtxt ? 'Nothing matches' : 'This folder is empty', qtxt ? 'Try another word. Search looks at names in every folder of this repository.' : st.queue ? 'The folder is still being read from Google Drive. This page updates on its own.' : canEdit ? 'Upload files or create a folder here, or add them in Google Drive: they appear here automatically.' : 'Files added to this folder in Google Drive appear here automatically.') : ''}
+    ${folders.length ? `<div class="drv-sec">Folders · ${folders.length}</div><div class="drv-folders">${folders.map((x) => `<button class="drv-folder" data-dfolder="${x.drive_id}" title="${esc(x.name)}"><span class="fi">${ico('folder')}</span><span style="min-width:0"><div class="nm">${esc(x.name)}</div>${qtxt ? `<div class="in">in ${esc(parentName(x.parent_drive_id))}</div>` : ''}</span></button>`).join('')}</div>` : ''}
+    ${files.length ? `<div class="drv-sec">Files · ${files.length}${rows.length >= 1000 ? ' (first 1,000)' : ''}</div>
+      <div class="table-wrap"><table class="tbl drv-tbl"><thead><tr><th>Name</th><th class="hide-sm">Modified</th><th class="hide-sm" style="text-align:right">Size</th><th style="width:1%"></th></tr></thead><tbody>
+      ${files.map((x) => { const [icon, label, color] = driveKind(x); const href = safeUrl(x.web_view_link); return `<tr>
+        <td><div class="drv-name"><span class="ti" style="--tc:${color}">${ico(icon)}</span><div style="min-width:0;display:flex;flex-direction:column">
+          <button class="pv-btn" data-dpv="${x.id}" title="Preview ${esc(x.name)}">${esc(x.name)}</button>
+          <span class="sub">${esc(label)}${qtxt ? ` · in <button class="link-btn" data-dfolder="${x.parent_drive_id}">${esc(parentName(x.parent_drive_id))}</button>` : ''}</span></div></div></td>
+        <td class="hide-sm nowrap">${x.modified_at ? fmtDate(x.modified_at) : '—'}${x.modified_by ? `<div class="small muted">${esc(x.modified_by)}</div>` : ''}</td>
+        <td class="hide-sm nowrap" style="text-align:right">${x.size_bytes != null ? fmtBytes(x.size_bytes) : '—'}</td>
+        <td><div class="drv-acts">${href ? `<a class="btn btn-ghost btn-sm btn-icon" href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="Open in Google Drive (needs access to the file in Drive)" aria-label="Open in Google Drive">${ico('external-link')}</a>` : ''}${driveDownloadable(x) ? `<button class="btn btn-ghost btn-sm btn-icon" data-ddl="${x.id}" title="Download${String(x.mime_type || '').startsWith('application/vnd.google-apps.') ? ' as an Office file' : ''}" aria-label="Download">${ico('download')}</button>` : ''}</div></td></tr>`; }).join('')}
+      </tbody></table></div>` : ''}
+    </div>`;
+  refreshIcons();
+  if (!qtxt) recordRecent(isRoot ? 'repository' : 'drive_folder', isRoot ? R.id : folderId, isRoot ? R.name : current.name, isRoot ? 'Google Drive category' : `Drive folder in ${R.name}`, R.id);
+  $$('[data-dpv]', view).forEach((b) => b.addEventListener('click', () => { const it = rows.find((x) => x.id === b.dataset.dpv); if (it) openDrivePreview(R, it); }));
+  const open = (fid) => { d.q = ''; go(`repo/${R.id}` + (fid && fid !== R.drive_folder_id ? '/' + fid : '')); };
+  $$('[data-dfolder]', view).forEach((b) => b.addEventListener('click', () => { if (b.getAttribute('aria-current')) return; open(b.dataset.dfolder); }));
+  $('#dv-q', view).addEventListener('input', debounce((e) => { d.q = e.target.value; renderDriveFolder(R, folderId).then(() => { const i = $('#dv-q'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }); }, 300));
+  $('#dv-clear', view)?.addEventListener('click', () => { d.q = ''; renderDriveFolder(R, folderId); });
+  $('#dv-access', view)?.addEventListener('click', () => openRepoAccessModal(R.id));
+  $('#dv-sync', view).addEventListener('click', (e) => busy(e.currentTarget, async () => { const r = await mirrorSyncNow(isAdmin()); if (r?.skipped === 'recent') toast('Checked moments ago. Changes in Drive show up within a minute.', 'info'); route(); }));
+  $$('[data-ddl]', view).forEach((b) => b.addEventListener('click', () => busy(b, async () => {
+    const it = rows.find((x) => x.id === b.dataset.ddl);
+    try { const res = await driveCall('mirror_download', { item_id: it.id }, { raw: true });
+      const cd = res.headers.get('content-disposition') || ''; const m = cd.match(/filename\*=UTF-8''([^;]+)/);
+      downloadBlob(m ? decodeURIComponent(m[1]) : it.name, await res.blob()); }
+    catch (e) { toast(errMsg(e), 'error'); }
+  })));
+  const uploadFiles = async (list) => {
+    if (!list.length) return;
+    const parent = qtxt ? R.drive_folder_id : folderId; let ok = 0; const errs = [];
+    const t = toast(`Uploading ${list.length} file${list.length > 1 ? 's' : ''} to Google Drive…`, 'info', 60000);
+    for (const file of list) { try { await driveMirrorUpload(file, R.id, parent); ok++; } catch (e) { errs.push(`${file.name}: ${errMsg(e)}`); } }
+    t?.remove?.();
+    if (ok) toast(`${ok} file${ok > 1 ? 's' : ''} uploaded to Google Drive`);
+    if (errs.length) toast(errs.slice(0, 3).join(' · '), 'error', 9000);
+    route();
+  };
+  $('#dv-up', view)?.addEventListener('click', () => $('#dv-file', view).click());
+  $('#dv-file', view)?.addEventListener('change', (e) => uploadFiles([...e.target.files]));
+  $('#dv-newf', view)?.addEventListener('click', () => {
+    const m = openModal({ title: 'New folder in Google Drive', body: `<div class="field"><label class="req" for="nf-fname">Folder name</label><input class="input" id="nf-fname" maxlength="120" placeholder="e.g. Contracts"><span class="hint">Created inside ${esc(current?.name || R.name)} in the team Google Drive.</span></div><div id="nf-ferr" class="err-text"></div>`,
+      foot: `<button class="btn" data-close>Cancel</button><button class="btn btn-primary" id="nf-fgo" data-busy="Creating">${ico('folder-plus')} Create folder</button>` });
+    setTimeout(() => $('#nf-fname', m.el)?.focus(), 50);
+    $('#nf-fgo', m.el).addEventListener('click', (e) => busy(e.currentTarget, async () => {
+      const name = $('#nf-fname', m.el).value.trim(); if (!name) { $('#nf-ferr', m.el).textContent = 'Enter a name.'; return; }
+      try { await driveCall('mirror_folder', { repository_id: R.id, parent: folderId, name }); m.close(); toast('Folder created in Google Drive'); route(); }
+      catch (ex) { $('#nf-ferr', m.el).textContent = errMsg(ex); }
+    }));
+  });
+  if (canEdit) {
+    const area = $('#view');
+    area.ondragover = (e) => { if ([...(e.dataTransfer?.types || [])].includes('Files')) { e.preventDefault(); area.classList.add('drv-drop'); } };
+    area.ondragleave = (e) => { if (e.target === area) area.classList.remove('drv-drop'); };
+    area.ondrop = (e) => { e.preventDefault(); area.classList.remove('drv-drop'); uploadFiles([...(e.dataTransfer?.files || [])]); };
+  }
+  mirrorKeepGoing();
+}
+
+// Settings → Google Drive: choose the folder to mirror (super admins).
+function mirrorCardHtml() {
+  const c = S.drive.team;
+  if (!isAdmin() || c?.status !== 'connected') return '';
+  const full = String(c.scopes || '').split(/\s+/).includes('https://www.googleapis.com/auth/drive');
+  const st = c.mirror_stats || {};
+  return `<div class="set-card" id="mirror-card"><h2>${gdLogo()} Drive folder mirror (Repositories)</h2>
+    <p class="lead">Show a Google Drive folder's sub-folders (for example Restaurant Association, Plum, Altametrics) as repositories, with all their folders and files, exactly as they are in Drive. Folders and files created, renamed, moved or deleted directly in Drive are picked up automatically. Google Drive stays the source of truth; nothing is copied into the database except names and details.</p>
+    ${!full ? `<div class="notice warn">${ico('key-round')}<div>This needs Google's <b>full Drive</b> permission for the team account, because the hub must see folders and files that people create directly in Drive. Add the scope <code>.../auth/drive</code> to your OAuth consent screen in Google Cloud first (see the setup guide), then click below and sign in with ${esc(c.google_email || 'the team account')}.</div></div>
+      <button class="btn btn-primary" id="mm-full" data-busy="Opening Google">${ico('shield-check')} Allow full Drive access</button>`
+    : `<dl class="kv" style="grid-template-columns:170px 1fr;margin-bottom:12px">
+        <dt>Mirrored folder</dt><dd>${c.mirror_root_id ? `${ico('folder-open')} <b>${esc(c.mirror_root_name || 'Folder')}</b> <a class="small" href="https://drive.google.com/drive/folders/${esc(c.mirror_root_id)}" target="_blank" rel="noopener noreferrer">open in Drive</a>` : '<span class="muted">None yet</span>'}</dd>
+        ${c.mirror_root_id ? `<dt>Contents</dt><dd>${(st.categories ?? 0).toLocaleString()} categories · ${(st.folders ?? 0).toLocaleString()} folders · ${(st.files ?? 0).toLocaleString()} files${st.bytes ? ` · ${fmtBytes(st.bytes)}` : ''}${st.queue ? ` · <b>${st.queue} folders still to read</b>` : ''}</dd>
+          <dt>Last checked</dt><dd>${c.mirror_synced_at ? fmtDateTime(c.mirror_synced_at) : '—'}</dd>` : ''}
+        <dt>New categories open to</dt><dd><select class="select sm" id="mm-access" style="width:auto"><option value="none" ${c.mirror_members_access === 'none' ? 'selected' : ''}>Administrators only</option><option value="viewer" ${(c.mirror_members_access || 'viewer') === 'viewer' ? 'selected' : ''}>Everyone on the team (view)</option><option value="editor" ${c.mirror_members_access === 'editor' ? 'selected' : ''}>Everyone on the team (view and upload)</option></select>
+          <label class="checkbox small" style="margin-top:6px"><input type="checkbox" id="mm-apply"> Also apply to existing categories</label></dd></dl>
+      <div class="row wrap" style="gap:8px"><button class="btn ${c.mirror_root_id ? '' : 'btn-primary'}" id="mm-pick">${ico('folder-search')} ${c.mirror_root_id ? 'Change folder' : 'Choose folder'}</button>
+        ${c.mirror_root_id ? `<button class="btn" id="mm-sync" data-busy="Syncing">${ico('refresh-cw')} Sync now</button><button class="btn" id="mm-stop" style="color:var(--danger)">${ico('circle-stop')} Stop mirroring</button>` : ''}</div>
+      <p class="small muted" style="margin:10px 0 0">Each category becomes a repository: give access per category in Repositories → Manage access, including to Repository-only clients. Clients only ever see their own categories.</p>`}
+  </div>`;
+}
+function bindMirrorCard(body) {
+  $('#mm-full', body)?.addEventListener('click', (e) => busy(e.currentTarget, async () => {
+    try { const r = await driveCall('auth_url', { connection_type: 'team', access: 'full', redirect_to: location.origin + location.pathname }); location.assign(r.url); }
+    catch (ex) { toast(errMsg(ex), 'error'); }
+  }));
+  $('#mm-access', body)?.addEventListener('change', async (e) => {
+    try { await driveCall('mirror_configure', { members_access: e.target.value, apply_all: $('#mm-apply', body).checked ? 'true' : '' }); await reloadDrive(); await reloadRepos(); toast('Saved'); }
+    catch (ex) { toast(errMsg(ex), 'error'); }
+  });
+  $('#mm-apply', body)?.addEventListener('change', async (e) => {
+    if (!e.target.checked) return;
+    try { await driveCall('mirror_configure', { members_access: $('#mm-access', body).value, apply_all: 'true' }); await reloadRepos(); toast('Applied to every Drive category'); }
+    catch (ex) { toast(errMsg(ex), 'error'); }
+  });
+  $('#mm-sync', body)?.addEventListener('click', (e) => busy(e.currentTarget, async () => { const r = await mirrorSyncNow(true); if (r) toast('Drive folders checked'); renderSettings(); }));
+  $('#mm-stop', body)?.addEventListener('click', async () => {
+    if (!(await confirmDialog({ title: 'Stop mirroring Google Drive?', message: 'The Drive folders disappear from Repositories. Nothing is deleted in Google Drive, and the repositories keep their hub items and access lists.', confirmText: 'Stop mirroring', danger: true }))) return;
+    try { await driveCall('mirror_configure', { op: 'stop' }); await reloadDrive(); await reloadRepos(); toast('Mirroring stopped'); renderSettings(); }
+    catch (ex) { toast(errMsg(ex), 'error'); }
+  });
+  $('#mm-pick', body)?.addEventListener('click', () => openMirrorPicker());
+}
+function openMirrorPicker() {
+  let chosen = null;
+  const m = openModal({ title: 'Choose the folder to mirror', size: 'wide',
+    body: `<p class="small muted" style="margin:0 0 10px">Pick the folder that <b>contains</b> your category folders (for example a folder holding Restaurant Association, Plum and Altametrics). Its sub-folders become repositories.</p>
+      <div class="row wrap" style="gap:6px;margin-bottom:10px"><div class="seg"><button class="on" data-mroot="root">${ico('hard-drive')} My Drive</button><button data-mroot="shared">${ico('users')} Shared with me</button></div>
+        <input class="input" id="mp-link" placeholder="…or paste a Drive folder link" style="flex:1;min-width:200px"></div>
+      <nav class="drv-crumbs" id="mp-path"></nav><div class="mirror-pick" id="mp-list">${loadingBlock()}</div><div id="mp-err" class="err-text" style="margin-top:8px"></div>`,
+    foot: `<span class="small muted" id="mp-sel" style="margin-right:auto"></span><button class="btn" data-close>Cancel</button><button class="btn btn-primary" id="mp-go" data-busy="Reading Drive" disabled>${ico('check')} Mirror this folder</button>` });
+  const el = m.el;
+  const load = async (parent) => {
+    $('#mp-list', el).innerHTML = loadingBlock(); $('#mp-err', el).textContent = '';
+    try {
+      const r = await driveCall('mirror_browse', { parent });
+      chosen = parent === 'root' || parent === 'shared' ? null : { id: parent, name: r.path[r.path.length - 1]?.name || 'Folder' };
+      $('#mp-path', el).innerHTML = `<button data-mp="${parent === 'shared' ? 'shared' : 'root'}">${ico(parent === 'shared' ? 'users' : 'hard-drive')}<span>${parent === 'shared' ? 'Shared with me' : 'My Drive'}</span></button>${r.path.map((p, i) => `<span class="sep">${ico('chevron-right')}</span><button data-mp="${p.id}" ${i === r.path.length - 1 ? 'aria-current="page"' : ''}><span>${esc(p.name)}</span></button>`).join('')}`;
+      $('#mp-list', el).innerHTML = r.folders.length ? r.folders.map((f) => `<button data-mp="${f.id}">${ico('folder')}<span>${esc(f.name)}</span></button>`).join('') : `<div class="small muted" style="padding:14px">No sub-folders here.</div>`;
+      $('#mp-sel', el).innerHTML = chosen ? `Selected: <b>${esc(chosen.name)}</b> (${r.folders.length} sub-folder${r.folders.length === 1 ? '' : 's'} will become categories)` : 'Open a folder to select it';
+      $('#mp-go', el).disabled = !chosen;
+      refreshIcons();
+      $$('[data-mp]', el).forEach((b) => b.addEventListener('click', () => { if (!b.getAttribute('aria-current')) load(b.dataset.mp); }));
+    } catch (e) { $('#mp-list', el).innerHTML = ''; $('#mp-err', el).textContent = errMsg(e); }
+  };
+  $$('[data-mroot]', el).forEach((b) => b.addEventListener('click', () => { $$('[data-mroot]', el).forEach((x) => x.classList.toggle('on', x === b)); load(b.dataset.mroot); }));
+  $('#mp-link', el).addEventListener('change', (e) => { const v = e.target.value.trim(); const id = (v.match(/\/folders\/([A-Za-z0-9_-]+)/) || v.match(/[?&]id=([A-Za-z0-9_-]+)/) || [null, v])[1]; if (/^[A-Za-z0-9_-]{5,}$/.test(id || '')) load(id); else $('#mp-err', el).textContent = 'Paste a Google Drive folder link.'; });
+  $('#mp-go', el).addEventListener('click', (e) => busy(e.currentTarget, async () => {
+    if (!chosen) return;
+    try {
+      const r = await driveCall('mirror_configure', { folder: chosen.id, members_access: S.drive.team?.mirror_members_access || 'viewer' });
+      await reloadDrive(); await reloadRepos(); m.close();
+      toast(`Mirroring ${r.root?.name || chosen.name}: ${r.summary?.categories_added ?? 0} categories, ${r.summary?.items_added ?? 0} items so far${r.summary?.queue ? ' (more are being read)' : ''}`, 'info', 7000);
+      if (S.route === 'settings') renderSettings();
+    } catch (ex) { $('#mp-err', el).textContent = errMsg(ex); }
+  }));
+  load('root');
+}
+
 /* ============================ Google Drive sync =========================== */
 // Brings deletions, renames and moves made directly in Google Drive into the hub. Runs when the app
 // opens and every 10 minutes while it is open; the Edge Function limits it to once a minute per Drive.
 const SYNC_KEYS = [['files_deleted', 'file', 'files', 'marked deleted'], ['files_restored', 'file', 'files', 'restored'], ['files_renamed', 'file', 'files', 'renamed'],
-  ['folders_removed', 'folder', 'folders', 'removed'], ['folders_renamed', 'folder', 'folders', 'renamed'], ['folders_moved', 'folder', 'folders', 'moved'], ['notes_unlinked', 'meeting-note document', 'meeting-note documents', 'unlinked']];
+  ['folders_removed', 'folder', 'folders', 'removed'], ['folders_renamed', 'folder', 'folders', 'renamed'], ['folders_moved', 'folder', 'folders', 'moved'], ['notes_unlinked', 'meeting-note document', 'meeting-note documents', 'unlinked'],
+  ['mirror_categories_added', 'Drive category', 'Drive categories', 'added'], ['mirror_categories_removed', 'Drive category', 'Drive categories', 'removed'], ['mirror_categories_renamed', 'Drive category', 'Drive categories', 'renamed'],
+  ['mirror_items_added', 'item in Drive folders', 'items in Drive folders', 'added'], ['mirror_items_updated', 'item in Drive folders', 'items in Drive folders', 'updated'], ['mirror_items_removed', 'item in Drive folders', 'items in Drive folders', 'removed']];
 function syncSummaryText(sm) {
   if (!sm) return 'Not synced yet';
   const parts = SYNC_KEYS.filter(([k]) => sm[k]).map(([k, one, many, verb]) => `${sm[k]} ${sm[k] === 1 ? one : many} ${verb}`);
@@ -3151,7 +3653,7 @@ function syncCardHtml() {
     ${rows.map(([t, label]) => { const c = S.drive[t]; return `<div class="row wrap" style="gap:10px;padding:10px 0;border-top:1px solid var(--border)">
       <div style="flex:1;min-width:220px"><div style="font-weight:600">${label}</div><div class="sync-line" data-sync-info="${t}">${c.last_synced_at ? `Last synced ${timeAgo(c.last_synced_at)} · ${esc(syncSummaryText(c.last_sync_summary))}` : 'Not synced yet'}</div></div>
       <button class="btn btn-sm" data-sync="${t}" data-busy="Syncing" ${t === 'team' && !isAdmin() ? 'title="Runs at most once a minute"' : ''}>${ico('refresh-cw')} Sync now</button></div>`; }).join('')}
-    <p class="small muted" style="margin:8px 0 0">Files someone adds directly in Drive are not visible to the hub (Google's <i>drive.file</i> permission). Add them with <b>Import from Drive</b>.</p></div>`;
+    <p class="small muted" style="margin:8px 0 0">${S.drive.team?.mirror_root_id ? `Everything inside <b>${esc(S.drive.team.mirror_root_name || 'the mirrored folder')}</b> is also kept in step in Repositories, including files people add directly in Drive.` : `Files someone adds directly in Drive are not visible to the hub (Google's <i>drive.file</i> permission). Add them with <b>Import from Drive</b>, or turn on the Drive folder mirror above.`}</p></div>`;
 }
 function bindSyncCard(body) {
   $$('[data-sync]', body).forEach((b) => b.addEventListener('click', () => busy(b, async () => {
@@ -3176,9 +3678,10 @@ function setDrive(body) {
       <div class="row wrap"><input class="input" id="sf-email" type="email" placeholder="colleague@gmail.com" style="max-width:280px"><select class="select" id="sf-role" style="width:calc(150px * var(--fz))"><option value="reader">Can view</option><option value="writer">Can edit</option></select>
       <button class="btn" id="sf-go" data-busy="Sharing">${ico('share-2')} Share folder</button></div>
       <p class="hint small muted" style="margin-top:8px">Use "Can view" for most people. Editors can change or delete files directly in Drive, outside the app's history.</p></div>` : ''}
+    ${mirrorCardHtml()}
     ${driveCardHtml('personal')}
     ${syncCardHtml()}
-    <div class="set-card"><h2>How files are organised</h2><p class="lead">The app only sees files and folders it created (Google's <i>drive.file</i> permission). It cannot read anything else in these accounts.</p>
+    <div class="set-card"><h2>How files are organised</h2><p class="lead">${String(S.drive.team?.scopes || '').split(/\s+/).includes('https://www.googleapis.com/auth/drive') ? 'The team account has full Drive access, used only to mirror the chosen folder into Repositories. Personal Drives only show files the app created (Google\'s <i>drive.file</i> permission).' : 'The app only sees files and folders it created (Google\'s <i>drive.file</i> permission). It cannot read anything else in these accounts.'}</p>
       <div class="grid-2 small" style="color:var(--text-2)"><pre style="margin:0;font-family:inherit;white-space:pre-wrap;background:var(--surface-2);padding:12px;border-radius:8px">Main folder/
   Team Repository/   <i>(General team)</i>
     ${S.websites.filter((w) => !w.is_archived).map((w) => esc(w.name) + '/').join('\n    ')}
@@ -3196,6 +3699,7 @@ function setDrive(body) {
     Meeting Notes/</pre></div></div>`;
   if ($('#mf-body', body)) loadMainFolder(body);
   bindSyncCard(body);
+  bindMirrorCard(body);
   $$('[data-dconnect]', body).forEach((b) => b.addEventListener('click', () => busy(b, async () => {
     try { const r = await driveCall('auth_url', { connection_type: b.dataset.dconnect, redirect_to: location.origin + location.pathname }); location.assign(r.url); }
     catch (e) { toast(errMsg(e), 'error', 7000); }
@@ -3748,11 +4252,10 @@ function setMeetingTypes(body) {
 }
 
 /* ============================ Guide ======================================= */
-function markGuideSeen() { try { localStorage.setItem('cah.guideSeen.' + me(), '1'); } catch { /* ignore */ } }
-function guideBanner() {
-  try { if (localStorage.getItem('cah.guideSeen.' + me())) return ''; } catch { return ''; }
-  return `<div class="notice info" id="guide-banner" style="margin-bottom:16px;align-items:center">${ico('book-open')}<div style="flex:1"><b>New here?</b> The Guide explains how to find things, add assets, write meeting notes, and what your role can do.</div>
-    <button class="btn btn-sm btn-primary" id="gb-open">Open the Guide</button><button class="btn btn-sm btn-ghost btn-icon" id="gb-x" aria-label="Dismiss">${ico('x')}</button></div>`;
+function markGuideSeen() {
+  let seen = false;
+  try { seen = !!localStorage.getItem('cah.guideSeen.' + me()); localStorage.setItem('cah.guideSeen.' + me(), '1'); } catch { /* ignore */ }
+  if (!seen && !S.guidePrefSaved) { S.guidePrefSaved = true; savePrefs({ guide: true }); }
 }
 function renderGuide() {
   markGuideSeen();
@@ -3765,8 +4268,11 @@ function renderGuide() {
       <p>${b('Links')} in the sidebar lists every single link ${isGuest() ? '' : 'and attached file '}you can open, across ${isGuest() ? 'your repositories' : 'all your teams’ assets and meeting notes'}, each with its name, address, environment, version, who added it and when. Files show a ${b('File')} chip; the ${b('Files')} chip at the top lists only files.</p>
       ${step([`Type in the search box: it matches the link name, the address, the asset, the project and people’s names.`,
         `Narrow down with the filters: ${isGuest() ? 'repository' : 'where it lives (Team Repository, My Workspace or a repository)'}, project, who created it, when it was added or updated, and the environment chips (Production, QA, Admin…).`,
-        `Switch between ${b('Cards')} and ${b('Table')} with the buttons on the right. Sort by last updated, newest, name or version.`,
-        `Click a card or row to open the link in a new tab. Use the copy button to copy the address, or the panel button to see the asset with its full version history.`])}
+        `Links opens as a ${b('Table')} every time. Switch to ${b('Cards')} with the buttons on the right if you prefer. Sort by last updated, newest, name or version.`,
+        `Click a card or row to open the link in a new tab. Use the copy button to copy the address, or the panel button to see the asset with its full version history.`,
+        `${b('Health')} shows whether each link still works: ${b('Working')}, ${b('Needs login')} (the page asks for a sign-in, which is normal for admin panels), ${b('Failing')} (it did not answer once and is checked again) or ${b('Broken')}. Links are checked from the server when you open this page (those not checked in the last day). Tick links and click ${b('Recheck now')} after fixing one.`,
+        `${b('Saved views')}: the chips above the filters. ${b('Broken')}, ${b('Needs login')} and ${b('Unused 60 days')} are built in. Set up the search and filters you use often and click ${b('Save this view')}; pinned views also appear in the sidebar under Links. Only you see your views.`,
+        `Where you can edit, ${b('double-click')} a link's name or environment in the table to change it in place (Enter saves, Esc cancels). Tick several rows for ${b('bulk actions')}: Recheck now, Set environment, Copy URLs, Export CSV or Delete.`])}
       <p class="small muted">The <span class="ver-chip">v2</span> chip is the link’s version: it goes up by one every time someone changes the address, name or environment. The <span class="open-chip">${ico('mouse-pointer-click')}12</span> chip shows how many times it was opened; sort by ${b('Most opened')} to see the popular ones. Links with the ${ico('external-link', 'class="nt"')} icon open in a new tab.</p>`];
   const reposSec = ['repos', 'Repositories', 'folder-lock', isAdmin() ? `
       <p>A ${b('repository')} is a separate space shared only with the people you choose, for example one per client. Team members do not see it unless you add them.</p>
@@ -3774,11 +4280,27 @@ function renderGuide() {
         `In ${b('Who can open')}, choose a person and ${b('Viewer')} (view only) or ${b('Editor')} (can add and change items), then ${b('Give access')}.`,
         `For clients or partners who must see ${b('nothing else')}: Settings → Users & roles → set the role to ${b('Repository only')} before you approve them, then pick their repositories with the ${b('Repositories')} button.`,
         `Add items with ${b('Add item')} inside the repository. To move an existing asset in or out, edit it and change ${b('Where it lives')}.`,
-        `${b('Archive')} a repository (Edit → Archive) to hide it from everyone but administrators. Deleting only works when it is empty.`])}`
+        `${b('Archive')} a repository (Edit → Archive) to hide it from everyone but administrators. Deleting only works when it is empty.`])}
+      <h3 style="margin:18px 0 6px;display:flex;align-items:center;gap:8px">${gdLogo()} Google Drive folders</h3>
+      <p>${S.drive.team?.mirror_root_id ? `Repositories also shows the folders inside <b>${esc(S.drive.team.mirror_root_name || 'the mirrored folder')}</b> in the team Google Drive (for example Restaurant Association, Plum, Altametrics), exactly as they are in Drive.` : 'Repositories can also show the folders of the team Google Drive, exactly as they are in Drive.'} Google Drive is the source of truth: folders and files created, renamed, moved or deleted in Drive appear here automatically, usually within a minute while the hub is open.</p>
+      ${step([`Open a Drive category from ${b('Repositories')}. You see its folders first, then its files.`, `Click a folder to go inside; use the path at the top to go back up. Search looks through every folder of the category.`,
+        `Click a file name to open it in Google Drive (you need access in Drive), or the download button to download it through the hub. Google Docs, Sheets and Slides download as Word, Excel and PowerPoint files.`,
+        `If you can edit the category, use ${b('Upload')} (or drag files onto the page) and ${b('New folder')}: they are created in Google Drive at once.`,
+        `${b('Hub items')} next to ${b('Google Drive')} shows the assets and links the team added for this category in the hub.`,
+        `Click a file name for a ${b('quick preview')} (Drive's thumbnail, details, Download, Copy link). ${b('What changed')} lists files and folders added, edited, renamed, moved or deleted, with who did it. ${b('Storage')} shows which folders take the most space and suggests clean-ups: duplicates, very large files and empty folders. Nothing is deleted from the hub: tidy up in Google Drive.`,
+        ...(isAdmin() ? [`${b('Super admins:')} Settings → Google Drive → ${b('Drive folder mirror')}: allow full Drive access once, then choose the folder that contains your category folders. Control who sees each category with ${b('Manage access')} (everyone on the team, named people, or Repository-only clients).`] : [])])}`
     : `<p>${repoList.length ? `You can open ${repoList.length === 1 ? 'this repository' : 'these repositories'}:` : 'No repository has been shared with you yet. An administrator decides who can open each one.'}</p>
       ${repoList.length ? `<ul>${repoList.map((r) => `<li><b>${esc(r.name)}</b>: ${repoAccess(r.id) === 'editor' ? 'you can view and edit' : 'view only'}</li>`).join('')}</ul>` : ''}
       ${step([`Open one from ${b('Repositories')} in the sidebar.`, `Search and filter its items like the Team Repository, and click an item to see all its links and files.`,
-        `${S.repos.some((r) => repoAccess(r.id) === 'editor') ? `Where you are an Editor, use ${b('Add item')} and the pencil buttons to add or change things, and ${b('Import from Drive')} to add files that are already in your Google Drive.` : 'You have view-only access: you can open, copy and download, but not change anything.'}`])}`];
+        `${S.repos.some((r) => repoAccess(r.id) === 'editor') ? `Where you are an Editor, use ${b('Add item')} and the pencil buttons to add or change things, and ${b('Import from Drive')} to add files that are already in your Google Drive.` : 'You have view-only access: you can open, copy and download, but not change anything.'}`])}
+      <h3 style="margin:18px 0 6px;display:flex;align-items:center;gap:8px">${gdLogo()} Google Drive folders</h3>
+      <p>${S.drive.team?.mirror_root_id ? `Repositories also shows the folders inside <b>${esc(S.drive.team.mirror_root_name || 'the mirrored folder')}</b> in the team Google Drive (for example Restaurant Association, Plum, Altametrics), exactly as they are in Drive.` : 'Repositories can also show the folders of the team Google Drive, exactly as they are in Drive.'} Google Drive is the source of truth: folders and files created, renamed, moved or deleted in Drive appear here automatically, usually within a minute while the hub is open.</p>
+      ${step([`Open a Drive category from ${b('Repositories')}. You see its folders first, then its files.`, `Click a folder to go inside; use the path at the top to go back up. Search looks through every folder of the category.`,
+        `Click a file name to open it in Google Drive (you need access in Drive), or the download button to download it through the hub. Google Docs, Sheets and Slides download as Word, Excel and PowerPoint files.`,
+        `If you can edit the category, use ${b('Upload')} (or drag files onto the page) and ${b('New folder')}: they are created in Google Drive at once.`,
+        `${b('Hub items')} next to ${b('Google Drive')} shows the assets and links the team added for this category in the hub.`,
+        `Click a file name for a ${b('quick preview')} (Drive's thumbnail, details, Download, Copy link). ${b('What changed')} lists files and folders added, edited, renamed, moved or deleted, with who did it. ${b('Storage')} shows which folders take the most space and suggests clean-ups: duplicates, very large files and empty folders. Nothing is deleted from the hub: tidy up in Google Drive.`,
+        ...(isAdmin() ? [`${b('Super admins:')} Settings → Google Drive → ${b('Drive folder mirror')}: allow full Drive access once, then choose the folder that contains your category folders. Control who sees each category with ${b('Manage access')} (everyone on the team, named people, or Repository-only clients).`] : [])])}`];
   const guestSections = [
     ['start', 'Getting started', 'rocket', `<p>You are signed in as <b>${esc(S.profile.full_name || S.profile.email)}</b> with the role <span class="badge teal">Repository only</span>. You see only the repositories an administrator has shared with you.</p>
       <p>Forgot your password? Use ${b('Forgot password?')} on the sign-in page. Change your name or password any time in Settings → Profile.</p>`],
@@ -3801,7 +4323,8 @@ function renderGuide() {
         <p class="small muted" style="margin-top:8px">Everyone can search, open links, download files they can see, use Favorites and Recently Viewed, and receive notifications. Need more access? Ask an administrator.</p>`],
     ['find', 'Finding things', 'search', `
       ${step([`Press ${b('Ctrl + K')} (Cmd + K on Mac) or click the search bar to search names, descriptions, links, tags, file names, meeting notes and action items. Use the chips and filters to narrow by type, project, person or date.`,
-        `Click a project under ${b('Projects')} in the sidebar to see only its assets.`,
+        `Click a project under ${b('Projects')} in the sidebar to open its ${b('project page')}: every system of the project in a grid, one column per environment (Production, Staging, QA…), each with a health dot. ${b('+ Add')} in an empty cell adds that link. ${b('Login details')} opens the entry in your password manager; never paste passwords into the hub. The tabs open the project's assets, links and meeting notes.`,
+        `The ${b('Overview')} shows what ${b('needs attention')} (broken links and overdue action items) and lets you ${b('continue where you left off')} with the things you opened last.`,
         `In ${b('Team Repository')}, filter by category, type, creator or tag, switch between grid and list view, and sort.`,
         `Click the heart on any card to add it to ${b('Favorites')}; use ${b('Pin')} in an asset's panel to keep it at the top of the Overview.`,
         `${b('Recently Viewed')} lists what you opened; the ${b('Frequent')} tab sorts by how often.`])}`],
@@ -4064,6 +4587,7 @@ function openDriveImportModal({ where = '', website_id = '' } = {}) {
 
 /* ============================ Links ======================================= */
 // Every link the person can open, one by one, with search, filters, cards and a table.
+const LINK_SELECT_H = 'link_health(status,http_status,detail,checked_at,changed_at),';
 const LINK_SELECT = 'id,label,url,environment,version,created_at,updated_at,created_by,updated_by,asset_id,link_stats(open_count,last_opened_at),assets!inner(id,name,website_id,repository_id,is_personal,visibility,owner_id,is_archived,is_locked,resource_type,created_by,team_id,shared_with_all)';
 // Files attached to assets and meeting notes are listed too, as rows of the "Files" type.
 const FILE_SELECT = 'id,file_name,mime_type,file_size,drive_url,drive_file_id,repository,uploaded_by,created_at,updated_at,drive_deleted_at,asset_id,meeting_note_id,file_stats(open_count,last_opened_at),assets(id,name,website_id,repository_id,is_personal,visibility,owner_id,is_archived,is_locked,resource_type,created_by,team_id,shared_with_all),meeting_notes(id,title,website_id,is_personal,visibility,owner_id,is_archived,created_by,team_id)';
@@ -4094,10 +4618,12 @@ function fileToLink(f) {
     link_stats: f.file_stats, mime: f.mime_type || '', size: f.file_size, assets: parent };
 }
 async function loadLinks() {
-  const [links, files] = await Promise.all([
-    S.sb.from('asset_urls').select(LINK_SELECT).eq('assets.is_archived', false).order('updated_at', { ascending: false }).limit(LINK_LIMIT),
+  const linkQuery = (sel) => S.sb.from('asset_urls').select(sel).eq('assets.is_archived', false).order('updated_at', { ascending: false }).limit(LINK_LIMIT);
+  let [links, files] = await Promise.all([
+    linkQuery(S.healthMissing ? LINK_SELECT : LINK_SELECT_H + LINK_SELECT),
     S.sb.from('asset_attachments').select(FILE_SELECT).is('drive_deleted_at', null).not('drive_url', 'is', null).order('created_at', { ascending: false }).limit(LINK_LIMIT),
   ]);
+  if (links.error && !S.healthMissing && /link_health|relationship|schema cache/i.test(links.error.message || '')) { S.healthMissing = true; links = await linkQuery(LINK_SELECT); }
   const { data, error } = links;
   if (error) {
     if (/version|repository_id|schema cache/i.test(error.message || '')) throw new Error('The database needs the latest update: run database/01_schema.sql again in the Supabase SQL Editor, then reload.');
@@ -4121,6 +4647,15 @@ function linkFilter(f, { ignoreEnv = false } = {}) {
     if (f.source.startsWith('repo:') && a.repository_id !== f.source.slice(5)) return false;
     if (f.website && (f.website === 'none' ? !!a.website_id : a.website_id !== f.website)) return false;
     if (!ignoreEnv && f.env && l.environment !== f.env) return false;
+    if (f.health) {
+      if (isFileRow(l)) return false;
+      const h = healthOf(l);
+      if (f.health === 'none') { if (h) return false; }
+      else if (f.health === 'unused') {
+        const last = one(l.link_stats)?.last_opened_at; const cutoff = now - 60 * 864e5;
+        if ((last && new Date(last).getTime() > cutoff) || new Date(l.created_at).getTime() > cutoff) return false;
+      } else if (!h || h.status !== f.health) return false;
+    }
     if (f.creator && linkCreator(l) !== f.creator) return false;
     if (f.period) {
       const days = Number(f.period.slice(1)); const t = new Date(f.period[0] === 'c' ? l.created_at : l.updated_at).getTime();
@@ -4149,9 +4684,12 @@ async function renderLinks() {
   const projects = S.websites.filter((w) => !w.is_archived);
   const people = [...new Set(all.map(linkCreator).filter(Boolean))].map((id) => ({ id, name: personName(id) })).sort((a, b) => a.name.localeCompare(b.name));
   const repos = S.repos.filter((r) => !r.is_archived);
+  if (!f.sel) f.sel = new Set();
+  const lastCheck = all.reduce((m, l) => { const t = healthOf(l)?.checked_at; return t && t > m ? t : m; }, '');
   view.innerHTML = `
-    <div class="page-head"><div><h1>Links</h1><p>Every link and attached file you can open, one by one. Click one to open it in a new tab.</p></div>
-      <div class="row">${perm('export_data') ? `<button class="btn" id="lk-export">${ico('file-down')} Export CSV</button>` : ''}</div></div>
+    <div class="page-head"><div><h1>Links</h1><p>Every link and attached file you can open. Click one to open it in a new tab.${S.healthMissing ? '' : ` Links are checked from the server${lastCheck ? `; last check ${timeAgo(lastCheck)}` : ''}.`}</p></div>
+      <div class="row">${isAdmin() && !S.healthMissing ? `<button class="btn" id="lk-checkall" data-busy="Checking" title="Check every link now (runs in steps)">${ico('activity')} Check all links</button>` : ''}${perm('export_data') ? `<button class="btn" id="lk-export">${ico('file-down')} Export CSV</button>` : ''}</div></div>
+    <div class="views" id="lk-views" role="group" aria-label="Saved views"></div>
     <div class="toolbar lk-toolbar">
       <div class="search lk-search">${ico('search')}<input class="input" id="lk-q" placeholder="Search name, URL, asset, project or person" value="${esc(f.q)}" aria-label="Search links" autocomplete="off"></div>
       <select class="select" id="lk-source" aria-label="Where">
@@ -4164,13 +4702,15 @@ async function renderLinks() {
       ${projects.length ? `<select class="select" id="lk-proj" aria-label="Project"><option value="">All projects</option><option value="none">No project</option>${projects.map((w) => `<option value="${w.id}">${esc(w.name)}</option>`).join('')}</select>` : ''}
       <select class="select" id="lk-creator" aria-label="Created by"><option value="">Anyone</option>${people.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select>
       <select class="select" id="lk-period" aria-label="Date">${LINK_PERIODS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select>
+      <select class="select" id="lk-health" aria-label="Health">${HEALTH_FILTERS.filter(([v]) => !S.healthMissing || !v || v === 'unused').map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select>
       <select class="select" id="lk-sort" aria-label="Sort">${LINK_SORTS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select>
       <div class="spacer"></div>
       <div class="seg" role="group" aria-label="View"><button class="${f.view === 'grid' ? 'on' : ''}" data-lv="grid" aria-label="Card view" title="Cards">${ico('layout-grid')}</button><button class="${f.view === 'table' ? 'on' : ''}" data-lv="table" aria-label="Table view" title="Table">${ico('table-2')}</button></div>
     </div>
     <div class="proj-strip" id="lk-envs"></div>
+    <div id="lk-bulk"></div>
     <div id="lk-results"></div>`;
-  [['lk-source', 'source'], ['lk-proj', 'website'], ['lk-creator', 'creator'], ['lk-period', 'period'], ['lk-sort', 'sort']].forEach(([id, k]) => {
+  [['lk-source', 'source'], ['lk-proj', 'website'], ['lk-creator', 'creator'], ['lk-period', 'period'], ['lk-sort', 'sort'], ['lk-health', 'health']].forEach(([id, k]) => {
     const el = $('#' + id, view); if (!el) return;
     el.value = f[k]; if (el.value !== f[k]) { f[k] = ''; el.value = ''; }
     el.addEventListener('change', () => { f[k] = el.value; f.limit = 60; drawLinkResults(); });
@@ -4178,7 +4718,16 @@ async function renderLinks() {
   $('#lk-q', view).addEventListener('input', debounce((e) => { f.q = e.target.value; f.limit = 60; drawLinkResults(); }, 180));
   $$('[data-lv]', view).forEach((b) => b.addEventListener('click', () => { f.view = b.dataset.lv; $$('[data-lv]', view).forEach((x) => x.classList.toggle('on', x === b)); drawLinkResults(); }));
   $('#lk-export')?.addEventListener('click', () => exportLinks());
+  $('#lk-checkall')?.addEventListener('click', (e) => busy(e.currentTarget, async () => {
+    const sum = { checked: 0, working: 0, broken: 0, login: 0, failing: 0, skipped: 0 };
+    const t = toast('Checking every link… this can take a minute.', 'info', 120000);
+    try {
+      for (let i = 0; i < 10; i++) { const r = await driveCall('check_links', { mode: 'all' }); Object.keys(sum).forEach((k) => { sum[k] += r?.[k] || 0; }); if (!r?.remaining || !r.checked) break; }
+      t?.remove?.(); await refreshLinkHealth(); toast(checkSummary(sum), sum.broken ? 'error' : 'info', 7000);
+    } catch (ex) { t?.remove?.(); toast(errMsg(ex), 'error'); }
+  }));
   drawLinkResults();
+  staleLinkCheck();
 }
 function drawLinkResults() {
   const f = S.lk; const all = S.linksAll || [];
@@ -4193,21 +4742,24 @@ function drawLinkResults() {
   }
   const list = sortLinks(base.filter(linkFilter(f)), f.sort);
   const shown = list.slice(0, f.limit);
-  const filtered = !!(f.q || f.source || f.website || f.env || f.creator || f.period);
+  const filtered = !!(f.q || f.source || f.website || f.env || f.creator || f.period || f.health);
+  const inList = new Set(list.map((l) => l.id)); f.sel = new Set([...(f.sel || [])].filter((id) => inList.has(id)));
+  drawViews();
   const box = $('#lk-results'); if (!box) return;
   box.innerHTML = !list.length
     ? emptyState('link-2', all.length ? 'No links match' : 'No links yet', all.length ? 'Try a different search or clear the filters.' : (isGuest() ? 'Links appear here when they are added to a repository you can open.' : 'Links you add to assets appear here.'),
         filtered ? `<button class="btn" id="lk-clear">Clear filters</button>` : '')
     : `${S.linkFilesError ? `<div class="notice warn" style="margin-bottom:10px">${ico('triangle-alert')}<div>Files could not be listed: ${esc(S.linkFilesError)}</div></div>` : ''}<div class="lk-summary small muted">${list.length === all.length ? `${list.length.toLocaleString()} item${list.length === 1 ? '' : 's'}` : `${list.length.toLocaleString()} of ${all.length.toLocaleString()} items`}${filtered ? ` · <button class="link-btn" id="lk-clear">Clear filters</button>` : ''}${all.length >= LINK_LIMIT ? ` · showing the ${LINK_LIMIT.toLocaleString()} most recently updated` : ''}</div>
-      ${f.view === 'grid' ? `<div class="cards link-cards">${shown.map(linkCard).join('')}</div>` : linkTable(shown)}
+      ${f.view === 'grid' ? `<div class="cards link-cards">${shown.map(linkCard).join('')}</div>` : linkTable(shown, f.sel)}
       ${list.length > shown.length ? `<div class="pager"><span>Showing ${shown.length} of ${list.length}</span><button class="btn btn-sm" id="lk-more">${ico('chevrons-down')} Show more</button></div>` : ''}`;
   $('#lk-clear', box)?.addEventListener('click', () => {
-    Object.assign(f, { q: '', source: '', website: '', env: '', creator: '', period: '', limit: 60 });
-    ['lk-q', 'lk-source', 'lk-proj', 'lk-creator', 'lk-period'].forEach((id) => { const el = $('#' + id); if (el) el.value = ''; });
+    Object.assign(f, { q: '', source: '', website: '', env: '', creator: '', period: '', health: '', limit: 60 });
+    ['lk-q', 'lk-source', 'lk-proj', 'lk-creator', 'lk-period', 'lk-health'].forEach((id) => { const el = $('#' + id); if (el) el.value = ''; });
     drawLinkResults();
   });
   $('#lk-more', box)?.addEventListener('click', () => { f.limit += 60; drawLinkResults(); });
   bindLinkItems(box);
+  drawBulkBar();
   refreshIcons();
 }
 const fileChip = (l) => `<span class="file-chip" title="${esc(l.mime || 'File')}">${ico(fileIcon(l.mime || ''))} File</span>`;
@@ -4217,7 +4769,7 @@ function linkCard(l) {
   const changed = l.updated_at && new Date(l.updated_at) - new Date(l.created_at) > 60000; const file = isFileRow(l);
   const trk = file ? `data-track-file="${l.fileId}"` : `data-track="${l.id}"`;
   return `<article class="asset-card link-card ${file ? 'file-card' : ''}" ${href ? `data-href="${esc(href)}" data-lid="${l.id}" tabindex="0" role="link" aria-label="Open ${esc(l.label)} in a new tab"` : ''} style="--pc:${esc(w?.color || repoById(a.repository_id)?.color || teamById(a.team_id)?.color || '#CBD2DC')}">
-    <div class="lc-top">${file ? fileChip(l) : `${envBadge(l.environment)}<span class="ver-chip" title="Version ${l.version || 1}: changed ${Math.max(0, (l.version || 1) - 1)} time${(l.version || 1) === 2 ? '' : 's'}">v${l.version || 1}</span>`}
+    <div class="lc-top">${file ? fileChip(l) : `${S.healthMissing ? '' : healthDot(healthOf(l))}${envBadge(l.environment)}<span class="ver-chip" title="Version ${l.version || 1}: changed ${Math.max(0, (l.version || 1) - 1)} time${(l.version || 1) === 2 ? '' : 's'}">v${l.version || 1}</span>`}
       <span class="open-chip" title="Opened ${linkOpens(l).toLocaleString()} time${linkOpens(l) === 1 ? '' : 's'}">${ico('mouse-pointer-click')}<span>${linkOpens(l).toLocaleString()}</span></span>
       <div class="spacer"></div>
       <button class="btn btn-ghost btn-sm btn-icon" data-lcopy="${esc(l.url)}" title="Copy URL" aria-label="Copy URL">${ico('copy')}</button>
@@ -4232,12 +4784,17 @@ function linkCard(l) {
     </div>
   </article>`;
 }
-function linkTable(rows) {
-  return `<div class="table-wrap"><table class="tbl lk-tbl"><thead><tr><th>Name</th><th>URL</th><th>Environment</th><th class="hide-sm">Asset · project</th><th>Version</th><th title="Times opened">Opens</th><th class="hide-sm">Created</th><th class="hide-sm">Created by</th><th>Last updated</th><th></th></tr></thead><tbody>
-    ${rows.map((l) => { const a = l.assets; const w = site(a.website_id); const href = safeUrl(l.url); const file = isFileRow(l); const trk = file ? `data-track-file="${l.fileId}"` : `data-track="${l.id}"`; return `<tr class="click" ${href ? `data-href="${esc(href)}" data-lid="${l.id}" title="Opens in a new tab"` : ''} style="--pc:${esc(w?.color || '#CBD2DC')}">
-      <td><div class="name-cell"><span class="rail" style="height:calc(22px * var(--fz))"></span>${file ? ico(fileIcon(l.mime), 'style="width:calc(15px * var(--fz));height:calc(15px * var(--fz));flex:none;color:#4F46E5"') : ''}<span style="font-weight:550">${esc(l.label)}</span></div></td>
+function linkTable(rows, sel = new Set()) {
+  const health = !S.healthMissing;
+  return `<div class="table-wrap"><table class="tbl lk-tbl"><thead><tr><th class="cb"><input type="checkbox" id="lk-selall" aria-label="Select all shown links"></th><th>Name</th><th>URL</th><th>Environment</th>${health ? '<th>Health</th>' : ''}<th class="hide-sm">Asset · project</th><th>Version</th><th title="Times opened">Opens</th><th class="hide-sm">Created</th><th class="hide-sm">Created by</th><th>Last updated</th><th></th></tr></thead><tbody>
+    ${rows.map((l) => { const a = l.assets; const w = site(a.website_id); const href = safeUrl(l.url); const file = isFileRow(l); const trk = file ? `data-track-file="${l.fileId}"` : `data-track="${l.id}"`;
+      const ed = !file && canEditAsset(a); const on = sel.has(l.id);
+      return `<tr class="click ${on ? 'sel' : ''}" ${href ? `data-href="${esc(href)}" data-lid="${l.id}" title="Opens in a new tab"` : ''} style="--pc:${esc(w?.color || '#CBD2DC')}">
+      <td class="cb"><input type="checkbox" data-lsel="${esc(l.id)}" ${on ? 'checked' : ''} aria-label="Select ${esc(l.label)}"></td>
+      <td><div class="name-cell"><span class="rail" style="height:calc(22px * var(--fz))"></span>${file ? ico(fileIcon(l.mime), 'style="width:calc(15px * var(--fz));height:calc(15px * var(--fz));flex:none;color:#4F46E5"') : ''}<span style="font-weight:550" ${ed ? `class="ie" data-ie="label" data-ielid="${l.id}" title="Double-click to rename"` : ''}>${esc(l.label)}</span></div></td>
       <td class="lk-url-cell">${href ? `<a class="url-a" href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="${esc(l.url)} (opens in a new tab)" ${trk} data-src="links"><span class="url-txt">${esc(file ? 'drive.google.com' + (urlParts(l.url).rest || '') : l.url)}</span>${ico('external-link', 'class="nt"')}</a>` : esc(l.url)}</td>
-      <td>${file ? fileChip(l) : envBadge(l.environment)}</td>
+      <td>${file ? fileChip(l) : `<span ${ed ? `class="ie" data-ie="env" data-ielid="${l.id}" title="Double-click to change"` : ''}>${envBadge(l.environment)}</span>`}</td>
+      ${health ? `<td class="nowrap">${healthCell(l)}</td>` : ''}
       <td class="hide-sm lk-asset"><button class="link-btn" ${a.noteId ? `data-lnote="${a.noteId}"` : `data-lasset="${a.id}"`} title="${esc(a.name)}">${esc(a.name)}</button><div class="small muted" title="${esc([w?.name, a.repository_id || !w ? linkSource(l) : ''].filter(Boolean).join(' · '))}">${esc([w?.name, a.repository_id || !w ? linkSource(l) : ''].filter(Boolean).join(' · '))}</div></td>
       <td>${file ? '<span class="small muted">—</span>' : `<span class="ver-chip">v${l.version || 1}</span>`}</td>
       <td class="nowrap" data-lopens>${linkOpens(l).toLocaleString()}</td>
@@ -4245,14 +4802,35 @@ function linkTable(rows) {
       <td class="hide-sm nowrap">${esc(personName(linkCreator(l)))}</td>
       <td class="nowrap" title="${esc(fmtDateTime(l.updated_at))}">${timeAgo(l.updated_at)}<div class="small muted">${esc(personName(linkUpdater(l)))}</div></td>
       <td><div class="row" style="gap:2px;flex-wrap:nowrap"><button class="btn btn-ghost btn-sm btn-icon" data-lcopy="${esc(l.url)}" title="Copy URL" aria-label="Copy URL">${ico('copy')}</button><button class="btn btn-ghost btn-sm btn-icon" data-lmenu="${l.id}" title="More actions" aria-label="More actions">${ico('ellipsis')}</button></div></td></tr>`; }).join('')}
-  </tbody></table></div>`;
+  </tbody></table></div>
+  ${rows.some((l) => !isFileRow(l) && canEditAsset(l.assets)) ? '<p class="small muted" style="margin:8px 2px 0">Tip: double-click a name or environment to change it in place. Tick rows to recheck, retag, copy, export or delete several at once.</p>' : ''}`;
 }
 function bindLinkItems(root) {
   const open = (el) => { if (!el.dataset.href) return; window.open(el.dataset.href, '_blank', 'noopener,noreferrer'); const id = el.dataset.lid; if (id.startsWith('f:')) trackFile(id.slice(2), 'links'); else trackLink(id, 'links'); };
+  let pending = null;
   $$('[data-href]', root).forEach((el) => {
-    el.addEventListener('click', (e) => { if (e.target.closest('a,button')) return; open(el); });
+    el.addEventListener('click', (e) => {
+      if (e.target.closest('a,button,input,select,label,.cb')) return;
+      // A double-click on an editable name/environment edits it, so wait a moment before opening.
+      if (e.target.closest('[data-ie]')) { clearTimeout(pending); pending = setTimeout(() => open(el), 280); return; }
+      open(el);
+    });
     el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === el) open(el); });
   });
+  $$('[data-ie]', root).forEach((sp) => sp.addEventListener('dblclick', (e) => {
+    e.preventDefault(); e.stopPropagation(); clearTimeout(pending);
+    const l = (S.linksAll || []).find((x) => x.id === sp.dataset.ielid); if (l) startInlineEdit(sp, l, sp.dataset.ie);
+  }));
+  const syncAll = () => { const all = $('#lk-selall', root); if (!all) return; const boxes = $$('[data-lsel]', root); const n = boxes.filter((x) => x.checked).length; all.checked = !!n && n === boxes.length; all.indeterminate = !!n && n < boxes.length; };
+  $$('[data-lsel]', root).forEach((cb) => cb.addEventListener('change', () => {
+    if (cb.checked) S.lk.sel.add(cb.dataset.lsel); else S.lk.sel.delete(cb.dataset.lsel);
+    cb.closest('tr')?.classList.toggle('sel', cb.checked); syncAll(); drawBulkBar();
+  }));
+  $('#lk-selall', root)?.addEventListener('change', (e) => {
+    $$('[data-lsel]', root).forEach((cb) => { cb.checked = e.target.checked; if (cb.checked) S.lk.sel.add(cb.dataset.lsel); else S.lk.sel.delete(cb.dataset.lsel); cb.closest('tr')?.classList.toggle('sel', cb.checked); });
+    syncAll(); drawBulkBar();
+  });
+  syncAll();
   $$('[data-lmenu]', root).forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); openLinkMenu(b, (S.linksAll || []).find((x) => x.id === b.dataset.lmenu)); }));
   $$('[data-lcopy]', root).forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); copyText(b.dataset.lcopy); }));
   $$('[data-lasset]', root).forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); openAssetDrawer(b.dataset.lasset); }));
@@ -4311,12 +4889,529 @@ function openLinkEditModal(l) {
     } catch (ex) { $('#le-err', m.el).textContent = errMsg(ex); }
   }));
 }
-function exportLinks() {
-  const f = S.lk; const list = sortLinks((S.linksAll || []).filter(linkFilter(f)), f.sort);
+function exportLinks(only = null) {
+  const f = S.lk; const list = only || sortLinks((S.linksAll || []).filter(linkFilter(f)), f.sort);
   const csv = toCSV(list, [['label', 'Name'], ['url', 'URL'], [(l) => (isFileRow(l) ? 'File' : envLabel(l.environment)), 'Environment'], [(l) => (isFileRow(l) ? '' : l.version || 1), 'Version'],
     [(l) => l.assets?.name || '', 'Asset'], [(l) => site(l.assets?.website_id)?.name || '', 'Project'], [(l) => linkSource(l), 'Where'],
-    [(l) => linkOpens(l), 'Opens'], ['created_at', 'Created (UTC)'], [(l) => personName(linkCreator(l)), 'Created by'], ['updated_at', 'Last updated (UTC)'], [(l) => personName(linkUpdater(l)), 'Last updated by']]);
+    [(l) => linkOpens(l), 'Opens'], [(l) => (isFileRow(l) ? '' : healthLabel(healthOf(l))), 'Health'], [(l) => healthOf(l)?.checked_at || '', 'Last checked (UTC)'], ['created_at', 'Created (UTC)'], [(l) => personName(linkCreator(l)), 'Created by'], ['updated_at', 'Last updated (UTC)'], [(l) => personName(linkUpdater(l)), 'Last updated by']]);
   downloadBlob(`links-${isoDate(new Date())}.csv`, new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+}
+
+/* ============================ Link health ================================= */
+// Results come from the Edge Function (check_links), stored in public.link_health. Nobody can
+// write them from the browser; this only reads them and asks the server to check again.
+const HEALTH_COLS = 'status,http_status,detail,checked_at,changed_at';
+const HEALTH = { ok: ['Working', 'circle-check'], broken: ['Broken', 'circle-x'], login: ['Needs login', 'log-in'], failing: ['Failing', 'triangle-alert'], skipped: ['Not checked', 'circle-minus'] };
+const HEALTH_FILTERS = [['', 'Any health'], ['ok', 'Working'], ['broken', 'Broken'], ['failing', 'Failing (checking again)'], ['login', 'Needs login'], ['none', 'Not checked yet'], ['unused', 'Not opened in 60 days']];
+const healthOf = (l) => one(l?.link_health);
+const healthKey = (h) => (h ? h.status : 'none');
+const healthLabel = (h) => (h ? HEALTH[h.status]?.[0] || h.status : 'Not checked yet');
+function healthDot(h) {
+  const tip = healthLabel(h) + (h?.detail && h.status !== 'ok' ? ` · ${h.detail}` : '') + (h?.checked_at ? ` · checked ${timeAgo(h.checked_at)}` : '');
+  return `<span class="hdot hs-${healthKey(h)}" title="${esc(tip)}" aria-label="${esc(tip)}" role="img"></span>`;
+}
+function healthCell(l) {
+  if (isFileRow(l)) return '<span class="small muted">—</span>';
+  const h = healthOf(l);
+  const sub = !h ? 'waiting for the first check' : h.status === 'ok' ? `checked ${timeAgo(h.checked_at)}` : (h.detail || '');
+  return `<span class="hcell">${healthDot(h)}<span class="ht"><span>${esc(healthLabel(h))}</span><span class="hs" title="${esc(h?.checked_at ? 'Checked ' + fmtDateTime(h.checked_at) : '')}">${esc(sub)}</span></span></span>`;
+}
+// Ask the server to check these links now (at most once a minute per link; 50 per request).
+async function checkLinksNow(ids) {
+  const list = [...new Set(ids)].filter((x) => /^[0-9a-f-]{36}$/i.test(x));
+  const sum = { checked: 0, working: 0, broken: 0, login: 0, failing: 0, skipped: 0 };
+  for (let i = 0; i < list.length; i += 50) {
+    const r = await driveCall('check_links', { ids: list.slice(i, i + 50) });
+    Object.keys(sum).forEach((k) => { sum[k] += r?.[k] || 0; });
+  }
+  return sum;
+}
+const checkSummary = (r) => (!r.checked ? 'Those links were checked less than a minute ago.'
+  : `${r.checked} checked: ${[[r.working, 'working'], [r.broken, 'broken'], [r.failing, 'failing'], [r.login, 'need login'], [r.skipped, 'not checkable']].filter(([n]) => n).map(([n, t]) => `${n} ${t}`).join(', ')}`);
+async function refreshLinkHealth() {
+  const { data, error } = await S.sb.from('link_health').select(HEALTH_COLS + ',asset_url_id').limit(20000);
+  if (error || !data) return;
+  const map = new Map(data.map((h) => [h.asset_url_id, h]));
+  (S.linksAll || []).forEach((l) => { if (!isFileRow(l)) l.link_health = map.get(l.id) || null; });
+  if (S.route === 'links') drawLinkResults();
+}
+// Links not checked in the last day are checked in the background when someone opens Links.
+async function staleLinkCheck() {
+  if (S.healthMissing || (S.lastStaleCheck && Date.now() - S.lastStaleCheck < 10 * 60000)) return;
+  const day = Date.now() - 864e5;
+  if (!(S.linksAll || []).some((l) => !isFileRow(l) && (!healthOf(l) || new Date(healthOf(l).checked_at).getTime() < day))) return;
+  S.lastStaleCheck = Date.now();
+  try { const r = await driveCall('check_links', { mode: 'stale' }); if (r?.checked) await refreshLinkHealth(); } catch { /* the service may not be deployed yet */ }
+}
+
+/* ============================ Recently opened (per person) ================= */
+function recordRecent(kind, refId, label, sub = '', parent = null) {
+  if (!S.user || !refId || S.recentMissing || isGuest()) return;
+  S.sb.from('recent_items').upsert({ user_id: me(), kind, ref_id: String(refId), ref_parent: parent ? String(parent) : null, label: String(label || 'Untitled').slice(0, 300),
+    sub: sub ? String(sub).slice(0, 300) : null, opened_at: new Date().toISOString() }, { onConflict: 'user_id,kind,ref_id' })
+    .then(({ error }) => { if (error && /recent_items|schema cache|does not exist/i.test(error.message || '')) S.recentMissing = true; }, () => {});
+}
+async function recordLinkOpen(id) {
+  let l = (S.linksAll || []).find((x) => x.id === id);
+  if (!l) { const { data } = await S.sb.from('asset_urls').select('id,label,environment,asset_id,assets(id,name)').eq('id', id).maybeSingle(); l = data; }
+  if (l) recordRecent('link', id, l.label, `${one(l.assets)?.name || 'Link'} · ${envLabel(l.environment)}`, one(l.assets)?.id || l.asset_id);
+}
+const RECENT_KIND = { asset: ['library', 'Asset'], note: ['notebook-pen', 'Meeting note'], link: ['link', 'Link'], project: ['folder-kanban', 'Project'],
+  repository: ['folder-open', 'Repository'], drive_folder: ['folder', 'Drive folder'], view: ['bookmark', 'Saved view'] };
+function openRecent(r) {
+  if (r.kind === 'asset') openAssetDrawer(r.ref_id);
+  else if (r.kind === 'note') openNoteDrawer(r.ref_id);
+  else if (r.kind === 'link') { if (r.ref_parent) openAssetDrawer(r.ref_parent); }
+  else if (r.kind === 'project') go('project/' + r.ref_id);
+  else if (r.kind === 'repository') go('repo/' + r.ref_id);
+  else if (r.kind === 'drive_folder') go(`repo/${r.ref_parent}/${r.ref_id}`);
+  else if (r.kind === 'view') { const v = (S.views || []).find((x) => x.id === r.ref_id); if (v) { applyView(v.filters); go('links', true); } }
+}
+// Only items the person can still open (RLS decides; archived items are left out).
+async function validRecents(rows) {
+  const ids = (k) => [...new Set(rows.filter((r) => r.kind === k).map((r) => (k === 'link' ? r.ref_parent : r.ref_id)).filter((x) => /^[0-9a-f-]{36}$/i.test(x || '')))];
+  const [as, ns] = await Promise.all([
+    ids('asset').concat(ids('link')).length ? S.sb.from('assets').select('id').in('id', [...new Set(ids('asset').concat(ids('link')))]).eq('is_archived', false).then((r) => new Set((r.data || []).map((x) => x.id))) : new Set(),
+    ids('note').length ? S.sb.from('meeting_notes').select('id').in('id', ids('note')).eq('is_archived', false).then((r) => new Set((r.data || []).map((x) => x.id))) : new Set(),
+  ]);
+  return rows.filter((r) => ({ asset: () => as.has(r.ref_id), link: () => as.has(r.ref_parent), note: () => ns.has(r.ref_id), project: () => !!site(r.ref_id) && !site(r.ref_id).is_archived,
+    repository: () => !!repoById(r.ref_id), drive_folder: () => !!repoById(r.ref_parent), view: () => (S.views || []).some((v) => v.id === r.ref_id) }[r.kind] || (() => false))());
+}
+
+/* ============================ Personal preferences ========================= */
+async function savePrefs(patch) {
+  try {
+    const { data, error } = await S.sb.from('user_prefs').select('onboarding').maybeSingle();
+    if (error) return false;
+    const r = await S.sb.from('user_prefs').upsert({ user_id: me(), onboarding: { ...(data?.onboarding || {}), ...patch }, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+    return !r.error;
+  } catch { return false; }
+}
+
+/* ============================ Saved views (Links) ========================== */
+const VIEW_KEYS = ['q', 'source', 'website', 'env', 'creator', 'period', 'sort', 'health'];
+const LK_DEFAULTS = { q: '', source: '', website: '', env: '', creator: '', period: '', sort: 'updated.desc', health: '' };
+const BUILTIN_VIEWS = [['all', 'All links', {}], ['broken', 'Broken', { health: 'broken' }], ['login', 'Needs login', { health: 'login' }], ['unused', 'Unused 60 days', { health: 'unused' }]];
+const viewFilters = (o) => { const out = {}; VIEW_KEYS.forEach((k) => { const v = o?.[k]; if (typeof v === 'string' && v && !(k === 'sort' && v === 'updated.desc')) out[k] = v.slice(0, 300); }); return out; };
+const sameFilters = (a, b) => { const x = viewFilters(a), y = viewFilters(b); const ka = Object.keys(x).sort(), kb = Object.keys(y).sort(); return ka.join() === kb.join() && ka.every((k) => x[k] === y[k]); };
+function applyView(filters) { Object.assign(S.lk, LK_DEFAULTS, viewFilters(filters), { limit: 60 }); S.lk.sel = new Set(); }
+async function loadSavedViews() {
+  if (isGuest() && !S.repos.length) { S.views = []; return; }
+  const { data, error } = await S.sb.from('saved_views').select('*').eq('page', 'links').order('sort_order').order('created_at');
+  S.views = error ? [] : data || []; S.viewsMissing = !!error;
+  renderSidebarViews();
+  if (S.route === 'links' && S.linksAll) drawViews();
+}
+function renderSidebarViews() {
+  const el = $('#nav-views'); if (!el) return;
+  const pinned = (S.views || []).filter((v) => v.pinned);
+  el.innerHTML = pinned.map((v) => `<button class="nav-view" data-nview="${v.id}" title="Saved view: ${esc(v.name)}">${ico('bookmark')}<span>${esc(v.name)}</span></button>`).join('');
+  el.hidden = !pinned.length;
+  $$('[data-nview]', el).forEach((b) => b.addEventListener('click', () => {
+    const v = S.views.find((x) => x.id === b.dataset.nview); if (!v) return;
+    applyView(v.filters); recordRecent('view', v.id, v.name, 'Saved view · Links'); closeSidebar(); go('links', true);
+  }));
+  refreshIcons();
+}
+function openSaveViewModal(existing = null) {
+  const m = openModal({
+    title: existing ? 'Rename saved view' : 'Save this view',
+    body: `<div class="stack"><div class="field"><label class="req" for="sv-name">Name</label><input class="input" id="sv-name" maxlength="60" value="${esc(existing?.name || '')}" placeholder="e.g. Plum POS production"></div>
+      ${existing ? '' : `<label class="checkbox"><input type="checkbox" id="sv-pin" checked> Show it in the sidebar under Links</label>
+      <p class="small muted" style="margin:0">Saves the search, filters, health and sort you have now. Only you see your saved views.</p>`}<div id="sv-err" class="err-text"></div></div>`,
+    foot: `<button class="btn" data-close>Cancel</button><button class="btn btn-primary" id="sv-go" data-busy="Saving">${existing ? 'Rename' : 'Save view'}</button>`,
+  });
+  setTimeout(() => $('#sv-name', m.el)?.focus(), 50);
+  $('#sv-go', m.el).addEventListener('click', (e) => busy(e.currentTarget, async () => {
+    const name = $('#sv-name', m.el).value.trim(); if (!name) { $('#sv-err', m.el).textContent = 'Enter a name.'; return; }
+    try {
+      if (existing) await must(S.sb.from('saved_views').update({ name }).eq('id', existing.id));
+      else await must(S.sb.from('saved_views').insert({ user_id: me(), page: 'links', name, filters: viewFilters(S.lk), pinned: $('#sv-pin', m.el).checked, sort_order: (S.views || []).length }));
+      m.close(); toast(existing ? 'View renamed' : 'View saved'); await loadSavedViews(); drawLinkResults();
+    } catch (ex) { $('#sv-err', m.el).textContent = /duplicate|unique/i.test(errMsg(ex)) ? 'You already have a view with that name.' : errMsg(ex); }
+  }));
+}
+function openViewMenu(btn, v) {
+  const p = openPopover(btn, `<button class="pop-item" data-vm="pin">${ico(v.pinned ? 'pin-off' : 'pin')} ${v.pinned ? 'Remove from sidebar' : 'Show in sidebar'}</button>
+    <button class="pop-item" data-vm="update">${ico('refresh-cw')} Update with current filters</button>
+    <button class="pop-item" data-vm="rename">${ico('pencil')} Rename</button><div class="pop-sep"></div>
+    <button class="pop-item danger" data-vm="delete">${ico('trash-2')} Delete view</button>`);
+  $$('[data-vm]', p).forEach((b) => b.addEventListener('click', async () => {
+    closePopover(); const k = b.dataset.vm;
+    try {
+      if (k === 'rename') return openSaveViewModal(v);
+      if (k === 'pin') await must(S.sb.from('saved_views').update({ pinned: !v.pinned }).eq('id', v.id));
+      if (k === 'update') { await must(S.sb.from('saved_views').update({ filters: viewFilters(S.lk) }).eq('id', v.id)); toast('View updated'); }
+      if (k === 'delete') { if (!(await confirmDialog({ title: 'Delete this view?', message: `<b>${esc(v.name)}</b> is removed from your saved views. No links are changed.`, confirmText: 'Delete view', danger: true }))) return; await must(S.sb.from('saved_views').delete().eq('id', v.id)); toast('View deleted'); }
+      await loadSavedViews(); drawLinkResults();
+    } catch (e) { toast(errMsg(e), 'error'); }
+  }));
+}
+function syncLinkControls() {
+  const f = S.lk;
+  [['lk-q', 'q'], ['lk-source', 'source'], ['lk-proj', 'website'], ['lk-creator', 'creator'], ['lk-period', 'period'], ['lk-sort', 'sort'], ['lk-health', 'health']].forEach(([id, k]) => {
+    const el = $('#' + id); if (!el) return; el.value = f[k] || ''; if (el.tagName === 'SELECT' && el.value !== (f[k] || '')) { f[k] = k === 'sort' ? 'updated.desc' : ''; el.value = f[k]; }
+  });
+}
+function drawViews() {
+  const el = $('#lk-views'); if (!el) return;
+  const all = S.linksAll || [];
+  const count = (flt) => all.filter(linkFilter({ ...LK_DEFAULTS, ...viewFilters(flt) })).length;
+  const builtins = S.healthMissing ? BUILTIN_VIEWS.filter(([k]) => k === 'all' || k === 'unused') : BUILTIN_VIEWS;
+  el.innerHTML = builtins.map(([k, label, flt]) => `<button class="view-chip builtin ${sameFilters(S.lk, flt) ? 'on' : ''}" data-bview="${k}" aria-pressed="${sameFilters(S.lk, flt)}">${esc(label)} <span class="n">${count(flt).toLocaleString()}</span></button>`).join('')
+    + (S.views || []).map((v) => `<span class="view-chip ${sameFilters(S.lk, v.filters) ? 'on' : ''}" data-sview="${v.id}" role="button" tabindex="0" aria-pressed="${sameFilters(S.lk, v.filters)}">${ico('bookmark')}<span>${esc(v.name)}</span> <span class="n">${count(v.filters).toLocaleString()}</span><button class="vm" data-vmenu="${v.id}" aria-label="Options for ${esc(v.name)}" title="Options">${ico('ellipsis')}</button></span>`).join('')
+    + (S.viewsMissing || isGuest() ? '' : `<button class="btn btn-ghost btn-sm" id="lk-saveview">${ico('plus')} Save this view</button>`);
+  const use = (flt, v = null) => { applyView(flt); if (v) recordRecent('view', v.id, v.name, 'Saved view · Links'); syncLinkControls(); drawLinkResults(); };
+  $$('[data-bview]', el).forEach((b) => b.addEventListener('click', () => use(BUILTIN_VIEWS.find((x) => x[0] === b.dataset.bview)[2])));
+  $$('[data-sview]', el).forEach((b) => {
+    const v = S.views.find((x) => x.id === b.dataset.sview);
+    b.addEventListener('click', (e) => { if (e.target.closest('[data-vmenu]')) return; use(v.filters, v); });
+    b.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === b) use(v.filters, v); });
+  });
+  $$('[data-vmenu]', el).forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); openViewMenu(b, S.views.find((x) => x.id === b.dataset.vmenu)); }));
+  $('#lk-saveview', el)?.addEventListener('click', () => openSaveViewModal());
+}
+
+/* ============================ Links: inline edit & bulk actions ============ */
+function startInlineEdit(span, l, kind) {
+  if (span.querySelector('input,select')) return;
+  const orig = span.innerHTML;
+  span.innerHTML = kind === 'label' ? `<input class="ie-input" maxlength="120" value="${esc(l.label)}" aria-label="Link name">`
+    : `<select class="select ie-input" aria-label="Environment">${listOptions(ENVIRONMENTS, l.environment)}</select>`;
+  const inp = span.firstElementChild; inp.focus(); if (kind === 'label') inp.select();
+  let done = false;
+  const restore = () => { span.innerHTML = orig; refreshIcons(); };
+  const finish = async (save) => {
+    if (done) return; done = true;
+    const val = kind === 'label' ? inp.value.trim() : inp.value;
+    if (!save || !val || val === (kind === 'label' ? l.label : l.environment)) return restore();
+    try {
+      await must(S.sb.from('asset_urls').update(kind === 'label' ? { label: val, last_change_note: null } : { environment: val, last_change_note: null }).eq('id', l.id));
+      if (kind === 'label') l.label = val; else l.environment = val;
+      Object.assign(l, { version: (l.version || 1) + 1, updated_at: new Date().toISOString(), updated_by: me() });
+      toast(kind === 'label' ? 'Name saved' : 'Environment saved'); drawLinkResults();
+    } catch (e) { toast(errMsg(e), 'error'); restore(); }
+  };
+  inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); finish(true); } else if (e.key === 'Escape') { e.preventDefault(); finish(false); } });
+  inp.addEventListener('blur', () => finish(true));
+  if (kind === 'env') inp.addEventListener('change', () => finish(true));
+  ['click', 'dblclick', 'mousedown'].forEach((ev) => inp.addEventListener(ev, (e) => e.stopPropagation()));
+}
+const selectedLinks = () => [...(S.lk.sel || [])].map((id) => (S.linksAll || []).find((l) => l.id === id)).filter(Boolean);
+function drawBulkBar() {
+  const box = $('#lk-bulk'); if (!box) return;
+  const sel = selectedLinks();
+  if (!sel.length || S.lk.view !== 'table') { box.innerHTML = ''; return; }
+  const links = sel.filter((l) => !isFileRow(l)); const editable = links.filter((l) => canEditAsset(l.assets));
+  box.innerHTML = `<div class="bulk-bar" role="toolbar" aria-label="Bulk actions"><b>${sel.length} selected</b>
+    ${links.length && !S.healthMissing ? `<button class="btn btn-sm" data-bk="check" data-busy="Checking">${ico('activity')} Recheck now</button>` : ''}
+    ${editable.length ? `<button class="btn btn-sm" data-bk="env">${ico('tag')} Set environment</button>` : ''}
+    <button class="btn btn-sm" data-bk="copy">${ico('copy')} Copy URLs</button>
+    ${perm('export_data') || isGuest() ? `<button class="btn btn-sm" data-bk="csv">${ico('file-down')} Export CSV</button>` : ''}
+    ${editable.length ? `<button class="btn btn-sm btn-danger" data-bk="del">${ico('trash-2')} Delete${editable.length < sel.length ? ` ${editable.length} you can edit` : ''}</button>` : ''}
+    <div class="spacer"></div><button class="btn btn-ghost btn-sm" data-bk="clear">${ico('x')} Clear</button></div>`;
+  refreshIcons();
+  const act = {
+    check: (b) => busy(b, async () => { try { const r = await checkLinksNow(links.map((l) => l.id)); await refreshLinkHealth(); toast(checkSummary(r), r.broken ? 'error' : 'info', 6000); } catch (e) { toast(errMsg(e), 'error'); } }),
+    env: (b) => {
+      const p = openPopover(b, ENVIRONMENTS.filter((x) => !x[4]).map(([k]) => `<button class="pop-item" data-setenv="${esc(k)}">${envBadge(k)}</button>`).join(''), { align: 'left' });
+      $$('[data-setenv]', p).forEach((x) => x.addEventListener('click', async () => {
+        closePopover();
+        try {
+          await must(S.sb.from('asset_urls').update({ environment: x.dataset.setenv, last_change_note: null }).in('id', editable.map((l) => l.id)));
+          editable.forEach((l) => { l.environment = x.dataset.setenv; l.version = (l.version || 1) + 1; l.updated_at = new Date().toISOString(); l.updated_by = me(); });
+          toast(`Environment set to ${envLabel(x.dataset.setenv)} for ${editable.length} link${editable.length === 1 ? '' : 's'}`); drawLinkResults();
+        } catch (e) { toast(errMsg(e), 'error'); }
+      }));
+    },
+    copy: () => copyText(sel.map((l) => l.url).join('\n')),
+    csv: () => exportLinks(sel),
+    del: async () => {
+      if (!(await confirmDialog({ title: `Delete ${editable.length} link${editable.length === 1 ? '' : 's'}?`, message: `${editable.length < sel.length ? `Only the ${editable.length} you can edit are deleted. ` : ''}Each old address stays in its asset's version history and can be restored there.`, confirmText: 'Delete links', danger: true }))) return;
+      try { await must(S.sb.from('asset_urls').delete().in('id', editable.map((l) => l.id))); toast(`${editable.length} link${editable.length === 1 ? '' : 's'} deleted`); S.lk.sel = new Set(); renderLinks(); } catch (e) { toast(errMsg(e), 'error'); }
+    },
+    clear: () => { S.lk.sel = new Set(); drawLinkResults(); },
+  };
+  $$('[data-bk]', box).forEach((b) => b.addEventListener('click', () => act[b.dataset.bk](b)));
+}
+
+/* ============================ Project page ================================ */
+// One page per project: every system by environment with its health, the project's Drive
+// folder, open action items, recent notes and the people who work on it.
+const projectDriveRepo = (w) => S.repos.find((r) => r.drive_folder_id && !r.is_archived && r.name.trim().toLowerCase() === w.name.trim().toLowerCase()) || null;
+async function renderProject(id) {
+  const view = $('#view'); const w = site(id);
+  if (!w) { view.innerHTML = emptyState('folder-x', 'Project not found', 'It was removed, or you followed an old link.', `<button class="btn" onclick="go('overview')">${ico('arrow-left')} Back to Overview</button>`); refreshIcons(); return; }
+  syncProjectNav();
+  const SEL = 'id,name,website_id,repository_id,is_personal,owner_id,visibility,is_locked,created_by,updated_by,team_id,shared_with_all,updated_at,resource_type,credentials_url,asset_urls(id,label,url,environment,sort_order,link_health(' + HEALTH_COLS + '))';
+  const fetchAssets = async () => {
+    let r = await S.sb.from('assets').select(SEL).eq('website_id', id).eq('is_archived', false).order('name').limit(300);
+    if (r.error && /credentials_url|link_health|schema cache|relationship/i.test(r.error.message || '')) {
+      S.healthMissing = true;
+      r = await S.sb.from('assets').select(SEL.replace(',credentials_url', '').replace(',link_health(' + HEALTH_COLS + ')', '')).eq('website_id', id).eq('is_archived', false).order('name').limit(300);
+    }
+    if (r.error) throw r.error;
+    return (r.data || []).filter((a) => !(a.is_personal && a.owner_id !== me()));
+  };
+  const R = projectDriveRepo(w);
+  const weekAgo = new Date(Date.now() - 7 * 864e5).toISOString();
+  const [assets, notes, items, counts, storage, events] = await Promise.all([
+    fetchAssets(),
+    S.sb.from('meeting_notes').select('id,title,meeting_date,meeting_type,created_by,updated_by').eq('website_id', id).eq('is_archived', false).order('meeting_date', { ascending: false }).limit(4).then((r) => r.data || []),
+    S.sb.from('meeting_action_items').select('id,description,due_date,priority,status,assigned_to,meeting_note_id,meeting_notes!inner(title,website_id,is_archived)').eq('meeting_notes.website_id', id).eq('meeting_notes.is_archived', false).neq('status', 'completed')
+      .order('due_date', { ascending: true, nullsFirst: false }).limit(6).then((r) => r.data || []),
+    Promise.all([S.sb.from('meeting_notes').select('id', { count: 'exact', head: true }).eq('website_id', id).eq('is_archived', false).then((r) => r.count || 0)]),
+    R ? S.sb.rpc('drive_storage', { p_repo: R.id }).then((r) => (r.error ? null : r.data || [])) : null,
+    R ? S.sb.from('drive_item_events').select('kind').eq('repository_id', R.id).gte('occurred_at', weekAgo).limit(1000).then((r) => (r.error ? null : r.data || [])) : null,
+  ]);
+  const credOn = !assets.length || 'credentials_url' in assets[0];
+  const allLinks = assets.flatMap((a) => a.asset_urls || []);
+  const used = new Set(allLinks.map((u) => u.environment));
+  let cols = ENVIRONMENTS.filter((e) => used.has(e[0])).map((e) => e[0]);
+  [...used].forEach((k) => { if (!cols.includes(k)) cols.push(k); });
+  if (!cols.length) cols = ['production'];
+  const n = (st) => allLinks.filter((u) => healthKey(one(u.link_health)) === st).length;
+  const working = n('ok'), broken = n('broken'), failing = n('failing'), login = n('login'), unchecked = n('none');
+  const people = new Map();
+  [...assets.flatMap((a) => [a.created_by, a.updated_by]), ...notes.flatMap((x) => [x.created_by, x.updated_by])].filter(Boolean).forEach((p) => people.set(p, (people.get(p) || 0) + 1));
+  const topPeople = [...people.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const today = isoDate(new Date());
+  const fileTotal = storage ? storage.reduce((s, r) => s + Number(r.files || 0), 0) : 0;
+  const byteTotal = storage ? storage.reduce((s, r) => s + Number(r.bytes || 0), 0) : 0;
+  const ev = events ? ['added', 'edited', 'renamed', 'moved', 'deleted'].map((k) => [k, events.filter((e) => e.kind === k).length]).filter(([, c]) => c) : [];
+  const canNote = canAddNotesHere(); const canAsset = perm('team_assets_add');
+  const cell = (a, k) => {
+    const us = (a.asset_urls || []).filter((u) => u.environment === k).sort((x, y) => (x.sort_order || 0) - (y.sort_order || 0));
+    const ed = canEditAsset(a);
+    return `<td><div class="env-cell">${us.map((u) => { const href = safeUrl(u.url); const h = one(u.link_health);
+      return href ? `<a class="env-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer" data-track="${u.id}" data-src="project" title="${esc(u.url)} (opens in a new tab)">${healthDot(h)}<span class="t">${esc(u.label)}</span></a>`
+        : `<span class="env-link">${healthDot(h)}<span class="t">${esc(u.label)}</span></span>`; }).join('')}
+      ${!us.length ? (ed ? `<button class="env-add" data-eadd="${a.id}" data-eenv="${esc(k)}" aria-label="Add a ${esc(envLabel(k))} link to ${esc(a.name)}">${ico('plus')} Add</button>` : '<span class="small muted">—</span>') : ''}</div></td>`;
+  };
+  const credCell = (a) => { const href = a.credentials_url && safeUrl(a.credentials_url);
+    return `<td>${href ? `<a class="env-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="Opens the entry in your password manager">${ico('key-round')}<span class="t">Open</span></a>`
+      : canEditAsset(a) ? `<button class="env-add" data-ecred="${a.id}" aria-label="Add login details link for ${esc(a.name)}">${ico('plus')} Add</button>` : '<span class="small muted">—</span>'}</td>`; };
+  view.innerHTML = `
+    <div class="crumb"><button class="link-btn" data-go="overview">Overview</button> / Projects / ${esc(w.name)}</div>
+    <div class="proj-head">
+      ${logoHtml(w, 52)}
+      <div style="flex:1;min-width:240px"><h1 style="margin:0">${esc(w.name)}</h1>${w.description ? `<p class="muted" style="margin:4px 0 0">${esc(w.description)}</p>` : ''}
+        <div class="proj-badges">
+          ${allLinks.length && !S.healthMissing ? `<span class="badge ${broken ? '' : 'green'}">${ico('activity')} ${working} of ${allLinks.length} link${allLinks.length === 1 ? '' : 's'} working</span>` : `<span class="badge">${ico('link')} ${allLinks.length} link${allLinks.length === 1 ? '' : 's'}</span>`}
+          ${broken ? `<span class="badge red">${ico('circle-x')} ${broken} broken</span>` : ''}${failing ? `<span class="badge amber">${ico('triangle-alert')} ${failing} failing</span>` : ''}
+          ${login ? `<span class="badge">${ico('log-in')} ${login} need${login === 1 ? 's' : ''} login</span>` : ''}${unchecked && !S.healthMissing ? `<span class="badge">${ico('circle-dashed')} ${unchecked} not checked yet</span>` : ''}
+        </div></div>
+      <div class="row wrap">
+        ${R ? `<button class="btn" id="pj-drive">${gdLogo()} Open Drive folder</button>` : w.drive_folder_id ? `<a class="btn" href="https://drive.google.com/drive/folders/${encodeURIComponent(w.drive_folder_id)}" target="_blank" rel="noopener noreferrer" title="The project folder in the team Google Drive">${gdLogo()} Open Drive folder</a>` : ''}
+        ${allLinks.length && !S.healthMissing ? `<button class="btn" id="pj-check" data-busy="Checking">${ico('activity')} Check links</button>` : ''}
+        ${canNote ? `<button class="btn" id="pj-note">${ico('notebook-pen')} Add meeting notes</button>` : ''}
+        ${canAsset ? `<button class="btn btn-primary" id="pj-asset">${ico('plus')} Add asset</button>` : ''}</div>
+    </div>
+    <nav class="proj-tabs" aria-label="Project sections">
+      <button class="on" aria-current="page">${ico('layout-grid')} Environments</button>
+      <button data-ptab="repository">${ico('library')} Assets <span class="n">${assets.length}</span></button>
+      <button data-ptab="links">${ico('link-2')} Links <span class="n">${allLinks.length}</span></button>
+      ${perm('meeting_notes_view') ? `<button data-ptab="meetings">${ico('notebook-pen')} Meeting notes <span class="n">${counts[0]}</span></button>` : ''}
+    </nav>
+    <div class="proj-grid">
+      <section class="panel">
+        <div class="panel-head" style="align-items:flex-start;flex-wrap:wrap"><div><h2>Environments</h2><p class="small muted" style="margin:2px 0 0">Every system of ${esc(w.name)} by environment. Click a link to open it; the dot is its last health check.</p></div>
+          ${S.healthMissing ? '' : `<span class="legend"><span>${healthDot({ status: 'ok' })} Working</span><span>${healthDot({ status: 'broken' })} Broken</span><span>${healthDot({ status: 'login' })} Needs login</span><span>${healthDot(null)} Not checked</span></span>`}</div>
+        ${assets.length ? `<div class="env-grid-wrap"><table class="env-grid"><thead><tr><th>System</th>${cols.map((k) => `<th>${esc(envLabel(k))}</th>`).join('')}${credOn ? '<th>Login details</th>' : ''}</tr></thead><tbody>
+          ${assets.map((a) => `<tr><td class="sys"><button class="link-btn" data-passet="${a.id}" title="Open details">${esc(a.name)}</button>${a.repository_id ? `<div class="small muted">${ico('folder-lock')} ${esc(repoById(a.repository_id)?.name || 'Repository')}</div>` : a.is_personal ? `<div class="small muted">${ico('lock')} Personal</div>` : ''}</td>${cols.map((k) => cell(a, k)).join('')}${credOn ? credCell(a) : ''}</tr>`).join('')}
+          </tbody></table></div>
+          ${credOn ? `<p class="small muted" style="padding:10px 16px 14px;margin:0">${ico('key-round')} Login details open the entry in your password manager (1Password, Bitwarden…). Passwords are never stored in the hub.</p>` : ''}`
+          : `<div class="panel-body">${emptyState('layout-grid', 'No assets in this project yet', canAsset ? 'Add the project’s website, admin panel and other systems as assets, with one link per environment.' : 'Assets added to this project appear here.', canAsset ? `<button class="btn btn-primary" id="pj-asset2">${ico('plus')} Add asset</button>` : '')}</div>`}
+      </section>
+      <div class="stack" style="gap:16px">
+        ${R ? `<section class="panel"><div class="panel-head"><h2>Google Drive folder</h2><button class="btn btn-ghost btn-sm" id="pj-drive2">Open</button></div>
+          <div class="panel-body small"><div>${esc(S.drive.team?.mirror_root_name ? S.drive.team.mirror_root_name + ' / ' : '')}${esc(R.name)}${storage ? ` · ${fileTotal.toLocaleString()} file${fileTotal === 1 ? '' : 's'} · ${fmtBytes(byteTotal)}` : ''}</div>
+          ${events ? `<div style="margin-top:6px"><b>This week:</b> ${ev.length ? ev.map(([k, c]) => `${c} ${k}`).join(', ') : 'no changes'} · <button class="link-btn" id="pj-changes">What changed</button></div>` : ''}</div></section>`
+          : w.drive_folder_id ? `<section class="panel"><div class="panel-head"><h2>Google Drive folder</h2></div><div class="panel-body small muted">The project has a folder in the team Google Drive where its uploads are kept. <a href="https://drive.google.com/drive/folders/${encodeURIComponent(w.drive_folder_id)}" target="_blank" rel="noopener noreferrer">Open it in Drive</a>.</div></section>` : ''}
+        <section class="panel"><div class="panel-head"><h2>Open action items</h2><span class="badge ${items.length ? 'blue' : ''}">${items.length}${items.length === 6 ? '+' : ''}</span></div>
+          <div class="list">${items.length ? items.map((i) => `<div class="li" data-pnote="${i.meeting_note_id}"><span class="prio ${esc(i.priority)}"></span><div class="main-col"><div class="title">${esc(i.description)}</div><div class="sub"><span>${esc(personName(i.assigned_to))}</span><span>${esc(one(i.meeting_notes)?.title || '')}</span></div></div>
+            <div class="end ${i.due_date && i.due_date < today ? 'err-text' : ''}">${i.due_date ? fmtDate(i.due_date) : 'No date'}</div></div>`).join('') : '<div class="panel-body small muted">No open action items in this project’s meeting notes.</div>'}</div></section>
+        ${perm('meeting_notes_view') || notes.length ? `<section class="panel"><div class="panel-head"><h2>Recent meeting notes</h2>${canNote ? `<button class="btn btn-ghost btn-sm" id="pj-note2">${ico('plus')} Add</button>` : ''}</div>
+          <div class="list">${notes.length ? notes.map((x) => `<div class="li" data-pnote="${x.id}"><div class="main-col"><div class="title">${esc(x.title)}</div><div class="sub"><span>${fmtDate(x.meeting_date)}</span><span>${esc(x.meeting_type || '')}</span></div></div></div>`).join('') : '<div class="panel-body small muted">No meeting notes for this project yet.</div>'}</div></section>` : ''}
+        ${topPeople.length ? `<section class="panel"><div class="panel-head"><h2>People</h2><span class="small muted">recent contributors</span></div><div class="panel-body people">${topPeople.map(([p]) => `<span class="person-chip">${avatar(p)}${esc(personName(p))}</span>`).join('')}</div></section>` : ''}
+      </div>
+    </div>`;
+  refreshIcons();
+  recordRecent('project', id, w.name, 'Project');
+  $$('[data-go]', view).forEach((b) => b.addEventListener('click', () => go(b.dataset.go)));
+  $$('[data-passet]', view).forEach((b) => b.addEventListener('click', () => openAssetDrawer(b.dataset.passet)));
+  $$('[data-pnote]', view).forEach((b) => b.addEventListener('click', () => openNoteDrawer(b.dataset.pnote)));
+  $$('[data-eadd]', view).forEach((b) => b.addEventListener('click', () => openAddLinkModal(assets.find((a) => a.id === b.dataset.eadd), b.dataset.eenv)));
+  $$('[data-ecred]', view).forEach((b) => b.addEventListener('click', () => openCredentialsModal(assets.find((a) => a.id === b.dataset.ecred))));
+  $$('[data-ptab]', view).forEach((b) => b.addEventListener('click', () => {
+    const t = b.dataset.ptab;
+    if (t === 'repository') { Object.assign(S.repo, { website: id, page: 1 }); go('repository', true); }
+    else if (t === 'links') { applyView({ website: id }); go('links', true); }
+    else { Object.assign(S.meet, { website: id, page: 1 }); go('meetings', true); }
+  }));
+  ['#pj-drive', '#pj-drive2'].forEach((s) => $(s, view)?.addEventListener('click', () => go('repo/' + R.id)));
+  $('#pj-changes', view)?.addEventListener('click', () => go(`repo/${R.id}/changes`));
+  const newNote = () => openNoteModal(null, { personal: !writableTeams('meeting_notes_create').length, website_id: id });
+  $('#pj-note', view)?.addEventListener('click', newNote); $('#pj-note2', view)?.addEventListener('click', newNote);
+  ['#pj-asset', '#pj-asset2'].forEach((s) => $(s, view)?.addEventListener('click', () => openAssetModal(null, 'team', { website_id: id })));
+  $('#pj-check', view)?.addEventListener('click', (e) => busy(e.currentTarget, async () => {
+    try { const r = await checkLinksNow(allLinks.map((u) => u.id)); toast(checkSummary(r), r.broken ? 'error' : 'info', 6000); route(); } catch (ex) { toast(errMsg(ex), 'error'); }
+  }));
+}
+function syncProjectNav() { $$('.nav-proj[data-pid]').forEach((b) => b.classList.toggle('active', S.route === 'project' && b.dataset.pid === S.routeParam)); }
+function openAddLinkModal(a, env) {
+  if (!a) return;
+  const m = openModal({
+    title: `Add a link to ${a.name}`,
+    body: `<div class="stack">
+      <div class="field"><label class="req" for="al-url">URL</label><input class="input" id="al-url" maxlength="2048" placeholder="https://" inputmode="url"></div>
+      <div class="grid-2"><div class="field"><label for="al-label">Name</label><input class="input" id="al-label" maxlength="120" placeholder="${esc(envLabel(env))} link"></div>
+      <div class="field"><label for="al-env">Environment</label><select class="select" id="al-env">${listOptions(ENVIRONMENTS, env)}</select></div></div>
+      <div id="al-err" class="err-text"></div></div>`,
+    foot: `<button class="btn" data-close>Cancel</button><button class="btn btn-primary" id="al-save" data-busy="Saving">${ico('plus')} Add link</button>`,
+  });
+  setTimeout(() => $('#al-url', m.el)?.focus(), 50);
+  $('#al-save', m.el).addEventListener('click', (e) => busy(e.currentTarget, async () => {
+    const url = $('#al-url', m.el).value.trim(); const environment = $('#al-env', m.el).value;
+    if (!validUrl(url)) { $('#al-err', m.el).textContent = 'Enter a full address starting with https://'; return; }
+    const label = $('#al-label', m.el).value.trim() || envLabel(environment) + ' link';
+    try {
+      const row = await must(S.sb.from('asset_urls').insert({ asset_id: a.id, label, url, environment, sort_order: (a.asset_urls?.length || 0) + 1 }).select('id').single());
+      m.close(); toast('Link added');
+      if (!S.healthMissing) await checkLinksNow([row.id]).catch(() => null);
+      refreshCurrent();
+    } catch (ex) { $('#al-err', m.el).textContent = errMsg(ex); }
+  }));
+}
+function openCredentialsModal(a) {
+  if (!a) return;
+  const m = openModal({
+    title: 'Login details link',
+    body: `<div class="stack"><p class="small muted" style="margin:0">Paste the link to <b>${esc(a.name)}</b> in your team's password manager (1Password, Bitwarden, LastPass…). People still need access in the password manager to see the password.</p>
+      <div class="field"><label class="req" for="cr-url">Link to the password manager entry</label><input class="input" id="cr-url" maxlength="2000" inputmode="url" placeholder="https://" value="${esc(a.credentials_url || '')}"></div>
+      <p class="small" style="margin:0;color:var(--danger)">${ico('shield-alert')} Never paste a password here.</p><div id="cr-err" class="err-text"></div></div>`,
+    foot: `<button class="btn" data-close>Cancel</button><button class="btn btn-primary" id="cr-save" data-busy="Saving">Save</button>`,
+  });
+  setTimeout(() => $('#cr-url', m.el)?.focus(), 50);
+  $('#cr-save', m.el).addEventListener('click', (e) => busy(e.currentTarget, async () => {
+    const v = $('#cr-url', m.el).value.trim();
+    if (v && !/^https:\/\/\S+$/i.test(v)) { $('#cr-err', m.el).textContent = 'The link must start with https://'; return; }
+    try { await must(S.sb.from('assets').update({ credentials_url: v || null, last_change_note: null }).eq('id', a.id)); m.close(); toast('Login details link saved'); refreshCurrent(); }
+    catch (ex) { $('#cr-err', m.el).textContent = errMsg(ex); }
+  }));
+}
+
+/* ============================ Drive: what changed, storage, preview ======== */
+function driveHead(R, on) {
+  const acc = repoAccess(R.id); const mc = S.drive.team || {};
+  return `<div class="page-head"><div><h1 style="display:flex;align-items:center;gap:10px"><span class="repo-ico" style="--pc:#1A73E8;background:linear-gradient(135deg,#4C8DF6,#1A73E8)">${ico('folder-open')}</span>${esc(R.name)}</h1>
+      <p>Mirrors the Google Drive folder${mc.mirror_root_name ? ` in ${esc(mc.mirror_root_name)}` : ''}. <span class="badge ${acc === 'editor' ? 'green' : ''}" style="margin-left:4px">${ico(acc === 'editor' ? 'pencil' : 'eye')} ${isAdmin() ? 'Administrator' : acc === 'editor' ? 'You can add files' : 'View only'}</span></p></div>
+      <div class="row"><a class="btn" href="https://drive.google.com/drive/folders/${encodeURIComponent(R.drive_folder_id)}" target="_blank" rel="noopener noreferrer" title="Needs access to this folder in Google Drive">${gdLogo()} Open in Drive</a></div></div>
+    ${repoTabs(R, on)}`;
+}
+const CHANGE_KIND = { added: ['plus', 'Added'], edited: ['pencil', 'Edited'], renamed: ['text-cursor-input', 'Renamed'], moved: ['move', 'Moved'], deleted: ['trash-2', 'Deleted'] };
+const dayLabel = (t) => { const d = isoDate(t); const today = isoDate(new Date()); const y = isoDate(new Date(Date.now() - 864e5)); return d === today ? 'Today' : d === y ? 'Yesterday' : new Date(t).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }); };
+async function fetchDriveRows(R, driveIds) {
+  const out = new Map(); const ids = [...new Set(driveIds.filter(Boolean))];
+  for (let i = 0; i < ids.length; i += 150) {
+    const { data } = await S.sb.from('drive_items').select(DRV_SELECT).eq('repository_id', R.id).in('drive_id', ids.slice(i, i + 150));
+    (data || []).forEach((x) => out.set(x.drive_id, x));
+  }
+  return out;
+}
+async function renderDriveChanges(R) {
+  const view = $('#view'); const f = S.drvChg || (S.drvChg = { kind: '', repo: '' });
+  if (f.repo !== R.id) Object.assign(f, { kind: '', repo: R.id });
+  let rows;
+  try { rows = await must(S.sb.from('drive_item_events').select('*').eq('repository_id', R.id).order('occurred_at', { ascending: false }).limit(500)); }
+  catch (e) { view.innerHTML = driveHead(R, 'changes') + emptyState('circle-alert', 'What changed could not load', /drive_item_events|schema cache|does not exist/i.test(errMsg(e)) ? 'The database needs the latest update: run database/01_schema.sql again in the Supabase SQL Editor.' : errMsg(e)); refreshIcons(); return; }
+  const live = await fetchDriveRows(R, rows.filter((r) => r.kind !== 'deleted').map((r) => r.drive_id));
+  const week = rows.filter((r) => new Date(r.occurred_at).getTime() > Date.now() - 7 * 864e5);
+  const counts = {}; rows.forEach((r) => { counts[r.kind] = (counts[r.kind] || 0) + 1; });
+  const shown = rows.filter((r) => !f.kind || r.kind === f.kind);
+  const groups = []; shown.forEach((r) => { const k = dayLabel(r.occurred_at); const g = groups[groups.length - 1]; if (g && g[0] === k) g[1].push(r); else groups.push([k, [r]]); });
+  view.innerHTML = `${driveHead(R, 'changes')}
+    <div class="drv-status">${ico('history')} Last 7 days: ${week.length ? ['added', 'edited', 'renamed', 'moved', 'deleted'].map((k) => [k, week.filter((r) => r.kind === k).length]).filter(([, c]) => c).map(([k, c]) => `${c} ${k}`).join(' · ') : 'no changes'}
+      <span>· Changes made in Google Drive appear within a few minutes. History is kept for 90 days.</span></div>
+    <div class="att-chips" style="margin-bottom:12px"><button class="att-chip ${!f.kind ? 'on' : ''}" data-ck="">All ${rows.length}</button>${Object.keys(CHANGE_KIND).filter((k) => counts[k]).map((k) => `<button class="att-chip ${f.kind === k ? 'on' : ''}" data-ck="${k}">${CHANGE_KIND[k][1]} ${counts[k]}</button>`).join('')}</div>
+    ${!shown.length ? emptyState('history', 'No changes recorded yet', 'When files and folders in this category are added, edited, renamed, moved or deleted, in Google Drive or from the hub, they are listed here. The first read of a folder is not counted as a change.')
+      : groups.map(([day, list]) => `<div class="chg-day">${esc(day)}</div><div class="panel">${list.map((r) => { const it = live.get(r.drive_id); const [icon, label] = CHANGE_KIND[r.kind] || ['circle', r.kind];
+        return `<div class="chg"><span class="ck ${esc(r.kind)}" title="${esc(label)}">${ico(icon)}</span><div style="flex:1;min-width:0">
+          ${it ? `<button class="nm" data-chopen="${esc(r.drive_id)}" title="${it.is_folder ? 'Open folder' : 'Preview'}">${r.is_folder ? ico('folder', 'style="width:calc(14px * var(--fz));height:calc(14px * var(--fz));vertical-align:-2px;margin-right:4px;color:#5F6368"') : ''}${esc(r.name)}</button>` : `<div class="nm">${esc(r.name)}</div>`}
+          <div class="sub">${esc(label)}${r.detail ? ' · ' + esc(r.detail) : ''}${r.actor_name ? ' · ' + esc(r.actor_name) : ''}</div></div>
+          <span class="small muted nowrap" title="${esc(fmtDateTime(r.occurred_at))}">${new Date(r.occurred_at).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}</span></div>`; }).join('')}</div>`).join('')}`;
+  refreshIcons();
+  $$('[data-ck]', view).forEach((b) => b.addEventListener('click', () => { f.kind = b.dataset.ck; renderDriveChanges(R); }));
+  $$('[data-chopen]', view).forEach((b) => b.addEventListener('click', () => { const it = live.get(b.dataset.chopen); if (!it) return; if (it.is_folder) go(`repo/${R.id}/${it.drive_id}`); else openDrivePreview(R, it); }));
+  mirrorKeepGoing();
+}
+async function renderDriveStorage(R) {
+  const view = $('#view');
+  const [st, cl] = await Promise.all([S.sb.rpc('drive_storage', { p_repo: R.id }), S.sb.rpc('drive_cleanup', { p_repo: R.id })]);
+  if (st.error) { view.innerHTML = driveHead(R, 'storage') + emptyState('circle-alert', 'Storage could not load', /drive_storage|function|schema cache/i.test(st.error.message || '') ? 'The database needs the latest update: run database/01_schema.sql again in the Supabase SQL Editor.' : errMsg(st.error)); refreshIcons(); return; }
+  const rows = (st.data || []).map((r) => ({ ...r, bytes: Number(r.bytes || 0), files: Number(r.files || 0) })).filter((r) => r.folder_id || r.files).sort((a, b) => b.bytes - a.bytes || b.files - a.files);
+  const total = rows.reduce((s, r) => s + r.bytes, 0); const files = rows.reduce((s, r) => s + r.files, 0); const max = Math.max(1, ...rows.map((r) => r.bytes));
+  const c = cl.data || { duplicates: [], large: [], empty_folders: [], stale_files: 0 };
+  const parents = await fetchDriveRows(R, [...(c.duplicates || []).flatMap((d) => d.items.map((x) => x.parent)), ...(c.large || []).map((x) => x.parent), ...(c.empty_folders || []).map((x) => x.parent)]);
+  const pName = (pid) => (pid === R.drive_folder_id ? R.name : parents.get(pid)?.name || 'a folder');
+  const wasted = (c.duplicates || []).reduce((s, d) => s + Number(d.size || 0) * (Number(d.copies) - 1), 0);
+  view.innerHTML = `${driveHead(R, 'storage')}
+    <div class="drv-status">${ico('hard-drive')} ${fmtBytes(total)} in ${files.toLocaleString()} file${files === 1 ? '' : 's'} · Google Docs, Sheets and Slides do not use storage and count as 0 bytes.</div>
+    <section class="panel"><div class="panel-head"><h2>Size by folder</h2><span class="small muted">each folder with everything inside it</span></div><div class="panel-body">
+      ${rows.length ? rows.map((r) => `<div class="st-row"><button class="nm" ${r.folder_id ? `data-stf="${esc(r.folder_id)}"` : 'disabled'} title="${esc(r.name || 'Files directly in ' + R.name)}">${ico(r.folder_id ? 'folder' : 'files', 'style="width:calc(14px * var(--fz));height:calc(14px * var(--fz));vertical-align:-2px;margin-right:5px;color:#5F6368"')}${esc(r.name || `Files directly in ${R.name}`)}</button>
+        <div class="st-track" role="img" aria-label="${esc(fmtBytes(r.bytes))}"><div class="st-fill" style="width:${Math.max(r.bytes ? 2 : 0, Math.round((r.bytes / max) * 100))}%"></div></div><span class="st-n">${fmtBytes(r.bytes)} · ${r.files.toLocaleString()} file${r.files === 1 ? '' : 's'}</span></div>`).join('')
+        : '<p class="small muted">Nothing here yet. Sizes appear once the folder has been read from Google Drive.</p>'}</div></section>
+    <h2 style="font-size:calc(15px * var(--fz));margin:22px 0 2px">Clean-up suggestions</h2>
+    <p class="small muted" style="margin:0">Nothing is deleted from here. Open the file in Google Drive to tidy it up; the hub follows within a few minutes.</p>
+    <div class="clean-grid">
+      <section class="panel"><div class="panel-head"><h2>${ico('copy')} Duplicates</h2><span class="badge ${c.duplicates?.length ? 'amber' : ''}">${c.duplicates?.length || 0}</span></div>
+        <div class="list">${c.duplicates?.length ? `<div class="panel-body small muted" style="padding-bottom:6px">Same content stored more than once${wasted ? ` · about ${fmtBytes(wasted)} could be freed` : ''}.</div>` + c.duplicates.map((d, i) => `<div class="li" style="cursor:default;flex-wrap:wrap"><div class="main-col"><div class="title">${esc(d.name)}</div><div class="sub"><span>${d.copies} copies</span>${d.size ? `<span>${fmtBytes(d.size)} each</span>` : ''}</div></div>
+            <button class="btn btn-ghost btn-sm" data-dupi="${i}">Where</button><div class="dup-where small" id="dup-${i}" hidden style="flex-basis:100%">${d.items.map((x) => `<button class="link-btn" data-stf="${esc(x.parent)}">${ico('folder', 'style="width:12px;height:12px;vertical-align:-1px"')} ${esc(pName(x.parent))}</button>`).join(' · ')}</div></div>`).join('')
+          : '<div class="panel-body small muted">No duplicate files found. Files read before this update are compared after the next full check.</div>'}</div></section>
+      <section class="panel"><div class="panel-head"><h2>${ico('package')} Large files</h2><span class="badge">${c.large?.length || 0}</span></div>
+        <div class="list">${c.large?.length ? c.large.map((x) => `<div class="li" data-stbig="${x.id}"><div class="main-col"><div class="title">${esc(x.name)}</div><div class="sub"><span>${fmtBytes(x.size)}</span><span>in ${esc(pName(x.parent))}</span></div></div></div>`).join('') : '<div class="panel-body small muted">No files of 50 MB or more.</div>'}</div></section>
+      <section class="panel"><div class="panel-head"><h2>${ico('folder-x')} Empty folders</h2><span class="badge">${c.empty_folders?.length || 0}</span></div>
+        <div class="list">${c.empty_folders?.length ? c.empty_folders.map((x) => `<div class="li" data-stf="${esc(x.drive_id)}"><div class="main-col"><div class="title">${esc(x.name)}</div><div class="sub"><span>in ${esc(pName(x.parent))}</span></div></div></div>`).join('') : '<div class="panel-body small muted">No empty folders.</div>'}</div>
+        <div class="panel-body small muted" style="padding-top:10px">${ico('clock', 'style="width:12px;height:12px;vertical-align:-1px"')} ${Number(c.stale_files || 0).toLocaleString()} file${Number(c.stale_files) === 1 ? '' : 's'} not changed in over a year.</div></section>
+    </div>`;
+  refreshIcons();
+  $$('[data-stf]', view).forEach((b) => b.addEventListener('click', () => go(`repo/${R.id}` + (b.dataset.stf === R.drive_folder_id ? '' : '/' + b.dataset.stf))));
+  $$('[data-dupi]', view).forEach((b) => b.addEventListener('click', () => { const el = $('#dup-' + b.dataset.dupi, view); el.hidden = !el.hidden; }));
+  $$('[data-stbig]', view).forEach((b) => b.addEventListener('click', async () => { const { data } = await S.sb.from('drive_items').select(DRV_SELECT).eq('id', b.dataset.stbig).maybeSingle(); if (data) openDrivePreview(R, data); }));
+}
+async function openDrivePreview(R, it) {
+  const [icon, label] = driveKind(it); const href = safeUrl(it.web_view_link);
+  const d = openDrawer(`<div class="drawer-head"><div class="row"><span class="badge">${ico(icon)} ${esc(label)}</span><div class="spacer"></div><button class="btn btn-ghost btn-icon" id="pv-x" aria-label="Close">${ico('x')}</button></div>
+      <h2 style="word-break:break-word">${esc(it.name)}</h2>
+      <div class="drawer-actions">${href ? `<a class="btn btn-sm btn-primary" href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="Needs access to the file in Google Drive">${gdLogo()} Open in Drive</a>` : ''}
+        ${driveDownloadable(it) ? `<button class="btn btn-sm" id="pv-dl" data-busy="Downloading">${ico('download')} Download</button>` : ''}${href ? `<button class="btn btn-sm" id="pv-copy">${ico('copy')} Copy link</button>` : ''}</div></div>
+    <div class="drawer-body"><div class="pv-img" id="pv-img">${loadingBlock('Loading preview…')}</div>
+      <dl class="kv" id="pv-kv"><dt>Type</dt><dd>${esc(label)}</dd><dt>Size</dt><dd>${it.size_bytes != null ? fmtBytes(it.size_bytes) : '—'}</dd>
+        <dt>Modified</dt><dd>${it.modified_at ? fmtDateTime(it.modified_at) : '—'}${it.modified_by ? ` · ${esc(it.modified_by)}` : ''}</dd>
+        <dt>Folder</dt><dd><button class="link-btn" id="pv-folder">${esc(it.parent_drive_id === R.drive_folder_id ? R.name : S.drv.cache.get(it.parent_drive_id)?.name || 'Open folder')}</button></dd></dl></div>`);
+  refreshIcons();
+  let objUrl = null;
+  const prevClose = drawerState?.onClose;
+  if (drawerState) drawerState.onClose = () => { if (objUrl) URL.revokeObjectURL(objUrl); prevClose?.(); };
+  $('#pv-x', d).onclick = () => closeDrawer();
+  $('#pv-copy', d)?.addEventListener('click', () => copyText(it.web_view_link));
+  $('#pv-folder', d)?.addEventListener('click', () => { closeDrawer(); go(`repo/${R.id}` + (it.parent_drive_id === R.drive_folder_id ? '' : '/' + it.parent_drive_id)); });
+  $('#pv-dl', d)?.addEventListener('click', (e) => busy(e.currentTarget, async () => {
+    try { const res = await driveCall('mirror_download', { item_id: it.id }, { raw: true }); const cd = res.headers.get('content-disposition') || ''; const m = cd.match(/filename\*=UTF-8''([^;]+)/); downloadBlob(m ? decodeURIComponent(m[1]) : it.name, await res.blob()); }
+    catch (ex) { toast(errMsg(ex), 'error'); }
+  }));
+  S.sb.from('drive_items').select('created_time').eq('id', it.id).maybeSingle().then(({ data }) => { if (data?.created_time) $('#pv-kv', d)?.insertAdjacentHTML('beforeend', `<dt>Created</dt><dd>${fmtDateTime(data.created_time)}</dd>`); }, () => {});
+  const box = $('#pv-img', d);
+  try {
+    const res = await driveCall('mirror_preview', { item_id: it.id }, { raw: true });
+    const blob = await res.blob();
+    if (!/^image\//.test(blob.type)) throw new Error('Google Drive has no preview for this file');
+    objUrl = URL.createObjectURL(blob);
+    if (box.isConnected) box.innerHTML = `<img alt="Preview of ${esc(it.name)}" src="${objUrl}">`;
+  } catch (e) {
+    if (box.isConnected) box.innerHTML = `<div class="small muted" style="padding:34px 20px;text-align:center">${ico(icon, 'style="width:34px;height:34px;color:#9AA3B2"')}<div style="margin-top:8px">${esc(/no preview/i.test(errMsg(e)) ? 'No preview for this file. Open it in Google Drive to see it.' : errMsg(e))}</div></div>`;
+    refreshIcons();
+  }
 }
 
 /* ============================ Repositories ================================ */
@@ -4329,33 +5424,49 @@ async function renderRepos() {
     view.innerHTML = emptyState('database', 'Repositories need a database update', isAdmin() ? 'Run database/01_schema.sql again in the Supabase SQL Editor, then reload this page.' : 'Ask an administrator to update the database.');
     refreshIcons(); return;
   }
-  let counts = new Map(), members = new Map();
+  let counts = new Map(), members = new Map(); const fileCounts = new Map();
   try {
     const rows = await must(S.sb.from('repositories').select('id, assets(count)'));
     counts = new Map(rows.map((r) => [r.id, cnt(r.assets)]));
+    await Promise.all(S.repos.filter((r) => r.drive_folder_id && !r.is_archived).slice(0, 40).map(async (r) => {
+      const res = await S.sb.from('drive_items').select('id', { count: 'exact', head: true }).eq('repository_id', r.id).eq('is_folder', false);
+      fileCounts.set(r.id, res.count ?? 0);
+    }));
     if (isAdmin()) { const ms = await must(S.sb.from('repository_members').select('repository_id')); ms.forEach((m) => members.set(m.repository_id, (members.get(m.repository_id) || 0) + 1)); }
   } catch { /* counts are optional */ }
   const active = S.repos.filter((r) => !r.is_archived); const archived = S.repos.filter((r) => r.is_archived);
+  const driveCats = active.filter((r) => r.drive_folder_id); const plain = active.filter((r) => !r.drive_folder_id);
+  const mc = S.drive.team; const mirrorOn = !!mc?.mirror_root_id;
   const card = (r) => {
-    const acc = repoAccess(r.id);
-    return `<article class="asset-card repo-card ${r.is_archived ? 'archived' : ''}" data-open-repo="${r.id}" tabindex="0" style="--pc:${esc(r.color)}">
-      <div class="rc-top"><span class="repo-ico">${ico(r.icon || 'folder-lock')}</span>
+    const acc = repoAccess(r.id); const isDrv = !!r.drive_folder_id;
+    return `<article class="asset-card repo-card ${isDrv ? 'drv' : ''} ${r.is_archived ? 'archived' : ''}" data-open-repo="${r.id}" tabindex="0" style="--pc:${esc(isDrv ? '#1A73E8' : r.color)}">
+      <div class="rc-top"><span class="repo-ico">${ico(isDrv ? 'folder-open' : r.icon || 'folder-lock')}</span>${isDrv ? `<span class="badge" title="Mirrors a Google Drive folder">${gdLogo()} Drive</span>` : ''}${r.drive_missing_at ? `<span class="badge red" title="The folder was deleted or moved out of the mirrored folder in Google Drive">${ico('cloud-off')} Gone from Drive</span>` : ''}
         <div class="spacer"></div>${r.is_demo ? '<span class="badge demo">Demo</span>' : ''}
         <span class="badge ${acc === 'editor' ? 'green' : ''}">${ico(isAdmin() ? 'shield' : acc === 'editor' ? 'pencil' : 'eye')} ${isAdmin() ? 'Admin' : acc === 'editor' ? 'Editor' : 'Viewer'}</span></div>
       <h3>${esc(r.name)}</h3><p class="desc">${esc(r.description || 'No description')}</p>
-      <div class="foot"><span class="it">${ico('library')} ${counts.get(r.id) ?? 0} item${counts.get(r.id) === 1 ? '' : 's'}</span>
+      <div class="foot">${isDrv && fileCounts.has(r.id) ? `<span class="it">${ico('file')} ${fileCounts.get(r.id).toLocaleString()} file${fileCounts.get(r.id) === 1 ? '' : 's'}</span>` : ''}<span class="it">${ico('library')} ${counts.get(r.id) ?? 0} item${counts.get(r.id) === 1 ? '' : 's'}</span>${r.members_access && r.members_access !== 'none' && isAdmin() ? `<span class="it" title="Everyone on the team ${r.members_access === 'editor' ? 'can edit' : 'can view'}">${ico('users-round')} Everyone</span>` : ''}
         ${isAdmin() ? `<span class="it">${ico('users')} ${members.get(r.id) || 0} with access</span>` : ''}
         ${isAdmin() ? `<span class="row" style="margin-left:auto;gap:2px"><button class="btn btn-ghost btn-sm btn-icon" data-repo-access="${r.id}" title="Manage access" aria-label="Manage access">${ico('user-plus')}</button><button class="btn btn-ghost btn-sm btn-icon" data-repo-edit="${r.id}" title="Edit repository" aria-label="Edit repository">${ico('pencil')}</button></span>` : ''}</div>
     </article>`;
   };
-  view.innerHTML = `<div class="page-head"><div><h1>Repositories</h1><p>${isAdmin() ? 'Separate spaces you share with chosen people only, for example one per client. Team members do not see a repository unless you give them access.' : 'The repositories an administrator has shared with you.'}</p></div>
+  const st = mc?.mirror_stats || {};
+  view.innerHTML = `<div class="page-head"><div><h1>Repositories</h1><p>${isAdmin() ? 'Your Google Drive folders, organised exactly as they are in Drive, plus separate spaces you share with chosen people only (for example one per client).' : 'Google Drive folders and repositories shared with you.'}</p></div>
       <div class="row">${isAdmin() ? `<button class="btn btn-primary" id="rp-new">${ico('plus')} New repository</button>` : ''}</div></div>
-    ${active.length ? `<div class="cards repo-cards">${active.map(card).join('')}</div>`
+    ${driveCats.length || (isAdmin() && mc?.status === 'connected') ? `<div class="repo-sec-h"><h2>${gdLogo()} Google Drive folders</h2>
+        ${mirrorOn ? `<span class="small muted">From <b>${esc(mc.mirror_root_name || 'the mirrored folder')}</b> in the team Drive${mc.mirror_synced_at ? ` · checked ${timeAgo(mc.mirror_synced_at)}` : ''}${st.queue ? ` · <span class="drv-status" style="display:inline-flex;margin:0"><span class="spin">${ico('loader')}</span> reading ${st.queue} more folder${st.queue === 1 ? '' : 's'}…</span>` : ''}</span>` : ''}
+        <div class="spacer"></div>${mirrorOn && !isGuest() ? `<button class="btn btn-sm" id="rp-msync" data-busy="Syncing">${ico('refresh-cw')} Sync with Drive</button>` : ''}${isAdmin() ? `<button class="btn btn-sm btn-ghost" id="rp-mset">${ico('settings')} Folder mirror settings</button>` : ''}</div>
+      ${driveCats.length ? `<div class="cards repo-cards" style="margin-bottom:26px">${driveCats.map(card).join('')}</div>`
+        : `<div class="notice info" style="margin-bottom:26px">${ico('folder-sync')}<div>${mirrorOn ? 'No folders found yet inside the mirrored folder. Folders created in Google Drive appear here automatically.' : 'Show your Google Drive folders here (for example Restaurant Association, Plum, Altametrics): open <b>Folder mirror settings</b>, allow full Drive access and choose the folder that contains them.'}</div></div>`}
+      ${plain.length ? `<div class="repo-sec-h"><h2>${ico('folder-lock')} Shared repositories</h2></div>` : ''}` : ''}
+    ${plain.length ? `<div class="cards repo-cards">${plain.map(card).join('')}</div>` : driveCats.length ? '' : active.length ? `<div class="cards repo-cards">${active.map(card).join('')}</div>`
       : emptyState('folder-lock', isAdmin() ? 'No repositories yet' : 'Nothing shared with you yet', isAdmin() ? 'Create one, add items to it, then give people access. Use the Repository only role for people who should see nothing else.' : 'When an administrator gives you access to a repository, it appears here and in the sidebar.',
         isAdmin() ? `<button class="btn btn-primary" id="rp-new2">${ico('plus')} New repository</button>` : '')}
     ${isAdmin() && archived.length ? `<h2 style="margin:28px 0 12px;display:flex;align-items:center;gap:8px">${ico('archive')} Archived <span class="small muted" style="font-weight:400">Hidden from everyone except administrators</span></h2><div class="cards repo-cards">${archived.map(card).join('')}</div>` : ''}`;
   $('#rp-new', view)?.addEventListener('click', () => openRepoModal());
   $('#rp-new2', view)?.addEventListener('click', () => openRepoModal());
+  $('#rp-mset', view)?.addEventListener('click', () => { S.settingsTab = 'drive'; go('settings', true); setTimeout(() => $('#mirror-card')?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 400); });
+  $('#rp-msync', view)?.addEventListener('click', (e) => busy(e.currentTarget, async () => { await mirrorSyncNow(isAdmin()); route(); }));
+  if (mirrorOn) mirrorKeepGoing();
   $$('[data-open-repo]', view).forEach((el) => {
     el.addEventListener('click', (e) => { if (e.target.closest('button')) return; go('repo/' + el.dataset.openRepo); });
     el.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target === el) go('repo/' + el.dataset.openRepo); });
@@ -4373,6 +5484,9 @@ async function renderRepoView(id) {
   }
   if (S.rp.id !== id) Object.assign(S.rp, { id, page: 1, q: '', website: '', category: '', type: '', tag: '', creator: '' });
   renderSidebarRepos();
+  if (r.drive_folder_id && S.routeSub === 'changes') return renderDriveChanges(r);
+  if (r.drive_folder_id && S.routeSub === 'storage') return renderDriveStorage(r);
+  if (r.drive_folder_id && S.routeSub !== 'items') return renderDriveFolder(r, S.routeSub || r.drive_folder_id);
   return renderAssetBrowser('repo');
 }
 const REPO_COLORS = ['#2457D6', '#0E7490', '#1F7A5A', '#6B3FA0', '#B4442F', '#C2410C', '#A21CAF', '#334155'];
@@ -4383,13 +5497,13 @@ function openRepoModal(id = null) {
   const m = openModal({
     title: id ? 'Edit repository' : 'New repository',
     body: `<div class="stack">
-      <div class="field"><label class="req" for="rm-name">Name</label><input class="input" id="rm-name" maxlength="120" value="${esc(r.name)}" placeholder="e.g. Acme Foods (client)"></div>
+      <div class="field"><label class="req" for="rm-name">Name</label><input class="input" id="rm-name" maxlength="120" value="${esc(r.name)}" placeholder="e.g. Acme Foods (client)" ${r.drive_managed ? 'disabled' : ''}>${r.drive_managed ? `<span class="hint">${gdLogo()} This repository mirrors a Google Drive folder. Rename the folder in Google Drive and the name updates here.</span>` : ''}</div>
       <div class="field"><label for="rm-desc">Description</label><textarea class="textarea" id="rm-desc" maxlength="2000" rows="2" placeholder="What is shared here and with whom?">${esc(r.description || '')}</textarea></div>
       <div class="field"><label for="rm-color">Colour</label><div class="row wrap"><input type="color" class="color-input" id="rm-color" value="${esc(r.color)}">${REPO_COLORS.map((c) => `<button type="button" class="swatch" data-sw="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('')}</div></div>
       <div class="field"><label>Icon</label>${iconPickerHtml('rm-icon', r.icon || 'folder-lock')}</div>
       ${id ? `<div class="notice info">${ico('info')}<div>${r.is_archived ? 'This repository is archived: only administrators can see it.' : 'Archiving hides the repository and everything in it from everyone except administrators. You can restore it later.'}</div></div>` : `<p class="small muted">Next you choose who can open it. Until then only administrators can see it.</p>`}
       <div id="rm-err" class="err-text"></div></div>`,
-    foot: `${id ? `<button class="btn btn-danger" id="rm-del" style="margin-right:auto">${ico('trash-2')} Delete</button><button class="btn" id="rm-arch">${ico(r.is_archived ? 'rotate-ccw' : 'archive')} ${r.is_archived ? 'Restore' : 'Archive'}</button>` : ''}
+    foot: `${id && !r.drive_managed ? `<button class="btn btn-danger" id="rm-del" style="margin-right:auto">${ico('trash-2')} Delete</button>` : id ? '<span style="margin-right:auto"></span>' : ''}${id ? `<button class="btn" id="rm-arch">${ico(r.is_archived ? 'rotate-ccw' : 'archive')} ${r.is_archived ? 'Restore' : 'Archive'}</button>` : ''}
       <button class="btn" data-close>Cancel</button><button class="btn btn-primary" id="rm-save" data-busy="Saving">${id ? 'Save' : 'Create and give access'}</button>`,
   });
   const el = m.el;
@@ -4397,7 +5511,7 @@ function openRepoModal(id = null) {
   const getRepoIcon = bindIconPicker($('#rm-icon', el));
   $('#rm-save', el).addEventListener('click', (e) => busy(e.currentTarget, async () => {
     const name = $('#rm-name', el).value.trim(); if (!name) { $('#rm-err', el).textContent = 'Enter a name.'; return; }
-    const payload = { name, description: $('#rm-desc', el).value.trim() || null, color: $('#rm-color', el).value, icon: getRepoIcon() };
+    const payload = { ...(r.drive_managed ? {} : { name }), description: $('#rm-desc', el).value.trim() || null, color: $('#rm-color', el).value, icon: getRepoIcon() };
     try {
       let rid = id;
       if (id) await must(S.sb.from('repositories').update(payload).eq('id', id));
@@ -4435,6 +5549,9 @@ async function openRepoAccessModal(repoId) {
     const memberIds = new Set(rows.map((x) => x.user_id));
     const candidates = users.filter((u) => u.status !== 'disabled' && !memberIds.has(u.id) && roleOf.get(u.id) !== 'admin');
     box.innerHTML = `
+      <div class="row wrap" style="gap:10px;margin-bottom:14px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2)">
+        ${ico('users-round')}<div style="flex:1;min-width:200px"><div style="font-weight:600">Everyone on the team</div><div class="small muted">All members (not Repository-only people). Named people below can be given more.</div></div>
+        <select class="select" id="ra-all" style="width:auto" aria-label="Access for everyone on the team"><option value="none" ${r.members_access === 'none' || !r.members_access ? 'selected' : ''}>No access</option><option value="viewer" ${r.members_access === 'viewer' ? 'selected' : ''}>Can view</option><option value="editor" ${r.members_access === 'editor' ? 'selected' : ''}>Can edit</option></select></div>
       <div class="notice info" style="margin-bottom:14px">${ico('shield-check')}<div><b>Viewer</b> can open, search and copy everything in this repository. <b>Editor</b> can also add and change items, links and files. Administrators always have full access.
         People who should see <b>only</b> their repositories need the <b>Repository only</b> role in Settings → Users & roles.</div></div>
       <div class="ra-add">
@@ -4451,6 +5568,10 @@ async function openRepoAccessModal(repoId) {
           <td><button class="btn btn-ghost btn-sm" data-ra-rm="${x.id}" data-name="${esc(personName(x.user_id))}">${ico('user-minus')} Remove</button></td></tr>`).join('')}
       </tbody></table></div>` : `<p class="small muted" style="margin-top:10px">Nobody has access yet. Only administrators can open this repository.</p>`}`;
     refreshIcons();
+    $('#ra-all', box)?.addEventListener('change', async (e) => {
+      try { await must(S.sb.from('repositories').update({ members_access: e.target.value }).eq('id', repoId)); await reloadRepos(); toast(e.target.value === 'none' ? 'Only the people below (and administrators) can open it' : `Everyone on the team ${e.target.value === 'editor' ? 'can edit' : 'can view'} this repository`); }
+      catch (ex) { toast(errMsg(ex), 'error'); }
+    });
     $('#ra-grant', box).addEventListener('click', (e) => busy(e.currentTarget, async () => {
       const uid = $('#ra-user', box).value; if (!uid) { $('#ra-err', box).textContent = 'Choose a person first.'; return; }
       try { await must(S.sb.from('repository_members').insert({ repository_id: repoId, user_id: uid, access: $('#ra-access', box).value })); toast('Access given'); await draw(); }
@@ -4534,7 +5655,7 @@ async function openNotifications(anchor) {
 /* ============================ Realtime ==================================== */
 const softRefresh = debounce(() => {
   if (modalStack.length || drawerState || popState) return;     // never disrupt someone mid-task
-  if (['overview', 'repository', 'workspace', 'meetings', 'favorites'].includes(S.route)) route();
+  if (['overview', 'repository', 'workspace', 'meetings', 'favorites', 'repos', 'repo', 'project'].includes(S.route)) route();
 }, 1500);
 function subscribeRealtime() {
   if (S.channel) S.sb.removeChannel(S.channel);
