@@ -2418,6 +2418,18 @@ async function loadFolderTree(rtype, ownerId, repoId) {
   walk('__top', 0, []);
   return out;
 }
+// Read the folder list again from Google Drive (at most once a minute per Drive), so folders made,
+// renamed or deleted directly in Drive show up in "Save in". Returns true when something changed.
+async function refreshDriveFolders(rtype, ownerId) {
+  const conn = driveFor(rtype, ownerId); if (!conn?.id || isGuest()) return false;
+  S.folderRefreshed = S.folderRefreshed || {};
+  if (S.folderRefreshed[conn.id] && Date.now() - S.folderRefreshed[conn.id] < 60000) return false;
+  S.folderRefreshed[conn.id] = Date.now();
+  try {
+    const r = await driveCall('sync_folders', { connection: rtype === 'personal' ? 'personal' : 'team', owner_id: ownerId || '', refresh: 'true' });
+    return !!(r?.added || r?.renamed || r?.removed);
+  } catch { return false; }
+}
 function bindFolderPicker(el) {
   const row = $('[data-fp]', el); if (!row) return { value: () => null };
   const sel = $('.fp-select', row); const box = $('.fp-newbox', el);
@@ -2429,7 +2441,7 @@ function bindFolderPicker(el) {
     sel.innerHTML = `<option value="">Automatic (suggested folder)</option>` + tree.map((f) => `<option value="${f.id}" title="${esc(f.path)}">${'\u00A0\u00A0\u00A0'.repeat(f.depth)}${esc(f.name)}</option>`).join('');
     if (keep && tree.some((f) => f.id === keep)) sel.value = keep;
   };
-  fill();
+  fill().then(() => refreshDriveFolders(rtype, owner)).then((changed) => { if (changed && sel.isConnected) fill(); });
   $('.fp-new', row).addEventListener('click', () => {
     box.hidden = !box.hidden;
     const parent = tree.find((f) => f.id === sel.value) || (rtype === 'repo' ? null : tree.find((f) => f.is_root));
